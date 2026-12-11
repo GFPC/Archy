@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.local
+# локальные настройки с реальными секретами (пароль БД, JWT_SECRET, SECRETS_KEY)
+env.local.json
+storage/
+.work/
+tmp/
+backup/
+*.log
+npm-debug.log*
+# служебные данные среды разработки
+.aiox/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+coverage/

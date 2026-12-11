@@ -1,0 +1,28 @@
+{
+  "name": "archy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ИС проверки соответствия кода и ТЗ: модель ТЗ, скаффолдинг, верификация, обратное проектирование",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:setup": "node scripts/db-setup.mjs",
+    "db:demo": "node scripts/seed-demo-users.mjs && node scripts/seed-demo-windows.mjs",
+    "demo:repo": "node scripts/make-demo-repo.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm:dev -w server\" \"npm:dev -w web\"",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w server && npm run build -w web",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
