@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Отменяем предыдущий прогон той же ветки — экономим минуты.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Настройки для шагов и для запуска API. Секретов здесь нет:
+  # значения существуют только внутри эфемерного раннера.
+  DB_HOST: 127.0.0.1
+  DB_PORT: '3306'
+  DB_USER: root
+  DB_PASSWORD: root
+  DB_NAME: archy_db
+  PORT: '4000'
+  APP_ORIGIN: http://127.0.0.1:5173
+  JWT_SECRET: ci-jwt-secret-not-for-production
+  SECRETS_KEY: ci-secrets-key-not-for-production
+  STORAGE_DIR: ./storage
+  WORK_DIR: ./.work
+  API_URL: http://127.0.0.1:4000/api
+
+jobs:
+  checks:
+    name: Типы, сборка, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=24
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Зависимости
+        run: npm ci
+
+      - name: Проверка типов
+        run: npm run typecheck
+
+      - name: Сборка
+        run: npm run build
+
+      # Схема и демо-данные: db:setup пересоздаёт базу из docs/archy_db.sql,
+      # db:demo добавляет демо-пользователей и макеты окон.
+      - name: Схема и демо-данные
+        run: |
+          npm run db:setup
+          npm run db:demo
+
+      # Демо-репозиторий для сценариев верификации (п. 1.10, 1.13).
+      # Скрипт сам задаёт локальные user.email/user.name, глобальный git не нужен.
+      - name: Демо-репозиторий
+        run: npm run demo:repo
+
+      - name: Запуск API
+        run: |
+          npm run dev:server > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Ожидание готовности API
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "http://127.0.0.1:4000/api/health" | grep -q '"db":true'; then
+              echo "API готов"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API не поднялся за 120 с. Вывод сервера:"
+          cat server.log
+          exit 1
+
+      - name: E2E-проверка API
+        run: npm run e2e
+
+      - name: Вывод сервера (при падении)
+        if: failure()
+        run: cat server.log || true
