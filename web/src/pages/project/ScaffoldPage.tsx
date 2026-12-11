@@ -97,7 +97,7 @@ export default function ScaffoldPage() {
       );
       setNotice({
         tone: 'success',
-        text: `Каркас сгенерирован: файлов ${res.generated}${res.llmUsed ? ' (с участием LLM)' : ' (базовый генератор)'}`,
+        text: `Каркас сгенерирован: файлов ${res.generated}${res.llmUsed ? ' (с участием языковой модели)' : ''}`,
       });
       reload();
       reloadProject();
@@ -136,7 +136,7 @@ export default function ScaffoldPage() {
         <div>
           <h1>Генерация каркаса проекта</h1>
           <div className="sub">
-            Каркас строится по модели ТЗ: сущности — доменные модели, прецеденты — use cases и DTO, окна — страницы интерфейса
+            Каркас строится по модели ТЗ: сущности — доменные модели, прецеденты — сценарии и DTO, окна — страницы
           </div>
         </div>
         <div className="actions">

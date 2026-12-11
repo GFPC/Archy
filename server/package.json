@@ -10,7 +10,7 @@
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "test:core": "tsx --test test/codeAnalysis.test.ts test/verification.test.ts test/modelCheck.test.ts test/plantuml.test.ts test/scaffold.test.ts test/export.test.ts test/repo.test.ts test/llm.test.ts test/llmHttp.test.ts test/security.test.ts test/bigProject.test.ts",
+    "test:core": "tsx --test test/codeAnalysis.test.ts test/verification.test.ts test/modelCheck.test.ts test/plantuml.test.ts test/scaffold.test.ts test/export.test.ts test/repo.test.ts test/llm.test.ts test/llmHttp.test.ts test/security.test.ts test/bigProject.test.ts test/gostDocx.test.ts test/uiText.test.ts",
     "test:load": "tsx --test test/load.test.ts"
   },
   "dependencies": {

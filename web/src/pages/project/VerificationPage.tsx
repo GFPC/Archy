@@ -223,7 +223,7 @@ export default function VerificationPage() {
             </span>
             <button className="primary" onClick={startVerification} disabled={busy}>
               {busy && <span className="spinner" />}
-              Запустить процесс верификации
+              Запустить верификацию
             </button>
           </div>
         </div>

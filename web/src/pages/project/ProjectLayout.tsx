@@ -87,7 +87,7 @@ export default function ProjectLayout() {
           </div>
           <div className="sub">
             {ARCH_LABEL[data.archPattern]} · {data.backendStack} · {data.frontendStack}
-            {data.llmModelName ? ` · LLM: ${data.llmModelName}` : ''}
+            {data.llmModelName ? ` · Языковая модель: ${data.llmModelName}` : ''}
           </div>
         </div>
         <div className="hero-actions">

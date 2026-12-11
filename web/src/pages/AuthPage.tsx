@@ -75,7 +75,7 @@ export default function AuthPage() {
           <div className="mark">A</div>
           <div>
             <h1>Archy</h1>
-            <p>Информационная система проверки соответствия кода и технического задания</p>
+            <p>Проверка соответствия кода и технического задания</p>
           </div>
         </div>
 
@@ -88,7 +88,6 @@ export default function AuthPage() {
         <div className="auth-columns">
           <section className={`auth-box${busy !== 'register' ? ' active' : ''}`}>
             <h2 className="auth-title">Авторизация</h2>
-            <p className="auth-sub">Вход для зарегистрированных пользователей</p>
             <form onSubmit={doLogin}>
               <label className="field">
                 <span>Email / логин</span>
@@ -124,7 +123,6 @@ export default function AuthPage() {
 
           <section className={`auth-box${busy === 'register' ? ' active' : ''}`}>
             <h2 className="auth-title">Регистрация</h2>
-            <p className="auth-sub">Новая учётная запись получит роль «Пользователь»</p>
             <form onSubmit={doRegister}>
               <label className="field">
                 <span>ФИО *</span>
@@ -158,7 +156,7 @@ export default function AuthPage() {
                   placeholder="не менее 8 символов"
                   autoComplete="new-password"
                 />
-                <span className="hint">Пароль хранится в виде bcrypt-хеша</span>
+                <span className="hint">Не менее 8 символов</span>
               </label>
               {regError && (
                 <div className="alert error" style={{ marginBottom: 12 }}>
@@ -174,8 +172,8 @@ export default function AuthPage() {
         </div>
 
         <div className="auth-foot">
-          Демонстрационные учётные записи: <code>ivanov@company.ru</code> — пользователь, <code>support@company.ru</code> —
-          поддержка, <code>admin@company.ru</code> — администратор. Пароль: <code>Archy2026</code>.
+          Демонстрационные учётные записи: <code>admin@company.ru</code> — администратор, <code>support@company.ru</code> —
+          поддержка, <code>ivanov@company.ru</code> — пользователь. Пароль: <code>Archy2026</code>.
         </div>
       </div>
     </div>

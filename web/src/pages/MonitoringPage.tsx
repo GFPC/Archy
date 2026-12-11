@@ -46,7 +46,7 @@ export default function MonitoringPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>Мониторинг моделей и исправления</h1>
+          <h1>Мониторинг моделей</h1>
           <div className="sub">Статус «Сбой» получает модель, не прошедшая проверку связи</div>
         </div>
       </div>
@@ -122,7 +122,7 @@ export default function MonitoringPage() {
                   />
                   <span>
                     <span className="t">Обновить шаблон запросов</span>
-                    <span className="d">Новая версия шаблона для всех запросов к модели</span>
+                    <span className="d">Шаблон задаёт структуру запросов к модели</span>
                   </span>
                 </label>
                 {fixType === 'UPDATE_PROMPT_TEMPLATE' && (

@@ -95,7 +95,9 @@ export default function ExportPage() {
       <div className="page-head">
         <div>
           <h1>Экспорт ТЗ</h1>
-          <div className="sub">Выберите разделы документа и формат выгрузки</div>
+          <div className="sub">
+            Word — по ГОСТ 7.32: титульный лист, содержание, нумерация страниц, рисунки с подписями
+          </div>
         </div>
         <div className="actions">
           <button onClick={downloadAll} disabled={busy !== null || critical}>

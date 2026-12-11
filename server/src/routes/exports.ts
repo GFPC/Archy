@@ -81,6 +81,7 @@ exportsRouter.post(
     const projectId = idParam(req, 'projectId');
     const project = await assertProjectAccess(req, projectId);
     const body = parseBody(exportSchema, req.body);
+    const author = { fullName: req.user!.fullName, group: null as string | null };
 
     const model = await loadModel(projectId);
     const check = checkModel(model);
@@ -129,8 +130,13 @@ exportsRouter.post(
       }
     }
     if (body.formats.includes('docx')) {
-      const { buildSpecDocx } = await import('../services/exportDocx.js');
-      const buf = await buildSpecDocx(ctx, body.sections);
+      const { buildGostSpecDocx } = await import('../services/gost/specDocx.js');
+      const { loadSpecDocInput } = await import('../services/gost/specSource.js');
+      const input = await loadSpecDocInput(projectId);
+      // титульный лист: название проекта и данные исполнителя
+      input.projectName = project.name;
+      input.title.student = { role: 'Студент', name: author.fullName, group: '' };
+      const buf = await buildGostSpecDocx(input);
       paths.docx = path.join(dir, `${safeName}.docx`);
       fs.writeFileSync(paths.docx, buf);
     }

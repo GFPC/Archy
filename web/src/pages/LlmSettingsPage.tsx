@@ -24,8 +24,8 @@ export default function LlmSettingsPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>Настройки LLM-провайдеров и системы</h1>
-          <div className="sub">Параметры сохраняются в защищённом хранилище и доступны при создании проектов</div>
+          <h1>Настройки языковых моделей</h1>
+          <div className="sub">Провайдер, ключ и параметры запросов. Доступно администратору</div>
         </div>
       </div>
 

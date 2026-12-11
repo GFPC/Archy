@@ -19,8 +19,8 @@ export default function ProjectsPage() {
     <>
       <div className="page-head">
         <div>
-          <h1>Главная панель управления</h1>
-          <div className="sub">Проекты, модели ТЗ которых используются для генерации каркаса и верификации кода</div>
+          <h1>Проекты</h1>
+          <div className="sub">Состояние модели ТЗ по каждому проекту</div>
         </div>
         <div className="actions">
           <button className="primary" onClick={() => setCreateOpen(true)}>
@@ -98,7 +98,7 @@ export default function ProjectsPage() {
                 <span>{ARCH_LABEL[p.archPattern]}</span>
                 <span>{p.backendStack}</span>
                 <span>{p.frontendStack}</span>
-                {p.llmModelName && <span>LLM: {p.llmModelName}</span>}
+                {p.llmModelName && <span>Модель: {p.llmModelName}</span>}
               </div>
               <div className="meta">
                 <span>

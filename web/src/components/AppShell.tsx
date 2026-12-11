@@ -12,11 +12,11 @@ interface NavItem {
 }
 
 const GLOBAL_NAV: NavItem[] = [
-  { to: '/', label: 'Панель проектов', icon: IconGrid, group: 'Рабочая область' },
-  { to: '/settings/llm', label: 'Настройки LLM', icon: IconSpark, group: 'Администрирование', roles: ['ADMIN'] },
+  { to: '/', label: 'Проекты', icon: IconGrid, group: 'Рабочая область' },
+  { to: '/settings/llm', label: 'Языковые модели', icon: IconSpark, group: 'Администрирование', roles: ['ADMIN'] },
   {
     to: '/settings/monitoring',
-    label: 'Мониторинг',
+    label: 'Мониторинг моделей',
     icon: IconPulse,
     group: 'Администрирование',
     roles: ['SUPPORT', 'ADMIN'],
