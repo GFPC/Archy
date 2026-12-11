@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { api, ApiError, upload } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
+import ZoomImage from '../../components/ZoomImage';
 import { useProject } from './ProjectLayout';
 import type { UiWindow, UseCase } from '../../types';
 
@@ -253,9 +254,9 @@ function WindowEditor({
         </div>
       )}
 
-      <div className="mockup" style={{ marginBottom: 14 }}>
+      <div style={{ marginBottom: 14 }}>
         {win.imageUrl ? (
-          <img src={win.imageUrl} alt={win.name} />
+          <ZoomImage src={win.imageUrl} alt={win.name} />
         ) : (
           <div className="empty" style={{ padding: 28 }}>
             Макет не загружен

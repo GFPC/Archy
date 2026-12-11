@@ -12,6 +12,8 @@ export default function ScaffoldPage() {
   const [activeFile, setActiveFile] = useState<ProjectFile | null>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [fileFilter, setFileFilter] = useState('');
+  const [collapsed, setCollapsed] = useState<string[]>([]);
 
   const { data, loading, error, reload } = useAsync(
     () =>
@@ -32,17 +34,24 @@ export default function ScaffoldPage() {
   }, [useCases, selectedUseCases.length]);
 
   const files = data?.items ?? [];
+  const filteredFiles = useMemo(() => {
+    const q = fileFilter.trim().toLowerCase();
+    if (!q) return files;
+    return files.filter((f) => f.path.toLowerCase().includes(q));
+  }, [files, fileFilter]);
+
   const tree = useMemo(() => {
     const map = new Map<string, ProjectFile[]>();
-    for (const f of files) {
+    for (const f of filteredFiles) {
       const parts = f.path.split('/');
       const dir = parts.length > 1 ? parts.slice(0, -1).join('/') : '.';
       const arr = map.get(dir) ?? [];
       arr.push(f);
       map.set(dir, arr);
     }
+    for (const arr of map.values()) arr.sort((a, b) => a.name.localeCompare(b.name));
     return [...map.entries()].sort(([a], [b]) => a.localeCompare(b));
-  }, [files]);
+  }, [filteredFiles]);
 
   const openFile = async (file: ProjectFile) => {
     setBusy(true);
@@ -208,46 +217,84 @@ export default function ScaffoldPage() {
         ) : files.length === 0 ? (
           <Empty title="Каркас не сгенерирован" hint="Отметьте прецеденты и нажмите «Создать каркас»." />
         ) : (
-          <div className="card flush" style={{ minWidth: 0 }}>
+          <div className="card flush files-card" style={{ minWidth: 0 }}>
             <div className="card-head">
               <h2>Файлы каркаса</h2>
               <div className="right muted small">
                 {files.length} файлов{data && data.modifiedCount > 0 ? ` · изменено вручную: ${data.modifiedCount}` : ''}
               </div>
             </div>
-            <div className="split even" style={{ gap: 0 }}>
-              <div className="file-tree" style={{ border: 'none', borderRadius: 0, maxHeight: 560 }}>
-                {tree.map(([dir, group]) => (
-                  <div key={dir}>
-                    <div className="dir">{dir}</div>
-                    {group.map((f) => (
-                      <button
-                        key={f.id}
-                        className={activeFile?.id === f.id ? 'active' : ''}
-                        onClick={() => void openFile(f)}
-                      >
-                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {f.name}
-                        </span>
-                        {f.isModified && <span title="Изменён вручную">✎</span>}
-                      </button>
-                    ))}
-                  </div>
-                ))}
+            <div className="files-body">
+              <div className="files-tree">
+                <div className="files-search">
+                  <input
+                    value={fileFilter}
+                    onChange={(e) => setFileFilter(e.target.value)}
+                    placeholder="Поиск по пути файла"
+                    aria-label="Поиск файла"
+                  />
+                </div>
+                <div className="files-tree-scroll">
+                  {tree.length === 0 ? (
+                    <p className="muted small" style={{ padding: '8px 10px', margin: 0 }}>
+                      Ничего не найдено
+                    </p>
+                  ) : (
+                    tree.map(([dir, group]) => {
+                      const isCollapsed = collapsed.includes(dir) && !fileFilter.trim();
+                      return (
+                        <div key={dir} className={`tree-dir${isCollapsed ? ' collapsed' : ''}`}>
+                          <button
+                            className="tree-dir-head"
+                            onClick={() =>
+                              setCollapsed((prev) =>
+                                prev.includes(dir) ? prev.filter((d) => d !== dir) : [...prev, dir],
+                              )
+                            }
+                            title={dir}
+                          >
+                            <span className="chev">▼</span>
+                            <span className="nowrap" style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {dir}
+                            </span>
+                            <span className="count">{group.length}</span>
+                          </button>
+                          {!isCollapsed &&
+                            group.map((f) => (
+                              <button
+                                key={f.id}
+                                className={`tree-file${activeFile?.id === f.id ? ' active' : ''}`}
+                                onClick={() => void openFile(f)}
+                                title={f.path}
+                              >
+                                <FileBadge name={f.name} />
+                                <span className="fname">{f.name}</span>
+                                {f.isModified && (
+                                  <span className="mod" title="Изменён вручную">
+                                    ✎
+                                  </span>
+                                )}
+                              </button>
+                            ))}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
               </div>
 
-              <div className="card-body" style={{ minWidth: 0, borderLeft: '1px solid var(--line)' }}>
+              <div className="files-preview">
                 {activeFile ? (
                   <>
-                    <div className="row between" style={{ marginBottom: 10 }}>
-                      <div>
-                        <strong>{activeFile.path}</strong>
-                        <div className="muted small">
-                          {activeFile.language} · {activeFile.size} байт
-                          {activeFile.isModified ? ' · изменён вручную' : ''}
-                        </div>
-                      </div>
-                      <div className="row">
+                    <div className="files-preview-head">
+                      <span className="path" title={activeFile.path}>
+                        {activeFile.path}
+                      </span>
+                      <span className="muted small nowrap">
+                        {activeFile.language} · {formatSize(activeFile.size)}
+                        {activeFile.isModified ? ' · изменён вручную' : ''}
+                      </span>
+                      <div className="row actions">
                         {editing ? (
                           <>
                             <button className="sm" onClick={() => setEditing(false)}>
@@ -265,18 +312,24 @@ export default function ScaffoldPage() {
                       </div>
                     </div>
                     {editing ? (
-                      <textarea
-                        className="code-editor"
-                        value={draft}
-                        onChange={(e) => setDraft(e.target.value)}
-                        spellCheck={false}
-                      />
+                      <div className="card-body">
+                        <textarea
+                          className="code-editor"
+                          value={draft}
+                          onChange={(e) => setDraft(e.target.value)}
+                          spellCheck={false}
+                        />
+                      </div>
                     ) : (
-                      <pre className="code">{activeFile.content ?? draft}</pre>
+                      <div className="files-preview-body">
+                        <CodeLines text={activeFile.content ?? draft} />
+                      </div>
                     )}
                   </>
                 ) : (
-                  <Empty title="Файл не выбран" hint="Выберите файл в дереве слева." />
+                  <div className="card-body">
+                    <Empty title="Файл не выбран" hint="Выберите файл в дереве слева." />
+                  </div>
                 )}
               </div>
             </div>
@@ -284,5 +337,44 @@ export default function ScaffoldPage() {
         )}
       </div>
     </>
+  );
+}
+
+/** Расширение файла → короткая метка с цветом. */
+function badgeKind(name: string) {
+  const ext = name.split('.').pop()?.toLowerCase() ?? '';
+  if (ext === 'ts') return 'ts';
+  if (ext === 'tsx') return 'tsx';
+  if (ext === 'json') return 'json';
+  if (ext === 'md') return 'md';
+  if (ext === 'sql') return 'sql';
+  if (ext === 'css') return 'css';
+  return 'other';
+}
+
+function FileBadge({ name }: { name: string }) {
+  const kind = badgeKind(name);
+  const label = kind === 'other' ? (name.split('.').pop() ?? '?').slice(0, 2) : kind === 'tsx' ? 'x' : kind;
+  return <span className={`fbadge ${kind}`}>{label}</span>;
+}
+
+function formatSize(size: number) {
+  if (size < 1024) return `${size} Б`;
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} КБ`;
+  return `${(size / 1024 / 1024).toFixed(1)} МБ`;
+}
+
+/** Код с нумерацией строк — читается заметно легче сплошного полотна. */
+function CodeLines({ text }: { text: string }) {
+  const lines = text.replace(/\n$/, '').split('\n');
+  return (
+    <div className="code-lines">
+      {lines.map((line, i) => (
+        <div key={i} className="code-line">
+          <span className="ln">{i + 1}</span>
+          <span className="tx">{line === '' ? ' ' : line}</span>
+        </div>
+      ))}
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, ApiError } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
 import { useProject } from './ProjectLayout';
+import ZoomPane from '../../components/ZoomPane';
 import type { Transition, UiWindow, UseCase } from '../../types';
 
 interface NodePos {
@@ -57,6 +58,7 @@ export default function TransitionsPage() {
   const [addFrom, setAddFrom] = useState<number | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ id: number; offsetX: number; offsetY: number } | null>(null);
+  const scaleRef = useRef(1);
 
   const { data: windowsData, loading: loadingWindows, error: windowsError, reload: reloadWindows } = useAsync(
     () => api.get<{ items: UiWindow[] }>(`/projects/${project.id}/windows`),
@@ -82,11 +84,29 @@ export default function TransitionsPage() {
     });
   }, [windows]);
 
+  // размеры рабочего поля карты: по самому правому/нижнему узлу + запас
+  const canvasSize = useMemo(() => {
+    const list = Object.values(positions);
+    const maxX = list.reduce((acc, p) => Math.max(acc, p.x), 0);
+    const maxY = list.reduce((acc, p) => Math.max(acc, p.y), 0);
+    return {
+      w: Math.max(560, maxX + NODE_W + 80),
+      h: Math.max(360, maxY + NODE_H + 80),
+    };
+  }, [positions]);
+  const canvasW = canvasSize.w;
+  const canvasH = canvasSize.h;
+
   const onMouseDown = (e: React.MouseEvent, id: number) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
+    const scale = scaleRef.current || 1;
     const pos = positions[id] ?? { x: 0, y: 0 };
-    dragRef.current = { id, offsetX: e.clientX - rect.left - pos.x, offsetY: e.clientY - rect.top - pos.y };
+    dragRef.current = {
+      id,
+      offsetX: (e.clientX - rect.left) / scale - pos.x,
+      offsetY: (e.clientY - rect.top) / scale - pos.y,
+    };
     setSelectedWindow(id);
     if (adding && addFrom === null) setAddFrom(id);
   };
@@ -96,8 +116,9 @@ export default function TransitionsPage() {
       const drag = dragRef.current;
       const rect = canvasRef.current?.getBoundingClientRect();
       if (!drag || !rect) return;
-      const x = Math.max(0, Math.min(rect.width - 130, e.clientX - rect.left - drag.offsetX));
-      const y = Math.max(0, Math.min(rect.height - 40, e.clientY - rect.top - drag.offsetY));
+      const scale = scaleRef.current || 1;
+      const x = Math.max(0, Math.min(canvasW - NODE_W, (e.clientX - rect.left) / scale - drag.offsetX));
+      const y = Math.max(0, Math.min(canvasH - NODE_H, (e.clientY - rect.top) / scale - drag.offsetY));
       setPositions((prev) => ({ ...prev, [drag.id]: { x, y } }));
     };
     const onUp = () => {
@@ -109,7 +130,7 @@ export default function TransitionsPage() {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseup', onUp);
     };
-  }, []);
+  }, [canvasW, canvasH]);
 
   const saveMap = async () => {
     try {
@@ -215,52 +236,63 @@ export default function TransitionsPage() {
         <Empty title="Нет окон для карты переходов" hint="Сначала добавьте окна в разделе «Окна»." />
       ) : (
         <div className="split wide-left">
-          <div className="map-canvas" ref={canvasRef}>
-            <svg className="map-svg" width="100%" height="100%">
-              <defs>
-                <marker id="trArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                  <path d="M0,0 L10,5 L0,10 z" fill="#64748b" />
-                </marker>
-                <marker id="trArrowActive" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                  <path d="M0,0 L10,5 L0,10 z" fill="#2563eb" />
-                </marker>
-              </defs>
-              {lines.map((l) => (
-                <line
-                  key={l.id}
-                  x1={l.x1}
-                  y1={l.y1}
-                  x2={l.x2}
-                  y2={l.y2}
-                  stroke={l.active ? '#2563eb' : '#64748b'}
-                  strokeWidth={l.active ? 2.2 : 1.5}
-                  markerEnd={l.active ? 'url(#trArrowActive)' : 'url(#trArrow)'}
-                />
-              ))}
-            </svg>
+          <ZoomPane
+            contentWidth={canvasW}
+            contentHeight={canvasH}
+            viewportHeight="clamp(380px, 54vh, 580px)"
+            hint="Колесо — масштаб, перетаскивание узла — перемещение окна, фона — сдвиг"
+            onScaleChange={(s) => {
+              scaleRef.current = s;
+            }}
+          >
+            <div className="map-canvas" ref={canvasRef} style={{ width: canvasW, height: canvasH }}>
+              <svg className="map-svg" width={canvasW} height={canvasH}>
+                <defs>
+                  <marker id="trArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#64748b" />
+                  </marker>
+                  <marker id="trArrowActive" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb" />
+                  </marker>
+                </defs>
+                {lines.map((l) => (
+                  <line
+                    key={l.id}
+                    x1={l.x1}
+                    y1={l.y1}
+                    x2={l.x2}
+                    y2={l.y2}
+                    stroke={l.active ? '#2563eb' : '#64748b'}
+                    strokeWidth={l.active ? 2.2 : 1.5}
+                    markerEnd={l.active ? 'url(#trArrowActive)' : 'url(#trArrow)'}
+                  />
+                ))}
+              </svg>
 
-            {windows.map((w) => {
-              const pos = positions[w.id] ?? { x: 20, y: 20 };
-              const isSource = addFrom === w.id;
-              return (
-                <div
-                  key={w.id}
-                  className={`map-node${selectedWindow === w.id ? ' selected' : ''}`}
-                  style={{
-                    left: pos.x,
-                    top: pos.y,
-                    borderLeftColor: isSource ? '#f59e0b' : '#2563eb',
-                    background: isSource ? '#fffbeb' : '#fff',
-                  }}
-                  onMouseDown={(e) => onMouseDown(e, w.id)}
-                  onClick={() => onWindowClick(w.id)}
-                  title="Перетащите, чтобы переместить окно"
-                >
-                  {w.name}
-                </div>
-              );
-            })}
-          </div>
+              {windows.map((w) => {
+                const pos = positions[w.id] ?? { x: 20, y: 20 };
+                const isSource = addFrom === w.id;
+                return (
+                  <div
+                    key={w.id}
+                    data-nopan
+                    className={`map-node${selectedWindow === w.id ? ' selected' : ''}`}
+                    style={{
+                      left: pos.x,
+                      top: pos.y,
+                      borderLeftColor: isSource ? '#f59e0b' : '#2563eb',
+                      background: isSource ? '#fffbeb' : '#fff',
+                    }}
+                    onMouseDown={(e) => onMouseDown(e, w.id)}
+                    onClick={() => onWindowClick(w.id)}
+                    title="Перетащите, чтобы переместить окно"
+                  >
+                    {w.name}
+                  </div>
+                );
+              })}
+            </div>
+          </ZoomPane>
 
           <div className="card">
             {selected ? (

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { UseCase } from '../types';
+import ZoomPane from './ZoomPane';
 
 interface Props {
   useCases: UseCase[];
@@ -43,12 +44,22 @@ export default function UseCaseDiagram({ useCases, projectName }: Props) {
     return { actors, actorPos, ucPos, lines, width, height };
   }, [useCases]);
 
+  if (useCases.length === 0) {
+    return <div className="muted small">В таблице прецедентов пока нет строк — диаграмма появится после добавления.</div>;
+  }
+
   return (
-    <div style={{ border: '1px solid var(--line)', borderRadius: 12, background: '#fff', overflow: 'hidden' }}>
+    <ZoomPane
+      contentWidth={layout.width}
+      contentHeight={layout.height}
+      viewportHeight="clamp(360px, 54vh, 560px)"
+      hint="Колесо — масштаб, перетаскивание фона — сдвиг"
+    >
       <svg
+        width={layout.width}
+        height={layout.height}
         viewBox={`0 0 ${layout.width} ${layout.height}`}
-        preserveAspectRatio="xMidYMid meet"
-        style={{ display: 'block', width: '100%', height: 'auto' }}
+        style={{ display: 'block', background: '#fff', borderRadius: 12 }}
       >
         <rect x={300} y={24} width={480} height={layout.height - 48} rx={14} fill="#f8fafc" stroke="#cbd5e1" />
         <text x={540} y={48} textAnchor="middle" fontSize={12} fontWeight={700} fill="#475569">
@@ -112,6 +123,6 @@ export default function UseCaseDiagram({ useCases, projectName }: Props) {
           );
         })}
       </svg>
-    </div>
+    </ZoomPane>
   );
 }
