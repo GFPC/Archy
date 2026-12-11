@@ -7,7 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const BASE = process.env.API_URL ?? 'http://127.0.0.1:4000/api';
-const DEMO_REPO = `file:///${path.resolve('.work/demo-repo').replace(/\\/g, '/')}`;
+// file-URL: на Windows абсолютный путь начинается с диска (F:/...), на Linux — со слэша (/home/...),
+// поэтому третий слэш добавляется только когда путь не начинается со слэша.
+const demoRepoAbs = path.resolve('.work/demo-repo').replace(/\\/g, '/');
+const DEMO_REPO = `file://${demoRepoAbs.startsWith('/') ? '' : '/'}${demoRepoAbs}`;
 
 let token = null;
 let passed = 0;
