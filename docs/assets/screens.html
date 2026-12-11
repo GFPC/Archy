@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Макеты экранных форм системы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #0f172a;
+      color: #1e293b;
+      padding: 30px 20px;
+      line-height: 1.5;
+    }
+    
+    .page-header {
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .nav-bar {
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      background: #1e293b;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .nav-bar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #0f172a;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .screen-container {
+      max-width: 760px;
+      margin: 0 auto 50px auto;
+    }
+    .screen-label {
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .screen-label span.badge {
+      background: #3b82f6;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .screen-label span.badge-alt {
+      background: #ef4444;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* Window mockup styling */
+    .mockup-window {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .window-titlebar {
+      background: #ffffff;
+      padding: 14px 20px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .window-back {
+      color: #64748b;
+      font-size: 13px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .window-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      pointer-events: none;
+    }
+    .window-body {
+      padding: 24px;
+    }
+
+    /* Form controls */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%2364748b'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .form-hint {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-block {
+      width: 100%;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+    .btn-dark {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background: #0f172a;
+    }
+    .btn-green {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .btn-green:hover {
+      background: #15803d;
+    }
+    .btn-slate {
+      background: #334155;
+      color: #ffffff;
+    }
+    .btn-slate:hover {
+      background: #1e293b;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Cards & Checkbox items */
+    .check-card {
+      display: flex;
+      align-items: center;
+      padding: 9px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #0f172a;
+      transition: background 0.15s;
+    }
+    .check-card:hover {
+      background: #f8fafc;
+    }
+    .svg-check {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border-radius: 4px;
+      background: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+    }
+    .svg-check svg {
+      width: 10px;
+      height: 10px;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+      fill: none;
+    }
+    .svg-uncheck {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      margin-right: 12px;
+    }
+
+    /* Radio buttons */
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+    }
+    .radio-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .upload-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+    .upload-sub {
+      font-size: 12px;
+      color: #16a34a;
+      font-weight: 500;
+    }
+
+    /* Badges & Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill-green {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .pill-blue {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .pill-yellow {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .pill-red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Auth two columns */
+    .auth-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .auth-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .auth-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Dashboard project list */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .project-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+    }
+    .project-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .project-info p {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .project-badges {
+      display: flex;
+      gap: 8px;
+    }
+    .quick-actions {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Code Preview Layout */
+    .preview-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 16px;
+      height: 380px;
+      margin-bottom: 18px;
+    }
+    .tree-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px 10px;
+      background: #ffffff;
+      overflow-y: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .tree-row.active {
+      background: #eff6ff;
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .tree-indent-1 { padding-left: 16px; }
+    .tree-indent-2 { padding-left: 28px; }
+    .tree-indent-3 { padding-left: 40px; }
+    .code-panel {
+      background: #1e1e1e;
+      border-radius: 6px;
+      padding: 14px;
+      color: #d4d4d4;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-y: auto;
+      white-space: pre;
+      border: 1px solid #333333;
+    }
+    .code-kw { color: #569cd6; font-weight: 600; }
+    .code-str { color: #ce9178; }
+    .code-fn { color: #dcdcaa; }
+    .code-comment { color: #6a9955; font-style: italic; }
+    .code-cls { color: #4ec9b0; }
+
+    /* Verification Report items */
+    .report-stat-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .report-stat-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+    .report-stat-sub {
+      font-size: 12px;
+      color: #1d4ed8;
+    }
+    .diff-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: #ffffff;
+    }
+    .diff-item.diff-warn {
+      border-color: #fde68a;
+      background: #fffbeb;
+    }
+    .diff-item.diff-err {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .diff-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .diff-content p {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .diff-content .code-hint {
+      color: #b91c1c;
+      font-family: monospace;
+      margin-top: 3px;
+    }
+
+    /* Modal / Alert for alternative scenario */
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .alert-danger {
+      background: #fef2f2;
+      border: 1px solid #f87171;
+      color: #991b1b;
+    }
+    .alert-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .alert-desc {
+      font-size: 12px;
+      color: #b91c1c;
+    }
+    .modal-overlay {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 30px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .modal-icon-err {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .modal-h {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-p {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+  
+
+
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px}
+.tbl th{background:#f1f5f9;color:#334155;text-align:left;padding:7px 10px;border:1px solid #e2e8f0;font-weight:700}
+.tbl td{padding:7px 10px;border:1px solid #e2e8f0;color:#0f172a}
+.tbl tr.sel td{background:#eff6ff}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid #e2e8f0}
+.tab{padding:8px 14px;font-size:13px;font-weight:600;color:#64748b;border-bottom:2px solid transparent}
+.tab.on{color:#2563eb;border-bottom-color:#2563eb}
+.sec{font-size:14px;font-weight:700;color:#0f172a;margin:0 0 8px 0}
+textarea.form-input{height:auto;padding:8px 12px;font-family:inherit;resize:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.thumb{width:44px;height:30px;border:1px solid #cbd5e1;border-radius:3px;background:linear-gradient(#e2e8f0,#f8fafc);display:inline-block;vertical-align:middle;margin-right:8px}
+
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Экранные формы системы</h1>
+    <p>Макеты окон веб-интерфейса</p>
+  </div>
+
+  <!-- Navigation bar -->
+  <div class="nav-bar">
+    <a href="#screen3">1. Авторизация</a>
+    <a href="#screen4">2. Главная панель</a>
+    <a href="#screen5">3. Создание проекта</a>
+    <a href="#screen6">4. Редактор прецедентов</a>
+    <a href="#screen7">5. Макеты окон</a>
+    <a href="#screen8">6. Карта переходов</a>
+    <a href="#screen9">7. Модель данных</a>
+    <a href="#screen10">8. Проверка модели</a>
+    <a href="#screen11">9. Генерация каркаса</a>
+    <a href="#screen12">10. Верификация</a>
+    <a href="#screen13">11. Сопоставление с кодом</a>
+    <a href="#screen14">12. Отчёт верификации</a>
+    <a href="#screen15">13. Обратное проектирование</a>
+    <a href="#screen16">14. Экспорт ТЗ</a>
+    <a href="#screen17">15. Настройки LLM</a>
+    <a href="#screen18">16. Мониторинг моделей</a>
+    <a href="#screen-alt1">Ошибка входа</a>
+    <a href="#screen-alt2">Модель неполна</a>
+  </div>
+
+  <!-- SCREEN 3: AUTH (Рисунок 3) -->
+  <div class="screen-container" id="screen3">
+    <div class="screen-label">
+      <span>Рисунок 3 – Окно авторизации и регистрации</span>
+      <span class="badge">Прецедент 1.1</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <span class="window-title">Авторизация и регистрация</span>
+      </div>
+      <div class="window-body">
+        <div class="auth-columns">
+          <div class="auth-box">
+            <h2 class="auth-title">Авторизация</h2>
+            <div class="form-group">
+              <label class="form-label">Email / Логин</label>
+              <input type="text" class="form-input" value="user@company.ru">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Пароль</label>
+              <input type="password" class="form-input" value="••••••••••••">
+            </div>
+            <button class="btn btn-dark btn-block" style="margin-top: 14px;">Войти в систему</button>
+          </div>
+
+          <div class="auth-box">
+            <h2 class="auth-title">Регистрация</h2>
+            <div class="form-group">
+              <label class="form-label">ФИО</label>
+              <input type="text" class="form-input" value="Иванов Алексей">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="text" class="form-input" value="ivanov@company.ru">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Пароль</label>
+              <input type="text" class="form-input" value="Минимум 8 символов" style="color: #94a3b8;">
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top: 14px;">Зарегистрироваться</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: DASHBOARD (Рисунок 4) -->
+  <div class="screen-container" id="screen4">
+    <div class="screen-label">
+      <span>Рисунок 4 – Главная панель управления</span>
+      <span class="badge">Прецедент 1.2</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <span class="window-title">Главная панель управления</span>
+      </div>
+      <div class="window-body">
+        <div class="dash-header">
+          <h2 style="font-size: 17px; font-weight: 700; color: #0f172a;">Проекты</h2>
+          <button class="btn btn-primary" style="height: 36px; padding: 0 14px;">+ Новый проект</button>
+        </div>
+
+        <input type="text" class="form-input" placeholder="Поиск проекта по названию" style="margin-bottom: 14px;">
+
+        <div class="project-card">
+          <div class="project-info">
+            <h3>Сервис доставки заказов</h3>
+            <p>Python / FastAPI, React / TypeScript</p>
+            <div class="project-badges">
+              <span class="pill pill-green">Каркас создан</span>
+              <span class="pill pill-blue">Верификация 75%</span>
+            </div>
+          </div>
+          <button class="btn btn-dark" style="height: 34px; padding: 0 14px;">Открыть &rarr;</button>
+        </div>
+
+        <div class="project-card">
+          <div class="project-info">
+            <h3>Банковский биллинг</h3>
+            <p>Go, PostgreSQL, Vue</p>
+            <div class="project-badges">
+              <span class="pill pill-yellow">Восстановлено из кода</span>
+            </div>
+          </div>
+          <button class="btn btn-dark" style="height: 34px; padding: 0 14px;">Открыть &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: NEW PROJECT (Рисунок 5) -->
+  <div class="screen-container" id="screen5">
+    <div class="screen-label">
+      <span>Рисунок 5 – Создание нового проекта</span>
+      <span class="badge">Прецедент 1.3</span>
+    </div>
+    <div class="mockup-window"><div class="window-titlebar">
+<a href="#" class="window-back">&larr; Назад</a><span class="window-title">Создание нового проекта</span></div>
+<div class="window-body">
+<div class="form-group"><label class="form-label">Название системы / проекта</label><input type="text" class="form-input" value="Сервис доставки заказов"></div>
+<div class="form-group"><label class="form-label">Архитектурный шаблон</label><select class="form-select"><option>Clean Architecture</option></select></div>
+<div class="form-group"><label class="form-label">Целевой стек бэкенда</label><select class="form-select"><option>Python / FastAPI</option></select></div>
+<div class="form-group"><label class="form-label">Целевой стек фронтенда</label><select class="form-select"><option>React / TypeScript</option></select></div>
+<div class="form-group"><label class="form-label">Языковая модель</label><select class="form-select"><option>Claude 3.5 Sonnet</option></select></div>
+<button class="btn btn-primary btn-block" style="margin-top:10px">Создать проект и перейти к редактированию ТЗ</button></div></div>
+  </div>
+
+  <!-- SCREEN 6: USE CASE EDITOR (Рисунок 6) -->
+  <div class="screen-container" id="screen6">
+    <div class="screen-label">
+      <span>Рисунок 6 – Редактор прецедентов</span>
+      <span class="badge">Прецедент 1.4</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Редактор прецедентов</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Прецеденты</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Окна</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Переходы</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Данные</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Проверка</div></div>
+        <table class="tbl"><tr><th>Код</th><th>Название прецедента</th><th>Актор</th><th>Окно</th><th>Полнота</th></tr>
+<tr class="sel"><td>UC-01</td><td>Создание заявки на доставку</td><td>Клиент</td><td>Форма заявки</td><td><span class="pill pill-green">Заполнен</span></td></tr>
+<tr><td>UC-02</td><td>Назначение курьера</td><td>Диспетчер</td><td>Диалог назначения курьера</td><td><span class="pill pill-green">Заполнен</span></td></tr>
+<tr><td>UC-03</td><td>Просмотр заказов клиентом</td><td>Клиент</td><td>Список заказов клиента</td><td><span class="pill pill-green">Заполнен</span></td></tr>
+<tr><td>UC-04</td><td>Отмена заказа клиентом</td><td>Клиент</td><td>Карточка заказа</td><td><span class="pill pill-yellow">Черновик</span></td></tr></table>
+        <div style="display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start">
+          <div>
+            <div class="sec">Прецедент UC-01</div>
+            <div class="form-group"><label class="form-label">Название прецедента</label><input type="text" class="form-input" value="Создание заявки на доставку"></div>
+            <div class="form-group"><label class="form-label">Предусловия</label><textarea class="form-input" rows="2">Клиент авторизован, открыто окно «Форма заявки».</textarea></div>
+            <div class="form-group"><label class="form-label">Основной сценарий</label><textarea class="form-input" rows="3">1. Клиент вводит адрес забора и адрес доставки.&#10;2. Клиент нажимает кнопку «Создать заявку».</textarea></div>
+            <div class="form-group"><label class="form-label">Постусловие</label><textarea class="form-input" rows="2">Заявка сохранена со статусом «Новая».</textarea></div>
+            <div class="form-group"><label class="form-label">Альтернативные сценарии</label><div style="border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;margin-bottom:8px;background:#f8fafc"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="text" class="form-input" style="height:30px;font-size:12px" value="Условие: адрес не указан"><span style="color:#94a3b8;font-size:16px">&times;</span></div><textarea class="form-input" rows="1" style="font-size:12px">Система выводит сообщение об ошибке.</textarea></div><div style="border:1px solid #e2e8f0;border-radius:6px;padding:8px 10px;margin-bottom:8px;background:#f8fafc"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="text" class="form-input" style="height:30px;font-size:12px" value="Условие: адрес вне зоны доставки"><span style="color:#94a3b8;font-size:16px">&times;</span></div><textarea class="form-input" rows="1" style="font-size:12px">Система выводит сообщение, заявка не создаётся.</textarea></div><button class="btn btn-secondary" style="height:32px;padding:0 12px;font-size:12px">+ Альтернативный сценарий</button></div>
+          </div>
+          <div>
+            <div class="sec">Диаграмма прецедентов</div>
+            <svg width="280" height="230" viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><rect x="0.5" y="0.5" width="279" height="229" fill="#fff" stroke="#e2e8f0"/><circle cx="30" cy="50" r="7" fill="none" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="57" x2="30" y2="74" stroke="#1e293b" stroke-width="1.5"/><line x1="21" y1="63" x2="39" y2="63" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="74" x2="22" y2="88" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="74" x2="38" y2="88" stroke="#1e293b" stroke-width="1.5"/><text x="30" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Клиент</text><circle cx="30" cy="150" r="7" fill="none" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="157" x2="30" y2="174" stroke="#1e293b" stroke-width="1.5"/><line x1="21" y1="163" x2="39" y2="163" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="174" x2="22" y2="188" stroke="#1e293b" stroke-width="1.5"/><line x1="30" y1="174" x2="38" y2="188" stroke="#1e293b" stroke-width="1.5"/><text x="30" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Диспетчер</text><g stroke="#475569" stroke-width="1"><line x1="42" y1="70" x2="104" y2="32"/><line x1="42" y1="70" x2="104" y2="92"/><line x1="42" y1="70" x2="104" y2="152"/><line x1="42" y1="170" x2="104" y2="200"/></g><ellipse cx="190" cy="32" rx="86" ry="21" fill="#E5E7EB" stroke="#2563EB" stroke-width="1.3"/><text x="190" y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">Создание заявки</text><text x="190" y="40.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">на доставку</text><ellipse cx="190" cy="92" rx="86" ry="21" fill="#E5E7EB" stroke="#2563EB" stroke-width="1.3"/><text x="190" y="89.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">Просмотр заказов</text><text x="190" y="100.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">клиентом</text><ellipse cx="190" cy="152" rx="86" ry="21" fill="#E5E7EB" stroke="#2563EB" stroke-width="1.3"/><text x="190" y="149.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">Отмена заказа</text><text x="190" y="160.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">клиентом</text><ellipse cx="190" cy="200" rx="86" ry="21" fill="#E5E7EB" stroke="#2563EB" stroke-width="1.3"/><text x="190" y="203.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#000">Назначение курьера</text></svg>
+            <button class="btn btn-secondary" style="width:100%;margin-top:10px;height:36px">Загрузить диаграмму</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px">
+          <button class="btn btn-secondary">+ Добавить прецедент</button><button class="btn btn-secondary">Удалить прецедент</button><button class="btn btn-primary">Сохранить прецедент</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 7: WINDOWS AND TRANSITIONS (Рисунок 7) -->
+  <div class="screen-container" id="screen7">
+    <div class="screen-label">
+      <span>Рисунок 7 – Макеты окон</span>
+      <span class="badge">Прецедент 1.5</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Макеты окон</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Прецеденты</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Окна</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Переходы</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Данные</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Проверка</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="sec" style="margin:0">Окна проекта</div>
+          <button class="btn btn-primary" style="height:34px;padding:0 14px">+ Добавить окно</button>
+        </div>
+        <div style="display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="35.0" y="22" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="35.0" y="34" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="42.0" y="50" width="56.0" height="9" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Вход</div></div><div style="border:2px solid #2563eb;background:#eff6ff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="20" width="124" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="32" width="124" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="44" width="74.39999999999999" height="6" rx="2" fill="#cbd5e1"/><rect x="88" y="72" width="44" height="9" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Форма заявки</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="124" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="92" y="74" width="40" height="8" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Список заказов клиента</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="70.0" height="8" rx="2" fill="#94a3b8"/><rect x="8" y="32" width="124" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="42" width="110" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="52" width="84.0" height="6" rx="2" fill="#cbd5e1"/><rect x="88" y="73" width="44" height="9" rx="2" fill="#dc2626"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Карточка заказа</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="124" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="124" height="7" rx="2" fill="#e2e8f0"/><rect x="92" y="74" width="40" height="8" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Панель диспетчера</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="14" y="22" width="112" height="6" rx="2" fill="#cbd5e1"/><rect x="14" y="36" width="112" height="6" rx="2" fill="#cbd5e1"/><rect x="80" y="70" width="22" height="9" rx="2" fill="#cbd5e1"/><rect x="106" y="70" width="22" height="9" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Диалог назначения курьера</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="35.0" y="22" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="35.0" y="34" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="42.0" y="50" width="56.0" height="9" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Отчёт по доставкам</div></div><div style="border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px"><div style="margin-bottom:6px"><svg width="140" height="88" viewBox="0 0 140 88" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="139" height="87" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="139" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="35.0" y="22" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="35.0" y="34" width="70.0" height="6" rx="2" fill="#cbd5e1"/><rect x="42.0" y="50" width="56.0" height="9" rx="2" fill="#2563eb"/></svg></div><div style="font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.25">Настройки уведомлений</div></div></div>
+          <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px">
+            <div class="sec">Окно «Форма заявки»</div>
+            <div style="border:1px solid #cbd5e1;border-radius:6px;padding:6px;margin-bottom:10px;background:#f8fafc"><svg width="250" height="150" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="249" height="149" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="249" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="20" width="234" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="32" width="234" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="44" width="140.4" height="6" rx="2" fill="#cbd5e1"/><rect x="198" y="134" width="44" height="9" rx="2" fill="#2563eb"/></svg></div>
+            <div class="form-group"><label class="form-label">Название окна</label><input type="text" class="form-input" value="Форма заявки"></div>
+            <label class="form-label">Прецеденты в этом окне</label>
+            <div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-01 Создание заявки на доставку</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-02 Назначение курьера</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-03 Просмотр заказов клиентом</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-04 Отмена заказа клиентом</span></div>
+            <button class="btn btn-secondary" style="width:100%;height:34px;margin-top:6px">Заменить макет</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+          <button class="btn btn-secondary">Удалить окно</button><button class="btn btn-primary">Сохранить окно</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 9: DATA MODEL (Рисунок 8) -->
+  <!-- SCREEN 8: TRANSITIONS MAP (Рисунок 8) -->
+  <div class="screen-container" id="screen8" style="max-width:880px">
+    <div class="screen-label">
+      <span>Рисунок 8 – Карта переходов</span>
+      <span class="badge">Прецедент 1.6</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Карта переходов</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Прецеденты</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Окна</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Переходы</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Данные</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Проверка</div></div>
+        <div style="display:flex;gap:10px;margin-bottom:12px">
+          <button class="btn btn-primary" style="height:34px;padding:0 14px">+ Добавить переход</button>
+          <span style="font-size:12px;color:#64748b;align-self:center">Нажмите на исходное окно, затем на целевое</span>
+        </div>
+        <div style="display:grid;grid-template-columns:130px 440px 226px;gap:18px;align-items:start">
+          <div><div class="sec">Окна</div><div style="font-size:10.5px;color:#64748b;margin-bottom:8px">Перетащите окно на поле</div><div style="display:flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:6px;padding:5px;margin-bottom:6px;background:#fff"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="43" height="29" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="43" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="28" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="-4" y="16" width="40" height="8" rx="2" fill="#2563eb"/></svg><span style="font-size:10.5px;font-weight:600;color:#0f172a;line-height:1.2">Панель диспетчера</span></div><div style="display:flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:6px;padding:5px;margin-bottom:6px;background:#fff"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="43" height="29" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="43" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="14" y="22" width="16" height="6" rx="2" fill="#cbd5e1"/><rect x="14" y="36" width="16" height="6" rx="2" fill="#cbd5e1"/><rect x="-16" y="12" width="22" height="9" rx="2" fill="#cbd5e1"/><rect x="10" y="12" width="22" height="9" rx="2" fill="#2563eb"/></svg><span style="font-size:10.5px;font-weight:600;color:#0f172a;line-height:1.2">Диалог назначения курьера</span></div><div style="display:flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:6px;padding:5px;margin-bottom:6px;background:#fff"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="43" height="29" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="43" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="28" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="-4" y="16" width="40" height="8" rx="2" fill="#2563eb"/></svg><span style="font-size:10.5px;font-weight:600;color:#0f172a;line-height:1.2">Отчёт по доставкам</span></div><div style="display:flex;align-items:center;gap:8px;border:1px solid #cbd5e1;border-radius:6px;padding:5px;margin-bottom:6px;background:#fff"><svg width="44" height="30" viewBox="0 0 44 30" xmlns="http://www.w3.org/2000/svg" style="display:block"><rect x="0.5" y="0.5" width="43" height="29" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="43" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="28" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="28" height="7" rx="2" fill="#e2e8f0"/><rect x="-4" y="16" width="40" height="8" rx="2" fill="#2563eb"/></svg><span style="font-size:10.5px;font-weight:600;color:#0f172a;line-height:1.2">Настройки уведомлений</span></div></div>
+          <div><svg width="440" height="330" viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><defs><marker id="an" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#64748b"/></marker><marker id="as" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#2563eb"/></marker></defs><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#cbd5e1"/></pattern></defs><rect x="0.5" y="0.5" width="439" height="329" fill="#f8fafc" stroke="#cbd5e1"/><rect x="0.5" y="0.5" width="439" height="329" fill="url(#g)"/><line x1="128" y1="70" x2="168" y2="138" stroke="#64748b" stroke-width="1.5" marker-end="url(#an)"/><rect x="121.0" y="100" width="34.0" height="14" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/><text x="138" y="111" text-anchor="middle" font-size="9" fill="#334155" font-weight="400">Войти</text><line x1="262" y1="118" x2="318" y2="96" stroke="#2563eb" stroke-width="2.4" marker-end="url(#as)"/><rect x="209.6" y="92" width="80.8" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/><text x="250" y="103" text-anchor="middle" font-size="9" fill="#1d4ed8" font-weight="700">+ Новая заявка</text><line x1="384" y1="98" x2="286" y2="158" stroke="#64748b" stroke-width="1.5" marker-end="url(#an)"/><rect x="341.6" y="130" width="80.8" height="14" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/><text x="382" y="141" text-anchor="middle" font-size="9" fill="#334155" font-weight="400">Создать заявку</text><line x1="284" y1="190" x2="322" y2="232" stroke="#64748b" stroke-width="1.5" marker-end="url(#an)"/><rect x="203.6" y="216" width="80.8" height="14" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/><text x="244" y="227" text-anchor="middle" font-size="9" fill="#334155" font-weight="400">Клик по строке</text><line x1="372" y1="232" x2="286" y2="178" stroke="#64748b" stroke-width="1.5" marker-end="url(#an)"/><rect x="311.6" y="198" width="80.8" height="14" rx="3" fill="#fff" stroke="#64748b" stroke-width="0.8"/><text x="352" y="209" text-anchor="middle" font-size="9" fill="#334155" font-weight="400">Отменить заказ</text><g transform="translate(10,12)"><rect x="0" y="0" width="118" height="86" rx="7" fill="#fff" stroke="#475569" stroke-width="1.4"/><g transform="translate(6,6)"><rect x="0.5" y="0.5" width="105" height="51" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="105" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="26.5" y="22" width="53.0" height="6" rx="2" fill="#cbd5e1"/><rect x="26.5" y="34" width="53.0" height="6" rx="2" fill="#cbd5e1"/><rect x="31.799999999999997" y="50" width="42.400000000000006" height="9" rx="2" fill="#2563eb"/></g><text x="59.0" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Вход</text></g><g transform="translate(168,118)"><rect x="0" y="0" width="118" height="86" rx="7" fill="#fff" stroke="#475569" stroke-width="1.4"/><g transform="translate(6,6)"><rect x="0.5" y="0.5" width="105" height="51" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="105" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="90" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="30" width="90" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="41" width="90" height="7" rx="2" fill="#e2e8f0"/><rect x="8" y="52" width="90" height="7" rx="2" fill="#e2e8f0"/><rect x="58" y="38" width="40" height="8" rx="2" fill="#2563eb"/></g><text x="59.0" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Список заказов клиента</text></g><g transform="translate(300,10)"><rect x="0" y="0" width="118" height="86" rx="7" fill="#fff" stroke="#475569" stroke-width="1.4"/><g transform="translate(6,6)"><rect x="0.5" y="0.5" width="105" height="51" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="105" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="20" width="90" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="32" width="90" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="44" width="54.0" height="6" rx="2" fill="#cbd5e1"/><rect x="54" y="36" width="44" height="9" rx="2" fill="#2563eb"/></g><text x="59.0" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Форма заявки</text></g><g transform="translate(300,232)"><rect x="0" y="0" width="118" height="86" rx="7" fill="#fff" stroke="#475569" stroke-width="1.4"/><g transform="translate(6,6)"><rect x="0.5" y="0.5" width="105" height="51" rx="3" fill="#fff" stroke="#94a3b8"/><rect x="0.5" y="0.5" width="105" height="11" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><rect x="8" y="19" width="53.0" height="8" rx="2" fill="#94a3b8"/><rect x="8" y="32" width="90" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="42" width="76" height="6" rx="2" fill="#cbd5e1"/><rect x="8" y="52" width="63.599999999999994" height="6" rx="2" fill="#cbd5e1"/><rect x="54" y="37" width="44" height="9" rx="2" fill="#dc2626"/></g><text x="59.0" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Карточка заказа</text></g></svg></div>
+          <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px">
+            <div class="sec">Переход</div>
+            <div class="form-group"><label class="form-label">Из окна</label><input type="text" class="form-input" value="Список заказов клиента" style="background:#f1f5f9"></div>
+            <div class="form-group"><label class="form-label">В окно</label><input type="text" class="form-input" value="Форма заявки" style="background:#f1f5f9"></div>
+            <div class="form-group"><label class="form-label">Действие</label><input type="text" class="form-input" value="Кнопка «+ Новая заявка»"></div>
+            <div class="form-group"><label class="form-label">Условие</label><input type="text" class="form-input" placeholder="Если переход не всегда" style="font-size:12px"></div>
+            <div class="form-group"><label class="form-label">Прецедент</label><select class="form-select"><option>UC-01 Создание заявки</option></select></div>
+            <button class="btn btn-secondary" style="width:100%;height:34px">Удалить переход</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" style="margin-top:16px">Сохранить карту</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-container" id="screen9">
+    <div class="screen-label">
+      <span>Рисунок 9 – Модель данных</span>
+      <span class="badge">Прецедент 1.7</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Модель данных</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Прецеденты</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Окна</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Переходы</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Данные</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Проверка</div></div>
+        <div style="display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start">
+          <div>
+            <div class="tree-panel" style="min-height:150px"><div class="tree-row"><strong>&or; Сущности</strong></div><div class="tree-row tree-indent-1 active">Order</div><div class="tree-row tree-indent-1" style="color:#64748b">Client</div><div class="tree-row tree-indent-1" style="color:#64748b">Courier</div><div class="tree-row tree-indent-1" style="color:#64748b">Address</div><div class="tree-row tree-indent-1" style="color:#64748b">Report</div></div>
+            <button class="btn btn-secondary" style="width:100%;height:34px;margin-top:8px">+ Сущность</button>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div class="sec" style="margin:0">Сущность Order</div>
+              <button class="btn btn-secondary" style="height:30px;padding:0 12px">+ Добавить поле</button>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <tr style="color:#334155"><th style="text-align:left;padding:4px">Поле</th><th style="text-align:left;padding:4px">Тип</th><th style="padding:4px">Обяз.</th><th style="text-align:left;padding:4px">Ограничение</th><th></th></tr>
+              <tr><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">id</div></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px;display:flex;justify-content:space-between">uuid<span style="color:#64748b">&#9662;</span></div></td><td style="padding:3px 4px;text-align:center"><span class="svg-check" style="margin:0"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">уникальное</div></td><td style="padding:3px 2px;color:#94a3b8;font-size:14px">&times;</td></tr><tr><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">pickup_address</div></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px;display:flex;justify-content:space-between">string<span style="color:#64748b">&#9662;</span></div></td><td style="padding:3px 4px;text-align:center"><span class="svg-check" style="margin:0"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">до 255 символов</div></td><td style="padding:3px 2px;color:#94a3b8;font-size:14px">&times;</td></tr><tr><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">delivery_address</div></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px;display:flex;justify-content:space-between">string<span style="color:#64748b">&#9662;</span></div></td><td style="padding:3px 4px;text-align:center"><span class="svg-check" style="margin:0"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">до 255 символов</div></td><td style="padding:3px 2px;color:#94a3b8;font-size:14px">&times;</td></tr>
+              <tr><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">status</div></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px;display:flex;justify-content:space-between">enum<span style="color:#64748b">&#9662;</span></div></td><td style="padding:3px 4px;text-align:center"><span class="svg-check" style="margin:0"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">Новая, Назначена, Отменена</div></td><td style="padding:3px 2px;color:#94a3b8;font-size:14px">&times;</td></tr><tr><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px">courier_id</div></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px;display:flex;justify-content:space-between">ссылка на Courier<span style="color:#64748b">&#9662;</span></div></td><td style="padding:3px 4px;text-align:center"><span style="display:inline-block;width:16px;height:16px;border:1.5px solid #94a3b8;border-radius:4px;background:#fff"></span></td><td style="padding:3px 4px"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:4px 8px;font-size:11.5px;background:#fff;min-height:26px"></div></td><td style="padding:3px 2px;color:#94a3b8;font-size:14px">&times;</td></tr>
+            </table>
+          </div>
+        </div>
+        <div style="border-top:1px solid #e2e8f0;margin:16px 0 12px 0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start">
+          <div><div class="sec">Данные прецедента</div><select class="form-select"><option>UC-01 Создание заявки</option></select></div>
+          <div><div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:8px">Входные поля</div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Order.pickup_address</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Order.delivery_address</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>Order.status</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>Order.courier_id</span></div></div>
+          <div><div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:8px">Выходные поля</div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Order.id</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Order.status</span></div><div style="display:flex;align-items:center;font-size:12px;color:#0f172a;margin-bottom:6px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>Order.courier_id</span></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+          <button class="btn btn-secondary">Удалить сущность</button><button class="btn btn-primary">Сохранить модель</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 10: MODEL CHECK (Рисунок 9) -->
+  <div class="screen-container" id="screen10">
+    <div class="screen-label">
+      <span>Рисунок 10 – Проверка полноты модели ТЗ</span>
+      <span class="badge">Прецедент 1.8</span>
+    </div>
+    <div class="mockup-window"><div class="window-titlebar">
+<a href="#" class="window-back">&larr; Назад</a><span class="window-title">Проверка полноты модели ТЗ</span></div>
+<div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Прецеденты</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Окна</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Переходы</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Данные</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Проверка</div></div>
+<div class="report-stat-card"><div class="report-stat-title">Замечаний: 2, критичных: 0</div>
+<div class="report-stat-sub">Прецедентов: 8, окон: 8, переходов: 11, сущностей: 5</div></div>
+<div class="sec">Результаты проверки:</div>
+<div class="diff-item"><div class="diff-content"><h4>Все окна достижимы по карте переходов</h4><p>Недостижимых окон нет.</p></div><span class="pill pill-green">Пройдено</span></div>
+<div class="diff-item diff-warn"><div class="diff-content"><h4 style="color:#92400e">UC-04: Отмена заказа клиентом</h4><p>Не заполнены постусловие и альтернативный сценарий.</p></div><span class="pill pill-yellow">Замечание</span></div>
+<div class="diff-item diff-warn"><div class="diff-content"><h4 style="color:#92400e">Переход «Список заказов клиента → Карточка заказа»</h4><p>Переход не связан ни с одним прецедентом.</p></div><span class="pill pill-yellow">Замечание</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px">
+<button class="btn btn-secondary">Перепроверить</button><button class="btn btn-dark">Экспорт ТЗ</button><button class="btn btn-primary">К генерации каркаса</button></div></div></div>
+  </div>
+
+  <!-- SCREEN 11: SCAFFOLDING (Рисунок 10) -->
+  <div class="screen-container" id="screen11">
+    <div class="screen-label">
+      <span>Рисунок 11 – Генерация каркаса проекта</span>
+      <span class="badge">Прецедент 1.9</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Генерация каркаса проекта</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Каркас</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Верификация</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Обратное проектирование</div></div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 14px;margin-bottom:14px">
+          <div style="font-size:13px;font-weight:700;color:#0f172a">Сервис доставки заказов</div>
+          <div style="font-size:12px;color:#16a34a;font-weight:600">Прецедентов: 8, окон: 8, переходов: 11, сущностей: 5</div>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:8px">Прецеденты для генерации</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-01: Создание заявки на доставку</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-02: Назначение курьера</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-03: Просмотр заказов клиентом</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-04: Отмена заказа клиентом</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-05: Просмотр списка заявок диспетчером</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span style="display:inline-block;width:16px;height:16px;min-width:16px;border:1.5px solid #94a3b8;border-radius:4px;margin-right:8px;background:#fff"></span><span>UC-06: Авторизация пользователя</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-07: Уведомление клиента по SMS</span></div><div class="check-card" style="margin:0;padding:7px 10px;font-size:12px"><span class="svg-check" style="margin-right:8px"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>UC-08: Формирование отчёта по доставкам</span></div></div>
+        <button class="btn btn-dark btn-block" style="margin:6px 0 16px 0">Создать каркас</button>
+        <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:8px">Созданные файлы</div>
+        <div class="preview-layout">
+          <div class="tree-panel">
+            <div class="tree-row"><strong>&or; project_root/</strong></div>
+            <div class="tree-row tree-indent-1"><strong>&or; app/</strong></div>
+            <div class="tree-row tree-indent-2"><strong>&gt; domain/</strong></div>
+            <div class="tree-row tree-indent-3" style="color: #64748b;">models.py</div>
+            <div class="tree-row tree-indent-2"><strong>&or; use_cases/</strong></div>
+            <div class="tree-row tree-indent-3 active">&gt; create_order.py</div>
+            <div class="tree-row tree-indent-3" style="color: #64748b;">assign_courier.py</div>
+            <div class="tree-row tree-indent-2"><strong>&gt; api/</strong></div>
+            <div class="tree-row tree-indent-3" style="color: #64748b;">v1_routes.py</div>
+            <div class="tree-row tree-indent-2"><strong>&gt; schemas/</strong></div>
+            <div class="tree-row tree-indent-3" style="color: #64748b;">order_dto.py</div>
+            <div class="tree-row tree-indent-1" style="color: #64748b;">requirements.txt</div>
+            <div class="tree-row tree-indent-1" style="color: #64748b;">Dockerfile</div>
+          </div>
+
+          <div class="code-panel">
+<span class="code-comment"># Generated by Scaffolder (LLM)</span>
+<span class="code-kw">from</span> app.domain.models <span class="code-kw">import</span> Order
+<span class="code-kw">from</span> app.schemas.order_dto <span class="code-kw">import</span> OrderCreatedDTO
+
+<span class="code-kw">class</span> <span class="code-cls">CreateOrderUseCase</span>:
+    <span class="code-kw">def</span> <span class="code-fn">__init__</span>(self, repo: OrderRepository):
+        self.repo = repo
+
+    <span class="code-kw">async def</span> <span class="code-fn">execute</span>(self, dto: OrderCreatedDTO):
+        <span class="code-comment"># Validation of business rules</span>
+        order = Order.from_dto(dto)
+        <span class="code-kw">await</span> self.repo.save(order)
+        <span class="code-kw">return</span> order
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+          <button class="btn btn-green">Скачать ZIP проекта</button>
+          <button class="btn btn-slate">Редактировать код</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 12: PREVIEW SCAFFOLD (Рисунок 11 - NO GIT BUTTON!) -->
+  <div class="screen-container" id="screen12">
+    <div class="screen-label">
+      <span>Рисунок 12 – Верификация кода по ТЗ</span>
+      <span class="badge">Прецедент 1.10</span>
+    </div>
+    <div class="mockup-window"><div class="window-titlebar">
+<a href="#" class="window-back">&larr; Назад</a><span class="window-title">Верификация кода по ТЗ</span></div>
+<div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Каркас</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Верификация</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Обратное проектирование</div></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:11.5px;margin:-4px 0 14px 0;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><span style="display:inline-flex;align-items:center;gap:5px;color:#1d4ed8;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;font-size:10.5px;font-weight:700">1</span>Запуск</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#94a3b8;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e2e8f0;color:#64748b;font-size:10.5px;font-weight:700">2</span>Сопоставление</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#94a3b8;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e2e8f0;color:#64748b;font-size:10.5px;font-weight:700">3</span>Отчёт</span></div>
+<div class="form-group"><label class="form-label">Эталонная модель ТЗ проекта</label>
+<input type="text" class="form-input" value="Сервис доставки заказов"></div>
+<div class="form-group"><label class="form-label">Источник кода для проверки</label>
+<input type="text" class="form-input" value="https://github.com/myteam/delivery-service.git (ветка: main)"></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Полнота реализации сценариев прецедентов</span></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Соответствие окон и переходов компонентам и маршрутам интерфейса</span></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Ограничения и валидация входных данных</span></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Незадокументированные эндпоинты и скрытая бизнес-логика</span></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Обработка граничных условий и исключений</span></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 14px;margin:14px 0">
+<div style="font-size:13px;font-weight:700;color:#0f172a">Будет проверено файлов: 48</div></div>
+<button class="btn btn-primary btn-block">Запустить процесс верификации</button></div></div>
+  </div>
+
+  <!-- SCREEN 14: VERIFICATION REPORT (Рисунок 13) -->
+  <div class="screen-container" id="screen13">
+    <div class="screen-label">
+      <span>Рисунок 13 – Сопоставление с кодом</span>
+      <span class="badge">Прецедент 1.11</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Сопоставление с кодом</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Каркас</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Верификация</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Обратное проектирование</div></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:11.5px;margin:-4px 0 14px 0;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><span style="display:inline-flex;align-items:center;gap:5px;color:#16a34a;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:10.5px;font-weight:700">1</span>Запуск</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#1d4ed8;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;font-size:10.5px;font-weight:700">2</span>Сопоставление</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#94a3b8;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e2e8f0;color:#64748b;font-size:10.5px;font-weight:700">3</span>Отчёт</span></div>
+        <table style="width:100%;border-collapse:collapse">
+          <tr style="color:#334155;font-size:12px"><th style="text-align:left;padding:6px">Элемент ТЗ</th><th style="text-align:left;padding:6px;width:34%">Элемент кода</th><th style="text-align:left;padding:6px">Статус</th></tr>
+          <tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-01 Создание заявки на доставку</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">CreateOrderUseCase<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Подтверждено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-04 Отмена заказа клиентом</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">cancel_order()<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-blue">Предложено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-07 Уведомление клиента по SMS</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#94a3b8;display:flex;justify-content:space-between;min-height:28px">Выбрать элемент кода<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-red">Не найдено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Окно</span>Форма заявки</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">OrderForm<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Подтверждено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Окно</span>Карточка заказа</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">OrderCard<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-blue">Предложено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Переход</span>Список заказов клиента &rarr; Форма заявки</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">маршрут /orders/new<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Подтверждено</span></td></tr><tr><td style="padding:6px 6px;font-size:12px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Сущность</span>Order</td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><div style="border:1px solid #cbd5e1;border-radius:5px;padding:5px 8px;font-size:11.5px;background:#fff;color:#0f172a;display:flex;justify-content:space-between;min-height:28px">Order, OrderCreatedDTO<span style="color:#64748b">&#9662;</span></div></td><td style="padding:6px 6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-blue">Предложено</span></td></tr>
+        </table>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
+          <button class="btn btn-secondary">Подтвердить предложенные</button><button class="btn btn-primary">Построить отчёт</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-container" id="screen14">
+    <div class="screen-label">
+      <span>Рисунок 14 – Отчёт верификации кода по ТЗ</span>
+      <span class="badge">Прецедент 1.12</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Отчёт верификации кода по ТЗ</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Каркас</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Верификация</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Обратное проектирование</div></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:11.5px;margin:-4px 0 14px 0;padding:6px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px"><span style="display:inline-flex;align-items:center;gap:5px;color:#16a34a;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:10.5px;font-weight:700">1</span>Запуск</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#16a34a;font-weight:400"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:10.5px;font-weight:700">2</span>Сопоставление</span><span style="color:#cbd5e1">&rsaquo;</span><span style="display:inline-flex;align-items:center;gap:5px;color:#1d4ed8;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2563eb;color:#fff;font-size:10.5px;font-weight:700">3</span>Отчёт</span></div>
+        <div class="report-stat-card">
+          <div class="report-stat-title">Индекс соответствия: 75%</div>
+          <div class="report-stat-sub">Элементов: 32, соответствует: 24, расхождений: 5, не реализовано: 3</div>
+        </div>
+        <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:6px">Матрица трассируемости:</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+          <tr style="color:#334155;font-size:12px"><th style="text-align:left;padding:5px 6px">Элемент ТЗ</th><th style="text-align:left;padding:5px 6px">Код</th><th style="text-align:left;padding:5px 6px">Статус</th></tr>
+          <tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-01 Создание заявки на доставку</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">app/use_cases/create_order.py</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Соответствует</span></td></tr><tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-04 Отмена заказа клиентом</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">app/orders.py: cancel_order()</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-yellow">Расхождение</span></td></tr><tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Прецедент</span>UC-07 Уведомление клиента по SMS</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">&mdash;</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-red">Не реализовано</span></td></tr><tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Окно</span>Форма заявки</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">src/pages/OrderForm.tsx</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Соответствует</span></td></tr><tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Переход</span>Список заказов клиента &rarr; Форма заявки</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">маршрут /orders/new</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-green">Соответствует</span></td></tr><tr><td style="padding:6px;font-size:11.5px;border-bottom:1px solid #e2e8f0"><span style="display:inline-block;font-size:10px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:4px;padding:1px 6px;margin-right:6px">Сущность</span>Order</td><td style="padding:6px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0">app/domain/models.py: Order</td><td style="padding:6px;border-bottom:1px solid #e2e8f0"><span class="pill pill-yellow">Расхождение</span></td></tr>
+        </table>
+        <div class="diff-item diff-warn" style="margin-bottom:14px"><div class="diff-content"><h4 style="color:#92400e">UC-04: Отмена заказа клиентом</h4><p>ТЗ требует: проверка статуса («Только до назначения курьера»)</p><div class="code-hint">Код: app/orders.py: cancel_order() не проверяет статус курьера</div></div></div>
+        <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:6px">Диаграмма классов кода:</div>
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start;margin-bottom:16px">
+          <div><svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#475569"/></marker></defs><rect x="0.5" y="0.5" width="299" height="149" fill="#fff" stroke="#e2e8f0"/><line x1="139.2" y1="23" x2="170" y2="23" stroke="#475569" stroke-width="1.3" marker-end="url(#ar)"/><line x1="109.19999999999999" y1="36" x2="175" y2="100" stroke="#475569" stroke-width="1.3" marker-end="url(#ar)"/><line x1="139.2" y1="113" x2="170" y2="113" stroke="#475569" stroke-width="1.3" marker-end="url(#ar)"/><g><rect x="8" y="10" width="131.2" height="26" fill="#d1fae5" stroke="#475569" stroke-width="1.3"/><text x="73.6" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">CreateOrderUseCase</text></g><g><rect x="8" y="100" width="131.2" height="26" fill="#fef3c7" stroke="#475569" stroke-width="1.3"/><text x="73.6" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">CancelOrderUseCase</text></g><g><rect x="170" y="10" width="112.0" height="26" fill="#d1fae5" stroke="#475569" stroke-width="1.3"/><text x="226.0" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">OrderCreatedDTO</text></g><g><rect x="170" y="100" width="48.0" height="26" fill="#d1fae5" stroke="#475569" stroke-width="1.3"/><text x="194.0" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Order</text></g></svg></div>
+          <div class="code-panel" style="font-size:10.5px;line-height:1.5;padding:10px 12px">@startuml
+class CreateOrderUseCase #d1fae5
+class CancelOrderUseCase #fef3c7
+class OrderCreatedDTO #d1fae5
+class Order #d1fae5
+CreateOrderUseCase --&gt; OrderCreatedDTO
+CreateOrderUseCase --&gt; Order
+CancelOrderUseCase --&gt; Order
+@enduml</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <button class="btn btn-dark">Скачать отчёт в Word</button>
+          <button class="btn btn-primary">Сгенерировать патч кода</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 15: REVERSE ENGINEERING (Рисунок 14) -->
+  <div class="screen-container" id="screen15">
+    <div class="screen-label">
+      <span>Рисунок 15 – Обратное проектирование</span>
+      <span class="badge">Прецедент 1.13</span>
+    </div>
+    <div class="mockup-window"><div class="window-titlebar">
+<a href="#" class="window-back">&larr; Назад</a><span class="window-title">Обратное проектирование</span></div>
+<div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+<div style="display:flex;gap:6px;margin:0 0 14px 0"><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Каркас</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#f1f5f9;color:#475569">Верификация</div><div style="padding:4px 11px;border-radius:14px;font-size:11.5px;white-space:nowrap;background:#dbeafe;color:#1d4ed8;font-weight:700">Обратное проектирование</div></div>
+<div class="form-group"><label class="form-label">Адрес репозитория</label><input type="text" class="form-input" value="https://github.com/company/legacy-crm-backend.git"></div>
+<div class="form-group"><label class="form-label">Языки и фреймворки</label><select class="form-select"><option>Python, Django</option></select></div>
+<div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Прецеденты и диаграмма прецедентов</span></div><div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Карта окон и переходов</span></div><div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Модель данных</span></div><div class="check-card"><span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>Спецификация API</span></div>
+<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 14px;margin:14px 0">
+<div style="font-size:13px;font-weight:700;color:#0f172a">Статус анализа кодовой базы:</div>
+<div style="font-size:12px;color:#16a34a;font-weight:600">Найдено 32 эндпоинта, 14 моделей данных, 9 бизнес-сценариев.</div>
+</div>
+<button class="btn btn-primary btn-block">Запустить анализ</button></div></div>
+  </div>
+
+  <!-- SCREEN 16: EXPORT DOCS (Рисунок 15) -->
+  <div class="screen-container" id="screen16">
+    <div class="screen-label">
+      <span>Рисунок 16 – Экспорт ТЗ</span>
+      <span class="badge">Прецедент 1.14</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Экспорт ТЗ</span>
+      </div>
+      <div class="window-body">
+<div class="tabs" style="gap:0;margin:0 0 10px 0"><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Модель ТЗ</div><div class="tab" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Работа с кодом</div><div class="tab on" style="padding:7px 14px;font-size:13px;font-weight:700;white-space:nowrap">Экспорт</div></div>
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Техническое задание</h3>
+        </div>
+
+        <div class="check-card">
+          <span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>Введение</span>
+        </div>
+        <div class="check-card">
+          <span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>Диаграмма прецедентов</span>
+        </div>
+        <div class="check-card">
+          <span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>Описание прецедентов</span>
+        </div>
+        <div class="check-card">
+          <span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>Карта окон и переходов</span>
+        </div>
+        <div class="check-card">
+          <span class="svg-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>Модель данных</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-primary">Скачать Word</button>
+          <button class="btn btn-dark">Скачать PDF</button>
+          <button class="btn btn-slate">Скачать Markdown</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 17: SETTINGS (Рисунок 16) -->
+  <div class="screen-container" id="screen17">
+    <div class="screen-label">
+      <span>Рисунок 17 – Настройки LLM-провайдеров и системы</span>
+      <span class="badge">Прецедент 1.15</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Настройки LLM-провайдеров и системы</span>
+      </div>
+      <div class="window-body">
+        <div class="form-group">
+          <label class="form-label">Провайдер</label>
+          <select class="form-select">
+            <option>Claude</option>
+            <option>GPT</option>
+            <option>DeepSeek</option>
+            <option>Gemini</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">API-ключ</label>
+          <input type="text" class="form-input" value="sk-ant-api03-••••••••••••••••••••••••••••••">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Адрес локального резервного сервера</label>
+          <input type="text" class="form-input" value="http://localhost:11434/v1">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Температура генерации</label>
+          <input type="text" class="form-input" value="0.1">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Размер контекстного окна</label>
+          <input type="text" class="form-input" value="128 000 токенов">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;">
+          <button class="btn btn-slate">Проверить связь</button>
+          <button class="btn btn-primary">Сохранить параметры</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 18: MODELS MONITORING (Рисунок 17) -->
+  <div class="screen-container" id="screen18">
+    <div class="screen-label">
+      <span>Рисунок 18 – Мониторинг моделей и исправления</span>
+      <span class="badge">Прецедент 1.16</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Мониторинг моделей и исправления</span>
+      </div>
+      <div class="window-body">
+        <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 10px;">Подключённые модели:</div>
+        <div class="project-card" style="padding: 12px 16px;">
+          <div class="project-info"><h3 style="font-size: 14px;">Claude</h3></div>
+          <span class="pill pill-green">Доступна</span>
+        </div>
+        <div class="project-card" style="padding: 12px 16px; background: #fef2f2; border-color: #fecaca;">
+          <div class="project-info"><h3 style="font-size: 14px; color: #991b1b;">DeepSeek</h3></div>
+          <span class="pill pill-red">Сбой</span>
+        </div>
+        <div class="project-card" style="padding: 12px 16px;">
+          <div class="project-info"><h3 style="font-size: 14px;">Локальная модель</h3></div>
+          <span class="pill pill-green">Доступна</span>
+        </div>
+
+        <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin: 16px 0 10px 0;">Доступные исправления для модели DeepSeek:</div>
+        <div class="radio-pill" style="margin-bottom: 8px;"><span class="radio-circle"><span class="radio-dot"></span></span><span>Обновление шаблона запросов</span></div>
+        <div class="radio-pill" style="margin-bottom: 16px;"><span class="radio-circle"></span><span>Переключение на резервную модель</span></div>
+        <button class="btn btn-primary btn-block">Применить исправление</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALTERNATIVE SCENARIO 1: AUTH ERROR MODAL -->
+  <div class="screen-container" id="screen-alt1">
+    <div class="screen-label">
+      <span>Альтернативный сценарий: неверный email или пароль</span>
+      <span class="badge-alt">Альтернативный сценарий 1.1</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <span class="window-title">Авторизация и регистрация</span>
+      </div>
+      <div class="window-body">
+        <div class="alert-banner alert-danger">
+          <div style="font-size: 18px; line-height: 1;">&#9888;</div>
+          <div>
+            <div class="alert-title">Ошибка авторизации</div>
+            <div class="alert-desc">Неверный email или пароль.</div>
+          </div>
+        </div>
+
+        <div style="max-width: 360px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+          <div class="form-group">
+            <label class="form-label">Email / Логин</label>
+            <input type="text" class="form-input" value="user@company.ru" style="border-color: #ef4444; background: #fff5f5;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Пароль</label>
+            <input type="password" class="form-input" value="wrongpassword" style="border-color: #ef4444; background: #fff5f5;">
+            
+          </div>
+          <button class="btn btn-dark btn-block" style="margin-top: 14px;">Войти в систему</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALTERNATIVE SCENARIO 2: MODEL INCOMPLETE MODAL -->
+  <div class="screen-container" id="screen-alt2">
+    <div class="screen-label">
+      <span>Альтернативный сценарий: модель ТЗ неполна</span>
+      <span class="badge-alt">Альтернативный сценарий 1.9</span>
+    </div>
+    <div class="mockup-window">
+      <div class="window-titlebar">
+        <a href="#" class="window-back">&larr; Назад</a>
+        <span class="window-title">Генерация каркаса проекта</span>
+      </div>
+      <div class="window-body">
+        <div class="modal-overlay">
+          <div class="modal-box">
+            <div class="modal-icon-err">&times;</div>
+            <h3 class="modal-h">Модель ТЗ неполна</h3>
+            <p class="modal-p">
+              В модели нет прецедентов или не описана модель данных. Завершите редактирование и выполните проверку полноты модели.
+            </p>
+            <div class="modal-btns">
+              <button class="btn btn-primary">Закрыть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

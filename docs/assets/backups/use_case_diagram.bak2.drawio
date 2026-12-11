@@ -1,0 +1,155 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="archy-clean-usecases" name="Диаграмма прецедентов Archy">
+    <mxGraphModel dx="1326" dy="1449" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1350" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uc_auth" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Регистрация и авторизация&#xa;пользователей" vertex="1">
+          <mxGeometry height="55" width="260" x="340" y="736" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dash" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Просмотр проектов на&#xa;главной панели управления" vertex="1">
+          <mxGeometry height="55" width="260" x="660" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_project" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Создание и конфигурация&#xa;проекта" vertex="1">
+          <mxGeometry height="55" width="260" x="960" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_editor" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Ведение прецедентов и&#xa;диаграммы прецедентов" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_windows" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Макеты окон и&#xa;карта переходов" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_data" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Описание&#xa;модели данных" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_check" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Проверка полноты&#xa;модели ТЗ" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_gen" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Генерация каркаса&#xa;проекта по модели ТЗ" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_preview" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Просмотр и выгрузка&#xa;каркаса проекта (ZIP)" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="513" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_verify" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Верификация кода&#xa;по модели ТЗ" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_report" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Отчёт о расхождениях&#xa;и автопатчи" vertex="1">
+          <mxGeometry height="55" width="280" x="720" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reverse" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Обратное проектирование&#xa;(код → модель ТЗ)" vertex="1">
+          <mxGeometry height="55" width="280" x="340" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_export" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Просмотр и экспорт&#xa;ТЗ (Word / PDF / MD)" vertex="1">
+          <mxGeometry height="55" width="280" x="720" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_verify" edge="1" parent="1" source="uc_verify" style="endArrow=open;dashed=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#2563EB;fontSize=11;" target="uc_report" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_reverse" edge="1" parent="1" source="uc_reverse" style="endArrow=open;dashed=1;html=1;strokeColor=#2563EB;strokeWidth=1.5;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#2563EB;fontSize=11;" target="uc_export" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_llm" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Управление моделями LLM&#xa;и параметрами интеграции" vertex="1">
+          <mxGeometry height="60" width="310" x="340" y="807.5" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_monitor" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Мониторинг моделей и&#xa;применение исправлений" vertex="1">
+          <mxGeometry height="60" width="310" x="345" y="947.5" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F1F5F9;strokeColor=#1E293B;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Пользователь" vertex="1">
+          <mxGeometry height="95" width="55" x="70" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F1F5F9;strokeColor=#1E293B;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Администратор" vertex="1">
+          <mxGeometry height="95" width="55" x="70" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_support" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#F1F5F9;strokeColor=#1E293B;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" value="Поддержка" vertex="1">
+          <mxGeometry height="95" width="55" x="70" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_auth" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_dash" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc_dash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="108" />
+              <mxPoint x="790" y="108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_project" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="uc_project">
+          <mxGeometry relative="1" x="-0.0003" y="3.08" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="447.5" />
+              <mxPoint x="230" y="80" />
+              <mxPoint x="1090" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_editor" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_editor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_windows" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_windows">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97.5" y="322" />
+              <mxPoint x="97.5" y="322" />
+              <mxPoint x="97.5" y="267.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_data" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_check" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_check">
+          <mxGeometry relative="1" x="-0.0056" y="4.24" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="460" />
+              <mxPoint x="120" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_gen" edge="1" parent="1" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_gen">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="460" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_preview" edge="1" parent="1" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_preview">
+          <mxGeometry relative="1" x="-0.0085" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="460" />
+            </Array>
+            <mxPoint x="120" y="460" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_verify" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_verify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_reverse" edge="1" parent="1" source="actor_user" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_reverse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_llm" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s_monitor" edge="1" parent="1" source="actor_support" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_auth" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" target="uc_auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="363" y="837.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_s_auth" edge="1" parent="1" style="endArrow=open;endFill=0;html=1;strokeColor=#475569;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;curved=1;entryX=0;entryY=0.85;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="125" y="930" />
+              <mxPoint x="363" y="930" />
+            </Array>
+            <mxPoint x="125.00000000000023" y="973.87" as="sourcePoint" />
+            <mxPoint x="363.0450560478753" y="791.0018764237722" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
