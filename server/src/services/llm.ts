@@ -49,6 +49,50 @@ function isAnthropic(model: LlmModelRow) {
   return /anthropic|claude/i.test(`${model.provider_name} ${model.api_base_url} ${model.model_code}`);
 }
 
+/** Протокол вызова по адресу: Anthropic или [OI]-совместимый (п. 1.15). */
+export async function callProvider(
+  base: string,
+  apiKey: string,
+  model: LlmModelRow,
+  messages: LlmMessage[],
+  opts: { json?: boolean } = {},
+): Promise<string> {
+  return isAnthropic(model)
+    ? callAnthropic(base, apiKey, model, messages)
+    : callOpenAiCompatible(base, apiKey, model, messages, opts);
+}
+
+export interface FallbackResult {
+  text: string;
+  usedFallback: boolean;
+  /** индекс сработавшего адреса: 0 — основной, >0 — резервный */
+  index: number;
+}
+
+/**
+ * Перебор адресов провайдера: основной, затем резервный локальный сервер.
+ * Отдельная функция, чтобы логика резерва проверялась без БД.
+ */
+export async function tryTargets(
+  targets: string[],
+  call: (base: string) => Promise<string>,
+): Promise<FallbackResult> {
+  let lastError: unknown = null;
+  for (let i = 0; i < targets.length; i += 1) {
+    try {
+      const text = await call(targets[i]!);
+      return { text, usedFallback: i > 0, index: i };
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw new LlmUnavailableError(
+    lastError instanceof Error && /недоступн/i.test(lastError.message)
+      ? lastError.message
+      : 'Языковая модель недоступна. Повторите попытку позже или обратитесь в поддержку',
+  );
+}
+
 /** Запрос к модели: провайдер + резервный локальный сервер при сбое (п. 1.15). */
 export async function callLlm(modelId: number, messages: LlmMessage[], opts: { json?: boolean } = {}): Promise<LlmResult> {
   const model = await queryOne<LlmModelRow>('SELECT * FROM llm_models WHERE id = ?', [modelId]);
@@ -56,38 +100,26 @@ export async function callLlm(modelId: number, messages: LlmMessage[], opts: { j
 
   const apiKey = getModelKey(Number(model.id)) ?? '';
   const started = Date.now();
-  const targets = [model.api_base_url, model.fallback_url].filter((u): u is string => Boolean(u));
-  let lastError: unknown = null;
+  const targets = [model.api_base_url, model.fallback_url]
+    .filter((u): u is string => Boolean(u))
+    .map((u) => u.replace(/\/+$/, ''));
 
-  for (let i = 0; i < targets.length; i += 1) {
-    const base = targets[i]!.replace(/\/+$/, '');
-    try {
-      const text = isAnthropic(model)
-        ? await callAnthropic(base, apiKey, model, messages)
-        : await callOpenAiCompatible(base, apiKey, model, messages, opts);
-      if (i > 0) {
-        await queryOne('UPDATE llm_models SET status = ? WHERE id = ?', ['AVAILABLE', model.id]);
-      }
-      return {
-        text,
-        provider: model.provider_name,
-        model: model.model_name,
-        usedFallback: i > 0,
-        latencyMs: Date.now() - started,
-      };
-    } catch (e) {
-      lastError = e;
-    }
-  }
-
-  throw new LlmUnavailableError(
-    lastError instanceof Error && /Недоступна/.test(lastError.message)
-      ? lastError.message
-      : 'Языковая модель недоступна. Повторите попытку позже или обратитесь в поддержку',
+  const { text, usedFallback, index } = await tryTargets(targets, (base) =>
+    callProvider(base, apiKey, model, messages, opts),
   );
+  if (index > 0) {
+    await queryOne('UPDATE llm_models SET status = ? WHERE id = ?', ['AVAILABLE', model.id]);
+  }
+  return {
+    text,
+    provider: model.provider_name,
+    model: model.model_name,
+    usedFallback,
+    latencyMs: Date.now() - started,
+  };
 }
 
-async function callOpenAiCompatible(
+export async function callOpenAiCompatible(
   base: string,
   apiKey: string,
   model: LlmModelRow,
@@ -116,7 +148,7 @@ async function callOpenAiCompatible(
   return text;
 }
 
-async function callAnthropic(base: string, apiKey: string, model: LlmModelRow, messages: LlmMessage[]): Promise<string> {
+export async function callAnthropic(base: string, apiKey: string, model: LlmModelRow, messages: LlmMessage[]): Promise<string> {
   const url = base.endsWith('/messages') ? base : `${base.replace(/\/v1$/, '')}/v1/messages`;
   const system = messages.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
   const rest = messages.filter((m) => m.role !== 'system');

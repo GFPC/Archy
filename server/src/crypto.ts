@@ -13,11 +13,23 @@ export function encryptSecret(plain: string): string {
 }
 
 export function decryptSecret(payload: string): string {
-  const [ivB64, tagB64, dataB64] = payload.split(':');
-  if (!ivB64 || !tagB64 || !dataB64) throw new Error('Повреждённое значение секрета');
-  const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivB64, 'base64'));
-  decipher.setAuthTag(Buffer.from(tagB64, 'base64'));
-  return Buffer.concat([decipher.update(Buffer.from(dataB64, 'base64')), decipher.final()]).toString('utf8');
+  const parts = payload.split(':');
+  const [ivB64, tagB64, dataB64] = parts;
+  // пустой секрет шифруется в пустой третий сегмент — проверяем количество частей,
+  // а не «истинность» строки, иначе расшифровка пустой строки невозможна
+  if (parts.length !== 3 || !ivB64 || !tagB64 || dataB64 === undefined) {
+    throw new Error('Повреждённое значение секрета');
+  }
+  const iv = Buffer.from(ivB64, 'base64');
+  const tag = Buffer.from(tagB64, 'base64');
+  if (iv.length !== 12 || tag.length !== 16) throw new Error('Повреждённое значение секрета');
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAuthTag(tag);
+  try {
+    return Buffer.concat([decipher.update(Buffer.from(dataB64, 'base64')), decipher.final()]).toString('utf8');
+  } catch {
+    throw new Error('Повреждённое значение секрета');
+  }
 }
 
 /** Маска для отображения: sk-ant-api03-••••••••1a2b */
