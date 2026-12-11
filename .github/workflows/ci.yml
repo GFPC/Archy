@@ -63,6 +63,9 @@ jobs:
       - name: Проверка типов
         run: npm run typecheck
 
+      - name: Юнит-тесты ядра
+        run: npm run test:core
+
       - name: Сборка
         run: npm run build
 
@@ -98,6 +101,11 @@ jobs:
 
       - name: E2E-проверка API
         run: npm run e2e
+
+      # Нагрузочные тесты идут после e2e: они проверяют, что сервер выживает
+      # под параллельной нагрузкой и не отдаёт 5xx на мусорные запросы.
+      - name: Нагрузочные тесты API
+        run: npm run test:load
 
       - name: Вывод сервера (при падении)
         if: failure()

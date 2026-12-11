@@ -8,7 +8,10 @@
     "dev": "tsx watch --clear-screen=false src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:core": "tsx --test test/codeAnalysis.test.ts test/verification.test.ts test/modelCheck.test.ts test/plantuml.test.ts test/scaffold.test.ts test/export.test.ts test/repo.test.ts test/llm.test.ts",
+    "test:load": "tsx --test test/load.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
