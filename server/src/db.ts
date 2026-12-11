@@ -63,12 +63,16 @@ export async function tx<T>(fn: (conn: mysql.PoolConnection) => Promise<T>): Pro
 /** Разбирает JSON-колонку, пришедшую строкой (на случай старых драйверов). */
 export function json<T>(value: unknown, fallback: T): T {
   if (value === null || value === undefined) return fallback;
+  let parsed: unknown = value;
   if (typeof value === 'string') {
     try {
-      return JSON.parse(value) as T;
+      parsed = JSON.parse(value);
     } catch {
       return fallback;
     }
   }
-  return value as T;
+  // если вызывающий ждёт массив (JSON-колонка-список), а пришёл объект или скаляр —
+  // отдаём fallback: иначе .map/.flatMap по колонке падает и роняет запрос целиком
+  if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+  return parsed as T;
 }

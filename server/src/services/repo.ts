@@ -18,6 +18,8 @@ export interface RepoFile {
 const TEXT_EXT = new Set([
   '.py', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.go', '.java', '.kt', '.cs', '.php', '.rb', '.rs',
   '.vue', '.svelte', '.sql', '.json', '.yaml', '.yml', '.md', '.txt', '.html', '.css', '.scss',
+  // .env.example — единственный скрытый файл, который читается (см. walk)
+  '.example',
 ]);
 
 const IGNORED_DIRS = new Set([

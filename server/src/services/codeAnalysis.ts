@@ -75,7 +75,7 @@ export function analyzeCode(files: RepoFile[]): CodeAnalysis {
     const lang = LANG_BY_EXT[file.ext];
     if (lang) languages.add(lang);
     index.set(file.path, file.content);
-    const lines = file.content.split(/\r?\n/);
+    const lines = file.content.split(/\r\n|\r|\n/);
 
     lines.forEach((line, i) => {
       const lineNo = i + 1;
@@ -85,7 +85,8 @@ export function analyzeCode(files: RepoFile[]): CodeAnalysis {
         line.match(/@(app|router|api|bp)\.(get|post|put|patch|delete)\(\s*['"]([^'"]+)['"]/i) ??
         line.match(/@\w+\.route\(\s*['"]([^'"]+)['"](?:.*methods\s*=\s*\[([^\]]*)\])?/i);
       if (m) {
-        const method = (m[2] ?? 'get').toUpperCase();
+        // methods=["POST", "PUT"] — берём первый метод списка
+        const method = ((m[2] ?? '').match(/[A-Za-z]+/)?.[0] ?? 'get').toUpperCase();
         endpoints.push({
           path: m[3] ?? m[1]!,
           method: toHttpMethod(method),
@@ -161,7 +162,7 @@ export function analyzeCode(files: RepoFile[]): CodeAnalysis {
         routes.push({ route: m[1]!, repoFile: file.path, line: lineNo, framework: 'router config' });
         return;
       }
-      m = line.match(/^\s*(\/[a-zA-Z0-9_-]+(?:\/:[a-zA-Z0-9_]+)?)\s*:/);
+      m = line.match(/^\s*['"]?(\/[a-zA-Z0-9_\-/]*)['"]?\s*:/);
       if (m && /routes?(\.|\s*=|:)/i.test(file.content.slice(Math.max(0, file.content.indexOf(line) - 300), file.content.indexOf(line) + 80))) {
         routes.push({ route: m[1]!, repoFile: file.path, line: lineNo, framework: 'route map' });
       }
@@ -291,9 +292,14 @@ function parseClassBody(lines: string[], startIndex: number): { methods: { name:
     const body = line.trim();
     if (!body || body.startsWith('//') || body.startsWith('*') || body.startsWith('/*') || body.startsWith('#')) continue;
 
-    // поля
-    const fieldMatch = body.match(/^(?:public\s+|private\s+|protected\s+|readonly\s+)?([A-Za-z_$][\w$]*)\s*[?:]?\s*[:=]\s*[^;{]+/);
-    if (fieldMatch && !/\(/.test(body)) fields.push(fieldMatch[1]!);
+    // поля (сохраняем «?» — по нему определяется nullable в моделях)
+    const fieldMatch = body.match(
+      /^(?:public\s+|private\s+|protected\s+|readonly\s+)?([A-Za-z_$][\w$]*)\s*(\?)?\s*[:=]\s*([^;{]+)/,
+    );
+    if (fieldMatch && !/\(/.test(body)) {
+      const optional = fieldMatch[2] === '?' || /Optional\s*\[/.test(fieldMatch[3] ?? '');
+      fields.push(`${fieldMatch[1]}${optional ? '?' : ''}`);
+    }
 
     // методы/функции
     const methodMatch =

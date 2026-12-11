@@ -73,6 +73,18 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
     res.status(413).json({ error: 'FILE_TOO_LARGE', message: 'Файл слишком большой' });
     return;
   }
+  // ошибки express/body-parser (битый JSON, слишком большое тело, неверный charset)
+  // несут собственный status — отдаём 4xx клиенту, а не 500
+  const status = (err as { status?: number; statusCode?: number } | null)?.status ??
+    (err as { statusCode?: number } | null)?.statusCode;
+  if (typeof status === 'number' && status >= 400 && status < 500) {
+    const type = (err as { type?: string }).type;
+    res.status(status).json({
+      error: type === 'entity.parse.failed' ? 'INVALID_JSON' : 'BAD_REQUEST',
+      message: type === 'entity.parse.failed' ? 'Некорректный JSON в теле запроса' : 'Некорректный запрос',
+    });
+    return;
+  }
   // eslint-disable-next-line no-console
   console.error('[archy] Необработанная ошибка:', err);
   res.status(500).json({ error: 'INTERNAL_ERROR', message: 'Внутренняя ошибка сервера' });

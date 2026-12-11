@@ -3,6 +3,7 @@ import type { ElementKind, ElementStatus, LinkStatus } from '../types.js';
 import type { CodeAnalysis } from './codeAnalysis.js';
 import type { ModelSnapshot } from './modelCheck.js';
 import { translit } from './scaffold.js';
+import { baseIdent, bestFileMatch, identKey as identKeyOf, nameKeys } from './ruEn.js';
 
 export interface ModelElement {
   kind: ElementKind;
@@ -47,6 +48,12 @@ const STOP = new Set([
   'на', 'по', 'из', 'во', 'со', 'не', 'ни', 'то', 'же', 'ли', 'об',
 ]);
 
+/** Глаголы навигации не различают окна: при поиске цели перехода их отбрасываем. */
+const ACTION_STOP = new Set([
+  'открыть', 'открывает', 'открывается', 'нажать', 'нажимает', 'перейти', 'переходит', 'выбрать',
+  'выбирает', 'закрыть', 'закрывает', 'показать', 'показывает', 'вернуться', 'нажатие',
+]);
+
 /** Латиница-«слепок» названия: «Создание заявки» -> sozdaniezayavki. */
 const slugKey = (s: string) =>
   translit(s)
@@ -54,7 +61,10 @@ const slugKey = (s: string) =>
     .replace(/[^a-z0-9]+/g, '');
 
 /** Нормализованный идентификатор кода: FormaZayavki / forma-zayavki -> formazayavki. */
-const identKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const identKey = identKeyOf;
+
+/** Латинские ключи русского названия: транслит + словарь предметных слов. */
+const ruKeys = (s: string) => [slugKey(s), ...nameKeys(s)].filter((k, i, arr) => k.length > 3 && arr.indexOf(k) === i);
 
 /** Собирает элементы модели ТЗ, которые проверяются при верификации (п. 1.10, 1.12). */
 export function collectModelElements(model: ModelSnapshot): ModelElement[] {
@@ -168,14 +178,19 @@ export function suggestPairs(elements: ModelElement[], code: CodeAnalysis): Sugg
     }
 
     if (el.kind === 'WINDOW' || el.kind === 'TRANSITION') {
-      const titleKey = slugKey(el.kind === 'WINDOW' ? el.title : (el.title.split('→')[1] ?? el.title));
-      const target = slugKey(el.routes[0] ?? el.title);
+      const isTransition = el.kind === 'TRANSITION';
+      const windowName = isTransition ? (el.title.split('→')[1] ?? el.title) : el.title;
+      const keys = ruKeys(windowName);
+      const actionKeys = isTransition
+        ? el.keywords.map((k) => slugKey(k)).filter((k) => k.length > 3 && !ACTION_STOP.has(k))
+        : [];
       for (const r of code.routes) {
         const route = normalize(r.route);
         let score = 0;
         if (route === normalize(el.title)) score += 4;
         else if (route.includes(normalize(el.title)) || normalize(el.title).includes(route.replace(/^\/|\/$/g, ''))) score += 2;
-        if (titleKey && identKey(r.route).includes(titleKey)) score += 4;
+        if (keys.some((k) => identKey(r.route).includes(k))) score += 4;
+        if (actionKeys.some((k) => identKey(r.route).includes(k))) score += 3;
         if (el.keywords.some((k) => route.includes(k))) score += 1;
         if (score > 0) candidates.push({ codeRef: `${r.repoFile}: маршрут ${r.route}`, score });
       }
@@ -183,15 +198,16 @@ export function suggestPairs(elements: ModelElement[], code: CodeAnalysis): Sugg
         if (!/page|view|form|screen|component/i.test(cls.name)) continue;
         const key = identKey(cls.name);
         let score = el.keywords.filter((k) => normalize(cls.name).includes(k)).length;
-        if (titleKey && key.includes(titleKey)) score += 4;
-        if (target && key.includes(target)) score += 3;
+        if (keys.some((k) => key.includes(k))) score += 4;
+        if (actionKeys.some((k) => key.includes(k))) score += 3;
         if (score > 0) candidates.push({ codeRef: `${cls.repoFile}: ${cls.name}`, score });
       }
-      // страницы фронтенда в каталоге pages/
+      // страницы фронтенда: имя файла — самый надёжный признак окна
       for (const [file] of code.index) {
         if (!/pages?\//i.test(file)) continue;
-        const key = identKey(file.split('/').pop() ?? '');
-        if (titleKey && key.includes(titleKey)) candidates.push({ codeRef: `${file}: компонент окна`, score: 5 });
+        const key = baseIdent(file);
+        if (keys.some((k) => key.includes(k))) candidates.push({ codeRef: `${file}: компонент окна`, score: 5 });
+        else if (actionKeys.some((k) => key.includes(k))) candidates.push({ codeRef: `${file}: компонент окна`, score: 4 });
       }
     }
 
@@ -308,20 +324,27 @@ export function evaluatePairs(
     } else if (el.kind === 'WINDOW') {
       // компонент окна найден: проверяем, что он отдаёт разметку окна
       checked = 1;
-      if (/export\s+default|function\s+\w+\s*\(|return\s*\(/i.test(content)) matched = 1;
+      if (/export\s+default|export\s+(?:function|const)|function\s+\w+\s*\(|=>\s*[<(]|return\s*\(/i.test(content)) matched = 1;
       else missing.push(`компонент окна «${el.title}»`);
     } else {
-      // переход: проверяем, что компонент целевого окна существует и вызывается из исходного окна
+      // переход: компонент целевого окна существует и вызывается из исходного окна
       const [fromName, toName] = el.title.split('→').map((s) => s.trim());
-      const toKey = slugKey(toName ?? el.title);
-      const fromKey = slugKey(fromName ?? '');
-      const targetFile = [...code.index.keys()].find((f) => toKey && identKey(f).includes(toKey));
-      const sourceFile = [...code.index.keys()].find((f) => fromKey && identKey(f).includes(fromKey));
+      const files = [...code.index.keys()];
+      const sourceFile = bestFileMatch(files, ruKeys(fromName ?? ''));
       const sourceContent = sourceFile ? (code.index.get(sourceFile) ?? '') : '';
+      // цель: по имени окна (транслит + словарь), затем по импортам исходного окна
+      const targetFile =
+        bestFileMatch(files, ruKeys(toName ?? el.title), sourceFile) ??
+        resolveImportedFile(code, sourceContent, sourceFile);
       checked = 2;
       if (targetFile) matched += 1;
       else missing.push(`окно «${toName ?? el.title}»`);
-      if (sourceFile && toKey && identKey(sourceContent).includes(toKey)) matched += 1;
+      // действие засчитывается, если исходное окно ссылается на компонент цели
+      const targetKey = targetFile ? baseIdent(targetFile) : '';
+      const usesTarget =
+        ruKeys(toName ?? el.title).some((k) => identKey(sourceContent).includes(k)) ||
+        (targetKey !== '' && identKey(sourceContent).includes(targetKey));
+      if (sourceFile && usesTarget) matched += 1;
       else missing.push(`действие «${el.requirement.split('«')[1]?.split('»')[0] ?? 'переход'}» в окне «${fromName ?? ''}»`);
     }
 
@@ -346,6 +369,28 @@ export function evaluatePairs(
 function escapeRx(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+/**
+ * Файл, импортированный из исходного окна: `import OrderCard from './OrderCard'`
+ * → путь `web/src/pages/OrderCard.tsx` в индексе кода. Нужен для переходов,
+ * когда название окна в модели на русском, а компонент — на английском.
+ */
+function resolveImportedFile(code: CodeAnalysis, sourceContent: string, sourceFile: string | undefined): string | undefined {
+  const specs = [...sourceContent.matchAll(/from\s+['"]([^'"]+)['"]/g)].map((m) => m[1]!);
+  if (specs.length === 0) return undefined;
+  const dir = sourceFile ? sourceFile.slice(0, sourceFile.lastIndexOf('/')) : '';
+  for (const spec of specs) {
+    const base = spec.replace(/^\.\.?\//, '').replace(/\.[a-z]+$/, '');
+    const candidate = `${dir}/${base}`.replace(/\/+/g, '/');
+    const candidateKey = identKey(candidate);
+    const hit = [...code.index.keys()].find((f) => identKey(f).includes(candidateKey) || identKey(f).includes(identKey(base)));
+    if (hit && hit !== sourceFile) return hit;
+  }
+  return undefined;
+}
+
+/** Имя компонента по пути файла: web/src/pages/OrderCard.tsx -> ordercard. */
+const baseKey = baseIdent;
 
 function extractSymbol(content: string, symbol: string): string {
   const cleanSymbol = symbol.replace(/\(\)$/, '').trim();

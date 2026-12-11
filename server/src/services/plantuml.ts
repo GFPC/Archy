@@ -95,12 +95,13 @@ export function parseUseCaseDiagram(source: string): ParsedDiagram {
     }
     const ucDecl = line.match(/^usecase\s+(?:"([^"]+)"|([\wА-Яа-яЁё .\-]+?))(?:\s+as\s+(\w+))?$/i);
     if (ucDecl) {
-      addUseCase(ucDecl[1] ?? ucDecl[2] ?? '', ucDecl[3]);
+      // третий аргумент addUseCase — алиас, а не актор
+      addUseCase(ucDecl[1] ?? ucDecl[2] ?? '', '', ucDecl[3]);
       continue;
     }
     const ucShort = line.match(/^\(([^)]+)\)(?:\s+as\s+(\w+))?$/);
     if (ucShort) {
-      addUseCase(ucShort[1]!, ucShort[2]);
+      addUseCase(ucShort[1]!, '', ucShort[2]);
       continue;
     }
 

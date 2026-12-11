@@ -214,11 +214,30 @@ npm run dev
   }
 
   // DTO и use-cases
+  const usedPaths = new Set(files.map((f) => f.path));
+  /** Уникальный путь в архиве: одинаковые коды/названия прецедентов не должны перезаписывать файлы. */
+  const uniquePath = (base: string) => {
+    if (!usedPaths.has(base)) {
+      usedPaths.add(base);
+      return base;
+    }
+    let n = 2;
+    const dot = base.lastIndexOf('.');
+    const stem = dot > 0 ? base.slice(0, dot) : base;
+    const ext = dot > 0 ? base.slice(dot) : '';
+    while (usedPaths.has(`${stem}-${n}${ext}`)) n += 1;
+    const out = `${stem}-${n}${ext}`;
+    usedPaths.add(out);
+    return out;
+  };
+
   for (const uc of useCases) {
     const alt = json<AltScenario[]>(uc.alt_scenarios, []);
     const input = json<string[]>(uc.input_fields, []);
     const output = json<string[]>(uc.output_fields, []);
     const base = `${pascalSlug(uc.code)}${pascalSlug(uc.title)}`.slice(0, 60);
+    const dtoPath = uniquePath(`backend/src/dto/${slug(uc.code)}-${slug(translit(uc.title))}.dto.ts`);
+    const ucPath = uniquePath(`backend/src/use-cases/${slug(uc.code)}-${slug(translit(uc.title))}.ts`);
 
     const dtoLines: string[] = [`import { z } from 'zod';`, ''];
     dtoLines.push(`/** Входные данные прецедента ${uc.code} «${uc.title}» */`);
@@ -237,14 +256,14 @@ npm run dev
     }
     if (!output.length) dtoLines.push('  ok: boolean;');
     dtoLines.push('}');
-    files.push(file(`backend/src/dto/${slug(uc.code)}-${slug(translit(uc.title))}.dto.ts`, 'typescript', dtoLines.join('\n') + '\n'));
+    files.push(file(dtoPath, 'typescript', dtoLines.join('\n') + '\n'));
 
     const steps = (uc.main_scenario ?? '')
       .split(/\r?\n/)
       .map((s) => s.trim())
       .filter(Boolean);
     const ucLines: string[] = [];
-    ucLines.push(`import { ${base}InputSchema, type ${base}Output } from '../dto/${slug(uc.code)}-${slug(translit(uc.title))}.dto.js';`);
+    ucLines.push(`import { ${base}InputSchema, type ${base}Output } from '../dto/${dtoPath.split('/').pop()!.replace(/\.ts$/, '.js')}';`);
     ucLines.push('');
     ucLines.push(`/**`);
     ucLines.push(` * Прецедент ${uc.code}: ${uc.title}`);
@@ -260,7 +279,7 @@ npm run dev
     ucLines.push(`  void data;`);
     ucLines.push(`  throw new Error('Прецедент ${uc.code} не реализован');`);
     ucLines.push(`}`);
-    files.push(file(`backend/src/use-cases/${slug(uc.code)}-${slug(translit(uc.title))}.ts`, 'typescript', ucLines.join('\n') + '\n'));
+    files.push(file(ucPath, 'typescript', ucLines.join('\n') + '\n'));
   }
 
   // index
