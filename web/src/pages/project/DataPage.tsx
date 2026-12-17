@@ -65,7 +65,6 @@ export default function DataPage() {
       <div className="page-head">
         <div>
           <h1>Модель данных</h1>
-          <div className="sub">Сущности, поля и данные прецедентов</div>
         </div>
         <div className="actions">
           <button className="primary" onClick={create}>

@@ -213,7 +213,6 @@ export default function TransitionsPage() {
       <div className="page-head">
         <div>
           <h1>Карта переходов</h1>
-          <div className="sub">Перетащите окна на рабочее поле, соедините переходами и сохраните карту</div>
         </div>
         <div className="actions">
           <button onClick={startAdd} disabled={windows.length < 2}>

@@ -87,7 +87,6 @@ export default function ReversePage() {
       <div className="page-head">
         <div>
           <h1>Обратное проектирование</h1>
-          <div className="sub">Реконструкция модели ТЗ и диаграммы прецедентов из исходного кода</div>
         </div>
         <div className="actions">
           <button className="primary" onClick={() => run(false)} disabled={busy}>

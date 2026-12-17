@@ -47,7 +47,6 @@ export default function MonitoringPage() {
       <div className="page-head">
         <div>
           <h1>Мониторинг моделей</h1>
-          <div className="sub">Статус «Сбой» получает модель, не прошедшая проверку связи</div>
         </div>
       </div>
 

@@ -3,7 +3,6 @@ import { Link, NavLink, Outlet, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../../api';
 import { Badge, ErrorBox, Loading, useAsync } from '../../ui';
 import {
-  ARCH_LABEL,
   MODEL_STATUS_LABEL,
   type ModelCheckResult,
   type ProjectDetail,
@@ -37,21 +36,20 @@ export function useProject(): ProjectContextValue {
 interface Section {
   to: string;
   label: string;
-  hint: string;
   icon: IconComponent;
   group: string;
 }
 
 const SECTIONS: Section[] = [
-  { to: 'use-cases', label: 'Прецеденты', hint: 'Описание сценариев', icon: IconUser, group: 'Модель ТЗ' },
-  { to: 'windows', label: 'Окна', hint: 'Макеты экранных форм', icon: IconWindow, group: 'Модель ТЗ' },
-  { to: 'transitions', label: 'Переходы', hint: 'Карта навигации', icon: IconRoute, group: 'Модель ТЗ' },
-  { to: 'data', label: 'Данные', hint: 'Сущности и поля', icon: IconDatabase, group: 'Модель ТЗ' },
-  { to: 'check', label: 'Проверка полноты', hint: 'Замечания и готовность', icon: IconCheckList, group: 'Модель ТЗ' },
-  { to: 'scaffold', label: 'Каркас', hint: 'Генерация и файлы', icon: IconBox, group: 'Работа с кодом' },
-  { to: 'verification', label: 'Верификация', hint: 'Сопоставление и отчёт', icon: IconShield, group: 'Работа с кодом' },
-  { to: 'reverse', label: 'Обратное проектирование', hint: 'Модель из кода', icon: IconReverse, group: 'Работа с кодом' },
-  { to: 'export', label: 'Экспорт ТЗ', hint: 'Word, PDF, Markdown', icon: IconDoc, group: 'Экспорт' },
+  { to: 'use-cases', label: 'Прецеденты', icon: IconUser, group: 'Модель ТЗ' },
+  { to: 'windows', label: 'Окна', icon: IconWindow, group: 'Модель ТЗ' },
+  { to: 'transitions', label: 'Переходы', icon: IconRoute, group: 'Модель ТЗ' },
+  { to: 'data', label: 'Данные', icon: IconDatabase, group: 'Модель ТЗ' },
+  { to: 'check', label: 'Проверка полноты', icon: IconCheckList, group: 'Модель ТЗ' },
+  { to: 'scaffold', label: 'Каркас', icon: IconBox, group: 'Работа с кодом' },
+  { to: 'verification', label: 'Верификация', icon: IconShield, group: 'Работа с кодом' },
+  { to: 'reverse', label: 'Обратное проектирование', icon: IconReverse, group: 'Работа с кодом' },
+  { to: 'export', label: 'Экспорт ТЗ', icon: IconDoc, group: 'Экспорт' },
 ];
 
 export default function ProjectLayout() {
@@ -85,36 +83,10 @@ export default function ProjectLayout() {
             </Badge>
             {check && check.criticalCount > 0 && <Badge tone="crit">Критичных замечаний: {check.criticalCount}</Badge>}
           </div>
-          <div className="sub">
-            {ARCH_LABEL[data.archPattern]} · {data.backendStack} · {data.frontendStack}
-            {data.llmModelName ? ` · Языковая модель: ${data.llmModelName}` : ''}
-          </div>
         </div>
         <div className="hero-actions">
           <button onClick={() => navigate('check')}>Проверить модель</button>
           <button onClick={() => navigate('export')}>Экспорт ТЗ</button>
-        </div>
-        <div className="hero-metrics">
-          <div className="m">
-            <div className="k">Прецеденты</div>
-            <div className="v">{data.counts.useCases}</div>
-          </div>
-          <div className="m">
-            <div className="k">Окна</div>
-            <div className="v">{data.counts.windows}</div>
-          </div>
-          <div className="m">
-            <div className="k">Переходы</div>
-            <div className="v">{data.counts.transitions}</div>
-          </div>
-          <div className="m">
-            <div className="k">Сущности</div>
-            <div className="v">{data.counts.entities}</div>
-          </div>
-          <div className="m">
-            <div className="k">Индекс соответствия</div>
-            <div className="v">{data.verificationRate === null ? '—' : `${data.verificationRate}%`}</div>
-          </div>
         </div>
       </section>
 
@@ -132,7 +104,6 @@ export default function ProjectLayout() {
                     </span>
                     <span>
                       <b>{s.label}</b>
-                      <i>{s.hint}</i>
                     </span>
                   </NavLink>
                 );

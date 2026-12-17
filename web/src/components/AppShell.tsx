@@ -51,7 +51,6 @@ export default function AppShell() {
         <div className="mark">A</div>
         <div className="name">
           Archy
-          <small>проверка соответствия кода и ТЗ</small>
         </div>
       </div>
 

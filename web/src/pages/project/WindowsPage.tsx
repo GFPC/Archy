@@ -27,7 +27,6 @@ export default function WindowsPage() {
       <div className="page-head">
         <div>
           <h1>Макеты окон</h1>
-          <div className="sub">Загрузите макет PNG или JPG и отметьте прецеденты, которые выполняются в окне</div>
         </div>
         <div className="actions">
           <AddWindowButton

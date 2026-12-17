@@ -131,14 +131,6 @@ h3 {
   line-height: 1.15;
 }
 
-.side-brand .name small {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 0.1px;
-}
-
 .side-scroll {
   flex: 1;
   overflow-y: auto;
@@ -440,11 +432,11 @@ h3 {
 }
 
 .grid.cols-2 {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
 .grid.cols-3 {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
 
 .split {
@@ -459,7 +451,7 @@ h3 {
 }
 
 .split.even {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
 @media (max-width: 1080px) {
@@ -1220,31 +1212,6 @@ table.table td.actions-cell {
   color: #e2e8f0;
 }
 
-.hero-metrics {
-  display: flex;
-  gap: 26px;
-  flex-wrap: wrap;
-  width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 14px;
-  margin-top: 2px;
-}
-
-.hero-metrics .m .k {
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #94a3b8;
-  font-weight: 700;
-}
-
-.hero-metrics .m .v {
-  font-size: 19px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
-}
-
 /* ==========================  авторизация  ========================== */
 
 .auth-wrap {
@@ -1423,13 +1390,6 @@ table.table td.actions-cell {
   font-weight: 600;
 }
 
-.nav-item i {
-  display: block;
-  font-style: normal;
-  font-size: 11px;
-  color: var(--muted);
-}
-
 .nav-item.active {
   background: var(--brand-soft);
   border-color: #bfdbfe;
@@ -1477,10 +1437,6 @@ table.table td.actions-cell {
   .nav-item {
     padding: 6px 10px;
     background: var(--panel-soft);
-  }
-
-  .nav-item i {
-    display: none;
   }
 
   .nav-item .ico {
@@ -1856,10 +1812,18 @@ pre.code {
 .field-editor-head,
 .field-row {
   display: grid;
-  grid-template-columns: minmax(120px, 1.1fr) 116px 56px minmax(120px, 1.2fr) 34px;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 64px 40px minmax(0, 1fr) 28px;
+  gap: 6px;
   align-items: center;
-  padding: 6px 10px;
+  padding: 6px 8px;
+}
+
+/* Заголовки колонок не обрезаются: переносятся по слогам в узкой карточке. */
+.field-editor-head > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  line-height: 1.15;
 }
 
 .field-editor-head {

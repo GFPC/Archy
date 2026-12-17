@@ -135,9 +135,6 @@ export default function ScaffoldPage() {
       <div className="page-head">
         <div>
           <h1>Генерация каркаса проекта</h1>
-          <div className="sub">
-            Каркас строится по модели ТЗ: сущности — доменные модели, прецеденты — сценарии и DTO, окна — страницы
-          </div>
         </div>
         <div className="actions">
           <button onClick={downloadZip} disabled={busy || files.length === 0}>

@@ -47,9 +47,6 @@ export default function CheckPage() {
       <div className="page-head">
         <div>
           <h1>Проверка полноты модели ТЗ</h1>
-          <div className="sub">
-            Проверяются обязательные поля прецедентов, связь с окнами, достижимость окон, переходы и модель данных
-          </div>
         </div>
         <div className="actions">
           <button onClick={() => navigate('../scaffold')} disabled={hasCritical} title={hasCritical ? 'Исправьте критичные замечания' : ''}>

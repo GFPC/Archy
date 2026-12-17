@@ -161,7 +161,6 @@ export default function VerificationPage() {
       <div className="page-head">
         <div>
           <h1>Верификация кода по ТЗ</h1>
-          <div className="sub">Эталон — текущая модель ТЗ проекта: прецеденты, окна, переходы и модель данных</div>
         </div>
         <div className="actions">
           <div className="segmented">

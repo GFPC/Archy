@@ -20,7 +20,6 @@ export default function ProjectsPage() {
       <div className="page-head">
         <div>
           <h1>Проекты</h1>
-          <div className="sub">Состояние модели ТЗ по каждому проекту</div>
         </div>
         <div className="actions">
           <button className="primary" onClick={() => setCreateOpen(true)}>
@@ -40,6 +39,7 @@ export default function ProjectsPage() {
         <input
           style={{ maxWidth: 340 }}
           placeholder="Поиск проекта по названию"
+          aria-label="Поиск проекта по названию"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />

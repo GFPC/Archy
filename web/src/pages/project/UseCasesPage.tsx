@@ -48,9 +48,6 @@ export default function UseCasesPage() {
       <div className="page-head">
         <div>
           <h1>Прецеденты</h1>
-          <div className="sub">
-            {items.length} прецедентов · статус строки зависит от полноты описания предусловий, сценариев и постусловия
-          </div>
         </div>
         <div className="actions">
           <button onClick={() => setImportOpen(true)}>Загрузить диаграмму PlantUML</button>
@@ -93,7 +90,21 @@ export default function UseCasesPage() {
               </thead>
               <tbody>
                 {items.map((u) => (
-                  <tr key={u.id} className={u.id === selectedId ? 'selected' : ''} onClick={() => setSelectedId(u.id)}>
+                  <tr
+                    key={u.id}
+                    className={u.id === selectedId ? 'selected' : ''}
+                    tabIndex={0}
+                    role="button"
+                    aria-pressed={u.id === selectedId}
+                    aria-label={`Открыть прецедент ${u.code} ${u.title}`}
+                    onClick={() => setSelectedId(u.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedId(u.id);
+                      }
+                    }}
+                  >
                     <td style={{ whiteSpace: 'nowrap', fontWeight: 700 }}>{u.code}</td>
                     <td>{u.title}</td>
                     <td>{u.actor}</td>
@@ -137,7 +148,6 @@ export default function UseCasesPage() {
         <div className="card" style={{ marginTop: 16 }}>
           <div className="row between" style={{ marginBottom: 10 }}>
             <h2 style={{ margin: 0 }}>Диаграмма прецедентов</h2>
-            <span className="muted small">Строится автоматически по таблице прецедентов</span>
           </div>
           <UseCaseDiagram useCases={items} projectName={project.name} />
           {diagram?.puml && (
