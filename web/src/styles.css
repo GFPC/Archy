@@ -378,13 +378,30 @@ h3 {
   box-shadow: var(--shadow-sm);
 }
 
+/* Отступ между карточками, идущими друг под другом в обычном потоке. */
 .card + .card {
   margin-top: 16px;
+}
+
+/* Внутри сеток отступ между панелями задаёт gap. Если оставить margin,
+   правая колонка уезжает вниз на 16px и панели стоят на разном уровне. */
+:is(.split, .grid) > .card + .card,
+:is(.split, .grid) > .card + .card.flush {
+  margin-top: 0;
 }
 
 .card.flush {
   padding: 0;
   overflow: hidden;
+}
+
+/* Панель без выбранного элемента: держит высоту, чтобы не выглядеть обрубком
+   рядом с высокой соседней колонкой. */
+.panel-empty {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  text-align: center;
 }
 
 .card > h2,
@@ -1581,8 +1598,12 @@ table.table td.actions-cell {
 
 .thumb-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
   gap: 10px;
+  /* список макетов прокручивается сам, иначе колонка растягивает страницу */
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .thumb {

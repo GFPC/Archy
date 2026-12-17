@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+﻿import { useMemo, useRef, useState } from 'react';
 import { api, ApiError, upload } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
 import ZoomImage from '../../components/ZoomImage';
@@ -19,8 +19,12 @@ export default function WindowsPage() {
     [project.id],
   );
 
-  const items = data?.items ?? [];
-  const selected = items.find((w) => w.id === selectedId) ?? null;
+  const items = useMemo(() => data?.items ?? [], [data]);
+
+  // Первое окно выбирается сразу: правая панель не пустует, связи с прецедентами
+  // видны без лишнего клика. После удаления выбранного окна берётся первое из оставшихся.
+  const activeId = selectedId && items.some((w) => w.id === selectedId) ? selectedId : (items[0]?.id ?? null);
+  const selected = items.find((w) => w.id === activeId) ?? null;
 
   return (
     <>
@@ -96,8 +100,8 @@ export default function WindowsPage() {
               onError={(message) => setNotice({ tone: 'error', text: message })}
             />
           ) : (
-            <div className="card">
-              <p className="muted">Выберите карточку окна слева, чтобы открыть макет крупно и изменить связи с прецедентами.</p>
+            <div className="card panel-empty">
+              <p className="muted">Окно не выбрано</p>
             </div>
           )}
         </div>
