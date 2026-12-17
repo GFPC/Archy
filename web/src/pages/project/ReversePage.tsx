@@ -1,8 +1,8 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../../api';
 import { Badge, ErrorBox, Loading, formatDate, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 
 interface HistoryItem {
   id: number;

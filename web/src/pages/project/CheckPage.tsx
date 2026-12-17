@@ -1,8 +1,8 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../../api';
 import { Badge, CheckStatusBadge, ErrorBox, Loading, formatDate } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { ModelCheckResult } from '../../types';
 
 /** Приводит сохранённый результат проверки к ожидаемой форме (в JSON могут быть старые записи). */

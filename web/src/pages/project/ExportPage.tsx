@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { api, ApiError, download } from '../../api';
 import { Badge, CheckStatusBadge, ErrorBox, formatDate, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { ModelCheckResult } from '../../types';
 
 interface SectionOption {

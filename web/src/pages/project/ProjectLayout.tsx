@@ -1,4 +1,3 @@
-import { createContext, useContext } from 'react';
 import { Link, NavLink, Outlet, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api';
 import { Badge, ErrorBox, Loading, useAsync } from '../../ui';
@@ -19,19 +18,7 @@ import {
   IconWindow,
   type IconComponent,
 } from '../../components/Icons';
-
-interface ProjectContextValue {
-  project: ProjectDetail;
-  reloadProject: () => void;
-}
-
-const ProjectContext = createContext<ProjectContextValue | null>(null);
-
-export function useProject(): ProjectContextValue {
-  const ctx = useContext(ProjectContext);
-  if (!ctx) throw new Error('useProject вне ProjectLayout');
-  return ctx;
-}
+import { ProjectContext } from './projectContext';
 
 interface Section {
   to: string;

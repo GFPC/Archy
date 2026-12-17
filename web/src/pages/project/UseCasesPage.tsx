@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
+﻿import { useMemo, useRef, useState } from 'react';
 import { api, ApiError } from '../../api';
 import { Badge, Empty, ErrorBox, Loading, Modal, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { AltScenario, FieldOption, UseCase } from '../../types';
 import UseCaseDiagram from '../../components/UseCaseDiagram';
 

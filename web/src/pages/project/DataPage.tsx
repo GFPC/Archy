@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { api, ApiError } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { DataEntity, EntityField, UseCase } from '../../types';
 
 const TYPES = ['uuid', 'string', 'text', 'int', 'decimal', 'boolean', 'date', 'datetime', 'enum'];

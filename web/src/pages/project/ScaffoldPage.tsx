@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { api, ApiError, download } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { ProjectFile, UseCase } from '../../types';
 
 export default function ScaffoldPage() {

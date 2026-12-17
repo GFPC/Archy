@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { api, ApiError, upload } from '../../api';
 import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
 import ZoomImage from '../../components/ZoomImage';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import type { UiWindow, UseCase } from '../../types';
 
 export default function WindowsPage() {

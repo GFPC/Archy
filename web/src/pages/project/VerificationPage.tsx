@@ -1,7 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { api, ApiError, download } from '../../api';
 import { Badge, Empty, Loading, formatDate, useAsync } from '../../ui';
-import { useProject } from './ProjectLayout';
+import { useProject } from './projectContext';
 import { KIND_LABEL, STATUS_LABEL, type CodeLink, type ReportItem, type Suggestion, type VerificationJob } from '../../types';
 
 const CHECKS: { key: keyof VerificationJob['checks']; label: string }[] = [
