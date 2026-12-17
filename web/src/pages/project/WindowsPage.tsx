@@ -52,7 +52,7 @@ export default function WindowsPage() {
       {loading ? (
         <Loading />
       ) : items.length === 0 ? (
-        <Empty title="Окна не описаны" hint="Добавьте окно и загрузите его макет. Окна используются в карте переходов и при генерации каркаса." />
+        <Empty title="Окна не описаны" />
       ) : (
         <div className="split">
           <div className="card" style={{ padding: 12 }}>

@@ -212,7 +212,7 @@ export default function ScaffoldPage() {
         {loading ? (
           <Loading />
         ) : files.length === 0 ? (
-          <Empty title="Каркас не сгенерирован" hint="Отметьте прецеденты и нажмите «Создать каркас»." />
+          <Empty title="Каркас не сгенерирован" />
         ) : (
           <div className="card flush files-card" style={{ minWidth: 0 }}>
             <div className="card-head">
@@ -325,7 +325,7 @@ export default function ScaffoldPage() {
                   </>
                 ) : (
                   <div className="card-body">
-                    <Empty title="Файл не выбран" hint="Выберите файл в дереве слева." />
+                    <Empty title="Файл не выбран" />
                   </div>
                 )}
               </div>

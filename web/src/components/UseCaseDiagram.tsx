@@ -53,7 +53,6 @@ export default function UseCaseDiagram({ useCases, projectName }: Props) {
       contentWidth={layout.width}
       contentHeight={layout.height}
       viewportHeight="clamp(360px, 54vh, 560px)"
-      hint="Колесо — масштаб, перетаскивание фона — сдвиг"
     >
       <svg
         width={layout.width}

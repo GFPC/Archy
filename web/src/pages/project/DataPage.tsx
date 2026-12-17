@@ -83,7 +83,7 @@ export default function DataPage() {
       {loading ? (
         <Loading />
       ) : items.length === 0 ? (
-        <Empty title="Модель данных не описана" hint="Добавьте сущности с полями: имя, тип, обязательность и ограничения." />
+        <Empty title="Модель данных не описана" />
       ) : (
         <>
           <div className="split wide-left data-split">

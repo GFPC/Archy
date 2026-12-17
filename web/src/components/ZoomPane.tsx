@@ -16,7 +16,6 @@ interface ZoomPaneProps {
   maxScale?: number;
   className?: string;
   viewportClassName?: string;
-  hint?: string;
   /** Текущий масштаб (используется перетаскиванием внутри содержимого). */
   onScaleChange?: (scale: number) => void;
 }
@@ -38,7 +37,6 @@ export default function ZoomPane({
   maxScale = 3,
   className = '',
   viewportClassName = '',
-  hint = 'Колесо мыши — масштаб, перетаскивание фона — сдвиг',
   onScaleChange,
 }: ZoomPaneProps) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -163,7 +161,6 @@ export default function ZoomPane({
             Вписать
           </button>
         </div>
-        <span className="zoom-hint">{hint}</span>
       </div>
       <div
         ref={boxRef}

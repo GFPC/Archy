@@ -69,7 +69,6 @@ export default function UseCasesPage() {
       ) : items.length === 0 ? (
         <Empty
           title="Прецеденты не описаны"
-          hint="Добавьте первый прецедент или загрузите диаграмму PlantUML — прецеденты и акторы будут добавлены в таблицу."
           action={
             <button className="primary" onClick={create}>
               + Добавить прецедент

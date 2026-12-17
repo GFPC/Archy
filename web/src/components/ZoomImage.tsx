@@ -9,10 +9,9 @@ interface Props {
   src: string;
   alt: string;
   viewportHeight?: number;
-  hint?: string;
 }
 
-export default function ZoomImage({ src, alt, viewportHeight = 420, hint }: Props) {
+export default function ZoomImage({ src, alt, viewportHeight = 420 }: Props) {
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 1280, h: 720 });
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -31,7 +30,6 @@ export default function ZoomImage({ src, alt, viewportHeight = 420, hint }: Prop
       contentWidth={size.w}
       contentHeight={size.h}
       viewportHeight={viewportHeight}
-      hint={hint ?? 'Колесо — масштаб, перетаскивание — сдвиг'}
     >
       <img
         ref={imgRef}

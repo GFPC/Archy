@@ -75,17 +75,14 @@ export default function CheckPage() {
             <div className="metric">
               <div className="label">Критично</div>
               <div className={`value ${check.criticalCount ? 'crit' : 'ok'}`}>{check.criticalCount}</div>
-              <div className="foot">блокируют экспорт и генерацию</div>
             </div>
             <div className="metric">
               <div className="label">Замечания</div>
               <div className={`value ${check.warningCount ? 'warn' : 'ok'}`}>{check.warningCount}</div>
-              <div className="foot">не блокируют работу</div>
             </div>
             <div className="metric">
               <div className="label">Пройдено</div>
               <div className="value ok">{check.passedCount}</div>
-              <div className="foot">проверок без замечаний</div>
             </div>
             <div className="metric">
               <div className="label">Состояние модели</div>

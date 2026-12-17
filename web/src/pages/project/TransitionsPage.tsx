@@ -232,14 +232,13 @@ export default function TransitionsPage() {
       <ErrorBox message={windowsError ?? transitionsError} />
 
       {windows.length === 0 ? (
-        <Empty title="Нет окон для карты переходов" hint="Сначала добавьте окна в разделе «Окна»." />
+        <Empty title="Нет окон для карты переходов" />
       ) : (
         <div className="split wide-left">
           <ZoomPane
             contentWidth={canvasW}
             contentHeight={canvasH}
             viewportHeight="clamp(380px, 54vh, 580px)"
-            hint="Колесо — масштаб, перетаскивание узла — перемещение окна, фона — сдвиг"
             onScaleChange={(s) => {
               scaleRef.current = s;
             }}

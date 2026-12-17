@@ -156,7 +156,6 @@ export default function AuthPage() {
                   placeholder="не менее 8 символов"
                   autoComplete="new-password"
                 />
-                <span className="hint">Не менее 8 символов</span>
               </label>
               {regError && (
                 <div className="alert error" style={{ marginBottom: 12 }}>

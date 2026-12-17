@@ -107,4 +107,35 @@ describe('текст интерфейса без рекламных формул
     }
     assert.deepEqual(tooLong, [], `слишком длинные подзаголовки:\n${tooLong.join('\n')}`);
   });
+
+  it('нет пояснялок-подзаголовков под заголовками разделов', () => {
+    // .sub под h1 дублировал название раздела («Загрузите макет PNG или JPG…»)
+    const found: string[] = [];
+    for (const file of files) {
+      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      if (/className="sub"/.test(text)) found.push(path.relative(WEB_SRC, file));
+    }
+    assert.deepEqual(found, [], `пояснялки вернулись в:\n${found.join('\n')}`);
+  });
+
+  it('нет подсказок-пояснялок у панелей просмотра схем', () => {
+    // «Колесо — масштаб, перетаскивание фона — сдвиг»: очевидно из поведения
+    const found: string[] = [];
+    for (const file of files) {
+      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      if (/zoom-hint/.test(text) || /\bhint="/.test(text)) found.push(path.relative(WEB_SRC, file));
+    }
+    assert.deepEqual(found, [], `подсказки вернулись в:\n${found.join('\n')}`);
+  });
+
+  it('подписи под полями не дублируют placeholder', () => {
+    // <input placeholder="не менее 8 символов" /> + <span class="hint">Не менее 8 символов</span>
+    const found: string[] = [];
+    for (const file of files) {
+      const text = stripComments(fs.readFileSync(file, 'utf8'));
+      const withHint = text.match(/className="hint"[^>]*>\s*([^<{]+?)\s*</g) ?? [];
+      for (const h of withHint) found.push(`${path.relative(WEB_SRC, file)}: ${h.slice(0, 60)}`);
+    }
+    assert.deepEqual(found, [], `дублирующие подписи:\n${found.join('\n')}`);
+  });
 });

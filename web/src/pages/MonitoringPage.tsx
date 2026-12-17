@@ -61,7 +61,6 @@ export default function MonitoringPage() {
         <div className="card flush">
           <div className="card-head">
             <h2>Подключённые модели</h2>
-            <div className="right muted small">выберите строку для применения исправления</div>
           </div>
           <div className="table-wrap flush">
             <table className="table">
@@ -103,7 +102,7 @@ export default function MonitoringPage() {
         <div className="card">
           <h3>Применение исправления</h3>
           {!selected ? (
-            <p className="muted small">Выберите модель в списке слева.</p>
+            <p className="muted small">Модель не выбрана.</p>
           ) : (
             <>
               <p className="small">

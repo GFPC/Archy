@@ -147,10 +147,7 @@ export default function ReversePage() {
         <div className="card">
           <h3>Найдено в коде</h3>
           {!detected ? (
-            <p className="muted small">
-              Укажите репозиторий и запустите анализ — система покажет число найденных эндпоинтов, моделей данных и
-              бизнес-сценариев.
-            </p>
+            <p className="muted small">Анализ ещё не выполнялся.</p>
           ) : (
             <div className="grid cols-2">
               <div className="metric">

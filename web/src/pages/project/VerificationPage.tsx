@@ -218,7 +218,7 @@ export default function VerificationPage() {
 
           <div className="row between">
             <span className="muted small">
-              {detected ? `Файлов к проверке: ${String(detected.files ?? '—')}` : 'Число файлов будет показано после разбора кода'}
+              {detected ? `Файлов к проверке: ${String(detected.files ?? '—')}` : null}
             </span>
             <button className="primary" onClick={startVerification} disabled={busy}>
               {busy && <span className="spinner" />}
@@ -246,16 +246,10 @@ export default function VerificationPage() {
                 </button>
               </div>
             </div>
-            <div className="card-body">
-              <p className="muted small" style={{ margin: 0 }}>
-                Система предложила пары по совпадению названий, маршрутов и структуры. Проверьте их и при необходимости
-                выберите другой элемент кода.
-              </p>
-            </div>
           </div>
 
           {links.length === 0 ? (
-            <Empty title="Пары не предложены" hint="Запустите верификацию заново с другим репозиторием или веткой." />
+            <Empty title="Пары не предложены" />
           ) : (
             <div className="table-wrap">
               <table className="table">
@@ -351,7 +345,7 @@ export default function VerificationPage() {
       {stage === 'report' && (
         <>
           {!activeJob ? (
-            <Empty title="Отчёт не построен" hint="Подтвердите пары и нажмите «Построить отчёт»." />
+            <Empty title="Отчёт не построен" />
           ) : (
             <>
               <div className="metric-row" style={{ marginBottom: 16 }}>

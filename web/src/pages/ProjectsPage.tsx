@@ -65,7 +65,6 @@ export default function ProjectsPage() {
       ) : !data || data.items.length === 0 ? (
         <Empty
           title="Проекты не найдены"
-          hint={query ? 'Измените поисковый запрос или очистите поиск.' : 'Создайте первый проект и заполните модель ТЗ.'}
           action={
             query ? (
               <button
