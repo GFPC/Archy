@@ -73,6 +73,11 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
     res.status(413).json({ error: 'FILE_TOO_LARGE', message: 'Файл слишком большой' });
     return;
   }
+  // гонка двух запросов с одним уникальным значением: ограничение БД срабатывает позже проверки в коде
+  if ((err as { code?: string } | null)?.code === 'ER_DUP_ENTRY') {
+    res.status(409).json({ error: 'CONFLICT', message: 'Такая запись уже существует' });
+    return;
+  }
   // ошибки express/body-parser (битый JSON, слишком большое тело, неверный charset)
   // несут собственный status — отдаём 4xx клиенту, а не 500
   const status = (err as { status?: number; statusCode?: number } | null)?.status ??

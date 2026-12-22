@@ -57,11 +57,24 @@ export interface ModelCheckResult {
   checkedAt: string;
 }
 
+export interface StaleInfo {
+  reason: string;
+  since: string;
+}
+
+/** Артефакты, построенные по модели ТЗ, которая с тех пор изменилась. */
+export interface ProjectStale {
+  scaffold: StaleInfo | null;
+  verification: StaleInfo | null;
+  exportDiagram: StaleInfo | null;
+}
+
 export interface ProjectDetail extends ProjectCard {
   llmModelId: number | null;
   modelCheck: ModelCheckResult | null;
   modelCheckedAt: string | null;
   usecasePuml: string | null;
+  stale: ProjectStale;
   counts: { useCases: number; windows: number; entities: number; transitions: number };
 }
 

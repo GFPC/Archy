@@ -50,6 +50,11 @@ export default function ProjectLayout() {
 
   const check = data.modelCheck as ModelCheckResult | null;
   const groups = [...new Set(SECTIONS.map((s) => s.group))];
+  const staleNames = [
+    data.stale.scaffold && 'каркас',
+    data.stale.verification && 'проверка кода',
+    data.stale.exportDiagram && 'диаграмма в экспорте',
+  ].filter((x): x is string => Boolean(x));
 
   return (
     <ProjectContext.Provider value={{ project: data, reloadProject: reload }}>
@@ -69,6 +74,7 @@ export default function ProjectLayout() {
               {MODEL_STATUS_LABEL[data.modelStatus]}
             </Badge>
             {check && check.criticalCount > 0 && <Badge tone="crit">Критичных замечаний: {check.criticalCount}</Badge>}
+            {staleNames.length > 0 && <Badge tone="warn">Устарело: {staleNames.join(', ')}</Badge>}
           </div>
         </div>
         <div className="hero-actions">

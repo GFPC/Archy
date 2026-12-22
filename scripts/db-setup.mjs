@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
+import { migrate } from './lib/migrate.mjs';
 
 // локальные настройки: .env и/или env.local.json
 const localJson = path.resolve('env.local.json');
@@ -32,6 +33,8 @@ const conn = await mysql.createConnection({
 
 try {
   await conn.query(sql);
+  await conn.query(`USE \`${process.env.DB_NAME ?? 'archy_db'}\``);
+  await migrate(conn);
   const [rows] = await conn.query('SELECT DATABASE() AS db');
   const [tables] = await conn.query(
     'SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = ?',

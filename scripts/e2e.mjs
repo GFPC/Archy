@@ -629,6 +629,53 @@ let report = null;
   }
 }
 
+// ---------- переименование прецедента: уникальность и устаревание артефактов ----------
+{
+  const s = step('Код и название прецедента при правке уникальны, пустой код отклоняется');
+  try {
+    let list = (await request('GET', `/projects/${project.id}/use-cases`)).items;
+    if (list.length < 2) {
+      await request('POST', `/projects/${project.id}/use-cases`, { title: 'Второй прецедент', actor: 'Клиент' });
+      list = (await request('GET', `/projects/${project.id}/use-cases`)).items;
+    }
+    const [a, b] = list;
+    await expectError('PUT', `/use-cases/${a.id}`, { code: b.code.toLowerCase() }, 409, 'CONFLICT');
+    await expectError('PUT', `/use-cases/${a.id}`, { title: b.title.toUpperCase() }, 409, 'CONFLICT');
+    await expectError('PUT', `/use-cases/${a.id}`, { code: '   ' }, 400);
+    // собственные код и название не считаются дублем
+    await request('PUT', `/use-cases/${a.id}`, { code: a.code, title: a.title });
+    s.ok();
+  } catch (e) {
+    s.fail(e.message);
+  }
+}
+{
+  const s = step('Смена названия помечает каркас, проверку кода и диаграмму; пересоздание снимает пометки');
+  try {
+    await request('POST', `/projects/${project.id}/use-cases/diagram/rebuild`, {});
+    const fresh = await request('GET', `/projects/${project.id}`);
+    if (fresh.stale.exportDiagram) throw new Error('после пересборки диаграмма помечена устаревшей');
+
+    const uc = (await request('GET', `/projects/${project.id}/use-cases`)).items[0];
+    const statusBefore = fresh.modelStatus;
+    await request('PUT', `/use-cases/${uc.id}`, { title: `${uc.title} (уточнено)` });
+
+    const after = await request('GET', `/projects/${project.id}`);
+    if (!after.stale.exportDiagram) throw new Error('диаграмма в экспорте не помечена устаревшей');
+    if (after.scaffoldingStatus === 'GENERATED' && !after.stale.scaffold) throw new Error('каркас не помечен устаревшим');
+    if (after.verificationRate !== null && !after.stale.verification) throw new Error('проверка кода не помечена устаревшей');
+    if (after.modelStatus !== statusBefore) throw new Error(`смена названия изменила статус модели: ${statusBefore} -> ${after.modelStatus}`);
+
+    await request('POST', `/projects/${project.id}/use-cases/diagram/rebuild`, {});
+    const rebuilt = await request('GET', `/projects/${project.id}`);
+    if (rebuilt.stale.exportDiagram) throw new Error('пометка диаграммы не снята после пересборки');
+    if (!rebuilt.usecasePuml.includes('(уточнено)')) throw new Error('новое название не попало в диаграмму');
+    s.ok(`каркас: ${after.stale.scaffold ? 'устарел' : 'не строился'}, проверка: ${after.stale.verification ? 'устарела' : 'не строилась'}`);
+  } catch (e) {
+    s.fail(e.message);
+  }
+}
+
 // ---------- уборка ----------
 if (!process.argv.includes('--keep')) {
   const s = step('Уборка: удаление тестового проекта');

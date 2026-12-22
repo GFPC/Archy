@@ -60,6 +60,7 @@ npm run dev
 | `npm run typecheck` | проверка типов в обоих пакетах |
 | `npm start` | запуск собранного сервера; раздаёт `web/dist`, если он собран |
 | `npm run db:setup` | применить `docs/archy_db.sql` (пересоздаёт базу) |
+| `npm run db:migrate` | применить новые миграции из `server/migrations` без потери данных |
 | `npm run db:demo` | демо-пользователи и макеты окон |
 | `npm run demo:repo` | собрать локальный git-репозиторий из каркаса проекта (`.work/demo-repo`) |
 | `npm run e2e` | e2e-проверка API по сценариям ТЗ (30 проверок) |

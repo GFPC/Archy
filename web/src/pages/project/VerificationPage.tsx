@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
 import { api, ApiError, download } from '../../api';
-import { Badge, Empty, Loading, formatDate, useAsync } from '../../ui';
+import { Badge, Empty, Loading, StaleNotice, formatDate, useAsync } from '../../ui';
 import { useProject } from './projectContext';
 import { KIND_LABEL, STATUS_LABEL, type CodeLink, type ReportItem, type Suggestion, type VerificationJob } from '../../types';
 
@@ -181,6 +181,12 @@ export default function VerificationPage() {
         </div>
       </div>
 
+      {project.stale.verification && (
+        <StaleNotice
+          title="Результаты проверки устарели"
+          reason={`${project.stale.verification.reason}. Запустите проверку заново.`}
+        />
+      )}
       {notice && (
         <div className={`alert ${notice.tone}`} style={{ marginBottom: 14 }}>
           {notice.text}

@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
 import { api, ApiError, download } from '../../api';
-import { Badge, CheckStatusBadge, ErrorBox, formatDate, useAsync } from '../../ui';
+import { Badge, CheckStatusBadge, ErrorBox, StaleNotice, formatDate, useAsync } from '../../ui';
 import { useProject } from './projectContext';
 import type { ModelCheckResult } from '../../types';
 
@@ -26,7 +26,7 @@ const FORMATS: { key: 'docx' | 'pdf' | 'md'; label: string }[] = [
 ];
 
 export default function ExportPage() {
-  const { project } = useProject();
+  const { project, reloadProject } = useProject();
   const { data: options } = useAsync(() => api.get<{ sections: SectionOption[] }>(`/projects/${project.id}/export-options`), [
     project.id,
   ]);
@@ -44,6 +44,16 @@ export default function ExportPage() {
   const [notice, setNotice] = useState<{ tone: 'success' | 'error' | 'warn'; text: string } | null>(null);
 
   const critical = (issues?.check.criticalCount ?? 0) > 0;
+
+  const rebuildDiagram = async () => {
+    try {
+      await api.post(`/projects/${project.id}/use-cases/diagram/rebuild`, {});
+      reloadProject();
+      setNotice({ tone: 'success', text: 'Диаграмма прецедентов обновлена' });
+    } catch (e) {
+      setNotice({ tone: 'error', text: e instanceof ApiError ? e.message : 'Не удалось обновить диаграмму' });
+    }
+  };
 
   const runExport = async (format: 'docx' | 'pdf' | 'md') => {
     if (critical) {
@@ -109,6 +119,13 @@ export default function ExportPage() {
         </div>
       </div>
 
+      {project.stale.exportDiagram && (
+        <StaleNotice
+          title="Диаграмма прецедентов в документе устарела"
+          reason={project.stale.exportDiagram.reason}
+          action={<button onClick={rebuildDiagram}>Обновить диаграмму</button>}
+        />
+      )}
       {notice && (
         <div className={`alert ${notice.tone}`} style={{ marginBottom: 14 }}>
           {notice.text}

@@ -63,6 +63,27 @@ export function Badge({ tone, children }: { tone: 'ok' | 'warn' | 'crit' | 'info
   return <span className={`badge ${tone}`}>{children}</span>;
 }
 
+/** Плашка «артефакт устарел»: причина и действие, которое его обновит. */
+export function StaleNotice({
+  title,
+  reason,
+  action,
+}: {
+  title: string;
+  reason: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="alert warn" style={{ marginBottom: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      <div style={{ flex: '1 1 260px' }}>
+        <b>{title}</b>
+        <div>{reason}</div>
+      </div>
+      {action}
+    </div>
+  );
+}
+
 export function CheckStatusBadge({ status }: { status: ModelCheckItem['status'] }) {
   if (status === 'PASS') return <Badge tone="ok">Пройдено</Badge>;
   if (status === 'WARN') return <Badge tone="warn">Замечание</Badge>;

@@ -5,6 +5,14 @@ import { insert, json, query, queryOne, run } from '../db.js';
 import { ApiError, asyncHandler, idParam, parseBody } from '../http.js';
 import { buildUseCaseDiagram, nextUseCaseCode, parseUseCaseDiagram } from '../services/plantuml.js';
 import { computeUseCaseStatus } from '../services/modelCheck.js';
+import {
+  classifyUseCaseChange,
+  clearStale,
+  markStale,
+  staleMarksForChange,
+  staleMarksForMembership,
+  type UseCaseState,
+} from '../services/staleness.js';
 import type { AltScenario } from '../types.js';
 
 export const useCasesRouter = Router();
@@ -64,6 +72,43 @@ function mapUseCase(r: Row) {
   };
 }
 
+function stateOf(r: Row): UseCaseState {
+  return {
+    code: r.code,
+    title: r.title,
+    actor: r.actor,
+    preconditions: r.preconditions ?? '',
+    mainScenario: r.main_scenario ?? '',
+    postcondition: r.postcondition ?? '',
+    altScenarios: json<AltScenario[]>(r.alt_scenarios, []),
+    inputFields: json<string[]>(r.input_fields, []),
+    outputFields: json<string[]>(r.output_fields, []),
+  };
+}
+
+/** Код и название прецедента уникальны в проекте без учёта регистра. Проверяется только то, что меняется. */
+async function assertUnique(
+  projectId: number,
+  next: { code: string; title: string },
+  current?: { id: number; code: string; title: string },
+) {
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  if (!current || !same(current.code, next.code)) {
+    const dup = await queryOne<{ id: number }>(
+      'SELECT id FROM use_cases WHERE project_id = ? AND LOWER(code) = LOWER(?) AND id <> ?',
+      [projectId, next.code.trim(), current?.id ?? 0],
+    );
+    if (dup) throw ApiError.conflict(`Прецедент с кодом ${next.code.trim()} уже существует`, { field: 'code' });
+  }
+  if (!current || !same(current.title, next.title)) {
+    const dup = await queryOne<{ id: number }>(
+      'SELECT id FROM use_cases WHERE project_id = ? AND LOWER(title) = LOWER(?) AND id <> ?',
+      [projectId, next.title.trim(), current?.id ?? 0],
+    );
+    if (dup) throw ApiError.conflict('Прецедент с таким названием уже существует', { field: 'title' });
+  }
+}
+
 async function loadUseCase(id: number): Promise<Row> {
   const row = await queryOne<Row>('SELECT * FROM use_cases WHERE id = ?', [id]);
   if (!row) throw ApiError.notFound('Прецедент не найден');
@@ -90,9 +135,7 @@ useCasesRouter.post(
 
     const existing = await query<{ code: string }>('SELECT code FROM use_cases WHERE project_id = ?', [projectId]);
     const code = body.code?.trim() || nextUseCaseCode(existing.map((e) => e.code));
-    if (existing.some((e) => e.code.toLowerCase() === code.toLowerCase())) {
-      throw ApiError.conflict(`Прецедент с кодом ${code} уже существует`);
-    }
+    await assertUnique(projectId, { code, title: body.title });
 
     const alt = body.altScenarios ?? [];
     const status = computeUseCaseStatus({
@@ -129,6 +172,7 @@ useCasesRouter.post(
     );
 
     await syncProjectModelStatus(projectId);
+    await markStale(projectId, staleMarksForMembership('added', code));
     res.status(201).json(mapUseCase(await loadUseCase(id)));
   }),
 );
@@ -140,6 +184,14 @@ useCasesRouter.put(
     const row = await loadUseCase(id);
     await assertProjectAccess(req, row.project_id);
     const body = parseBody(useCaseSchema.partial(), req.body);
+    if (body.code !== undefined && !body.code.trim()) {
+      throw ApiError.badRequest('Укажите код прецедента', { field: 'code' });
+    }
+    await assertUnique(
+      row.project_id,
+      { code: body.code ?? row.code, title: body.title ?? row.title },
+      { id, code: row.code, title: row.title },
+    );
 
     const alt = body.altScenarios ?? json<AltScenario[]>(row.alt_scenarios, []);
     const status = computeUseCaseStatus({
@@ -178,8 +230,12 @@ useCasesRouter.put(
         id,
       ],
     );
-    await syncProjectModelStatus(row.project_id);
-    res.json(mapUseCase(await loadUseCase(id)));
+    const updated = await loadUseCase(id);
+    const change = classifyUseCaseChange(stateOf(row), stateOf(updated));
+    // статус модели сбрасывается только при смене содержания: правка названия или кода его не трогает
+    if (change.content) await syncProjectModelStatus(row.project_id);
+    await markStale(row.project_id, staleMarksForChange(change, stateOf(row), stateOf(updated)));
+    res.json(mapUseCase(updated));
   }),
 );
 
@@ -205,6 +261,7 @@ useCasesRouter.delete(
       }
     }
     await syncProjectModelStatus(row.project_id);
+    await markStale(row.project_id, staleMarksForMembership('removed', row.code));
     res.json({ ok: true });
   }),
 );
@@ -229,6 +286,31 @@ useCasesRouter.get(
       })),
     );
     res.json({ puml, source: 'MODEL' });
+  }),
+);
+
+/** Перестраивает сохранённую диаграмму из таблицы прецедентов: её берёт экспорт ТЗ. */
+useCasesRouter.post(
+  '/projects/:projectId/use-cases/diagram/rebuild',
+  asyncHandler(async (req, res) => {
+    const projectId = idParam(req, 'projectId');
+    const project = await assertProjectAccess(req, projectId);
+    const rows = await query<Row>('SELECT * FROM use_cases WHERE project_id = ? ORDER BY code', [projectId]);
+    const puml = buildUseCaseDiagram(
+      project.name,
+      rows.map((r) => ({
+        code: r.code,
+        title: r.title,
+        actor: r.actor,
+        preconditions: r.preconditions,
+        mainScenario: r.main_scenario,
+        postcondition: r.postcondition,
+        altScenarios: json<AltScenario[]>(r.alt_scenarios, []),
+      })),
+    );
+    await run('UPDATE projects SET usecase_puml = ? WHERE id = ?', [puml, projectId]);
+    await clearStale(projectId, 'EXPORT_DIAGRAM');
+    res.json({ puml });
   }),
 );
 
@@ -267,6 +349,13 @@ useCasesRouter.post(
     }
 
     await run('UPDATE projects SET usecase_puml = ? WHERE id = ?', [body.puml, projectId]);
+    await clearStale(projectId, 'EXPORT_DIAGRAM');
+    if (added > 0) {
+      await markStale(
+        projectId,
+        staleMarksForMembership('added', `из диаграммы (${added})`).filter((m) => m.artifact !== 'EXPORT_DIAGRAM'),
+      );
+    }
     await syncProjectModelStatus(projectId);
 
     const rows = await query<Row>('SELECT * FROM use_cases WHERE project_id = ? ORDER BY code', [projectId]);

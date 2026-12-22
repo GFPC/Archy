@@ -4,6 +4,7 @@ import { assertProjectAccess, authenticate } from '../auth.js';
 import { insert, json, query, queryOne, run } from '../db.js';
 import { ApiError, asyncHandler, idParam, parseBody } from '../http.js';
 import { checkModel, loadModel } from '../services/modelCheck.js';
+import { getStale } from '../services/staleness.js';
 import type { ModelCheckResult } from '../types.js';
 
 export const projectsRouter = Router();
@@ -176,6 +177,11 @@ async function getProject(req: import('express').Request, id: number) {
     verificationRate: row.verification_rate === null ? null : Number(row.verification_rate),
     reverseEngineeringStatus: row.reverse_engineering_status,
     usecasePuml: row.usecase_puml,
+    stale: await getStale(id, {
+      scaffold: row.scaffolding_status === 'GENERATED',
+      verification: row.verification_rate !== null,
+      exportDiagram: Boolean(row.usecase_puml),
+    }),
     counts: {
       useCases: Number(counts?.use_cases_count ?? 0),
       windows: Number(counts?.windows_count ?? 0),

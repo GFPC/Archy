@@ -1,6 +1,6 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import { api, ApiError, download } from '../../api';
-import { Empty, ErrorBox, Loading, useAsync } from '../../ui';
+import { Empty, ErrorBox, Loading, StaleNotice, useAsync } from '../../ui';
 import { useProject } from './projectContext';
 import type { ProjectFile, UseCase } from '../../types';
 
@@ -147,6 +147,17 @@ export default function ScaffoldPage() {
         </div>
       </div>
 
+      {project.stale.scaffold && (
+        <StaleNotice
+          title="Каркас устарел"
+          reason={project.stale.scaffold.reason}
+          action={
+            <button onClick={() => generate(false)} disabled={busy}>
+              Создать каркас заново
+            </button>
+          }
+        />
+      )}
       {notice && (
         <div className={`alert ${notice.tone}`} style={{ marginBottom: 14 }}>
           {notice.text}

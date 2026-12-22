@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { assertProjectAccess, authenticate } from '../auth.js';
 import { insert, json, query, queryOne, run } from '../db.js';
 import { ApiError, asyncHandler, idParam, parseBody } from '../http.js';
+import { clearStale } from '../services/staleness.js';
 import {
   generateBackendSkeleton,
   generateFrontendSkeleton,
@@ -218,6 +219,7 @@ scaffoldRouter.post(
     }
 
     await run('UPDATE projects SET scaffolding_status = ? WHERE id = ?', ['GENERATED', projectId]);
+    await clearStale(projectId, 'SCAFFOLD');
 
     const saved = await query<FileRow>('SELECT * FROM project_files WHERE project_id = ? ORDER BY file_path', [projectId]);
     res.json({
