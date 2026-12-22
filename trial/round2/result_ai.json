@@ -1,0 +1,2734 @@
+[
+ {
+  "job": {
+   "jobId": 36,
+   "job": {
+    "id": 36,
+    "projectId": 18,
+    "gitRepoUrl": "file:///F:/Projects/My/Archy/trial/library-app",
+    "gitBranch": "main",
+    "checks": {
+     "useCases": true,
+     "windowsRoutes": true,
+     "dtoValidation": true,
+     "hiddenEndpoints": true,
+     "edgeExceptions": true
+    },
+    "checkedFilesCount": 13,
+    "complianceIndex": null,
+    "totals": {
+     "total": 20,
+     "matched": 0,
+     "discrepant": 0,
+     "missing": 0
+    },
+    "classesPuml": null,
+    "status": "PENDING",
+    "reportFilePath": null,
+    "verifiedAt": "2026-12-22T13:14:42.000Z"
+   },
+   "detected": {
+    "files": 13,
+    "languages": [
+     "Python",
+     "TypeScript"
+    ],
+    "endpoints": 3,
+    "classes": 7,
+    "routes": 4,
+    "models": 6
+   },
+   "suggestions": [
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 36,
+     "elementTitle": "UC-01 Добавление книги в каталог",
+     "requirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+     "codeRef": "backend/app/catalog/books.py: NewBook",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/catalog/books.py: NewBook",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.95,
+     "aiReason": "NewBook.add_book создаёт книгу с доступными экземплярами"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 37,
+     "elementTitle": "UC-02 Регистрация читателя",
+     "requirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+     "codeRef": "backend/app/readers/service.py: NewReader",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/readers/service.py: NewReader",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.95,
+     "aiReason": "NewReader.register_reader регистрирует читателя и выдаёт номер"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 38,
+     "elementTitle": "UC-03 Выдача книги читателю",
+     "requirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+     "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.95,
+     "aiReason": "IssueRequest.issue_book оформляет выдачу и уменьшает доступные экземпляры"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 39,
+     "elementTitle": "UC-04 Возврат книги",
+     "requirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+     "codeRef": "backend/app/lending/returns.py: return_book",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/returns.py: return_book",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.95,
+     "aiReason": "return_book фиксирует возврат и увеличивает доступные экземпляры"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 40,
+     "elementTitle": "UC-05 Продление срока выдачи",
+     "requirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+     "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.95,
+     "aiReason": "extend_due_date переносит срок возврата и продлевает выдачу"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 41,
+     "elementTitle": "UC-06 Поиск книг в каталоге",
+     "requirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+     "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.65,
+     "aiReason": "CatalogPage реализует окно каталога с поиском книг"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 48,
+     "elementTitle": "Каталог книг",
+     "requirement": "Окно «Каталог книг» интерфейса системы",
+     "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "CatalogPage — компонент окна «Каталог книг»"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 49,
+     "elementTitle": "Добавление книги",
+     "requirement": "Окно «Добавление книги» интерфейса системы",
+     "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.7,
+     "aiReason": "Маршрут /books/new ведёт к окну добавления книги"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 50,
+     "elementTitle": "Регистрация читателя",
+     "requirement": "Окно «Регистрация читателя» интерфейса системы",
+     "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "RegisterReaderPage — компонент окна регистрации читателя"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 51,
+     "elementTitle": "Выдача книги",
+     "requirement": "Окно «Выдача книги» интерфейса системы",
+     "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.7,
+     "aiReason": "Маршрут /loans/new ведёт к окну выдачи книги"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 52,
+     "elementTitle": "Выдачи читателя",
+     "requirement": "Окно «Выдачи читателя» интерфейса системы",
+     "codeRef": null,
+     "score": 2,
+     "status": "NOT_FOUND",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.8,
+     "aiReason": "В каталоге нет компонента окна выдач читателя"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 51,
+     "elementTitle": "Каталог книг → Добавление книги",
+     "requirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+     "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /books/new реализует переход к добавлению книги"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 52,
+     "elementTitle": "Добавление книги → Каталог книг",
+     "requirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+     "codeRef": "backend/app/catalog/books.py: NewBook",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/catalog/books.py: NewBook",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.6,
+     "aiReason": "add_book сохраняет книгу и завершает переход к каталогу"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 53,
+     "elementTitle": "Каталог книг → Регистрация читателя",
+     "requirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+     "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /readers/new реализует переход к регистрации читателя"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 54,
+     "elementTitle": "Каталог книг → Выдача книги",
+     "requirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+     "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /loans/new реализует переход к выдаче книги"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 55,
+     "elementTitle": "Выдача книги → Выдачи читателя",
+     "requirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+     "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.6,
+     "aiReason": "issue_book оформляет выдачу по кнопке «Оформить»"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 56,
+     "elementTitle": "Выдачи читателя → Каталог книг",
+     "requirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+     "codeRef": "frontend/src/App.tsx: маршрут /",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.7,
+     "aiReason": "Маршрут / соответствует переходу к каталогу книг"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 32,
+     "elementTitle": "Book",
+     "requirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+     "codeRef": "backend/app/models.py: Book",
+     "score": 9,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 9
+      },
+      {
+       "codeRef": "backend/app/catalog/books.py: NewBook",
+       "score": 4.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 0.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 0.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "Класс Book описывает сущность книги"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 34,
+     "elementTitle": "Loan",
+     "requirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+     "codeRef": "backend/app/models.py: Loan",
+     "score": 11,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 11
+      },
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 3
+      },
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 3
+      },
+      {
+       "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+       "score": 1.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.9,
+     "aiReason": "Класс Loan описывает сущность выдачи"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 33,
+     "elementTitle": "Reader",
+     "requirement": "Сущность Reader: поля id, full_name, email, card_number",
+     "codeRef": "backend/app/models.py: Reader",
+     "score": 9,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 9
+      },
+      {
+       "codeRef": "backend/app/readers/service.py: NewReader",
+       "score": 2.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 1
+      },
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 0.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.9,
+     "aiReason": "Класс Reader описывает сущность читателя"
+    }
+   ],
+   "ai": {
+    "used": true,
+    "model": "PlusVibe / DeepSeek V4.1 Flash",
+    "elements": 20,
+    "symbols": 18,
+    "answered": 20,
+    "accepted": 19,
+    "agreedWithHeuristic": 5,
+    "overrodeHeuristic": 14,
+    "keptHeuristicAfterNull": 0,
+    "noLink": 1,
+    "rejectedUnknownSymbol": 0,
+    "rejectedKindMismatch": 0,
+    "rejectedBadAnswer": 0,
+    "unanswered": 0,
+    "latencyMs": 20143,
+    "error": null
+   }
+  },
+  "rows": [
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 36,
+    "elementTitle": "UC-01 Добавление книги в каталог",
+    "requirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+    "codeRef": "backend/app/catalog/books.py: NewBook",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/catalog/books.py: NewBook",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.95,
+    "aiReason": "NewBook.add_book создаёт книгу с доступными экземплярами",
+    "tr": {
+     "key": "Добавление книги в каталог",
+     "truth": "OK",
+     "ref": "backend/app/catalog/books.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 37,
+    "elementTitle": "UC-02 Регистрация читателя",
+    "requirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+    "codeRef": "backend/app/readers/service.py: NewReader",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/readers/service.py: NewReader",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.95,
+    "aiReason": "NewReader.register_reader регистрирует читателя и выдаёт номер",
+    "tr": {
+     "key": "Регистрация читателя",
+     "truth": "OK",
+     "ref": "backend/app/readers/service.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 38,
+    "elementTitle": "UC-03 Выдача книги читателю",
+    "requirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+    "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.95,
+    "aiReason": "IssueRequest.issue_book оформляет выдачу и уменьшает доступные экземпляры",
+    "tr": {
+     "key": "Выдача книги читателю",
+     "truth": "DEFECT",
+     "ref": "backend/app/lending/issuing.py",
+     "defect": "нет правила «не более трёх книг на руках»"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 39,
+    "elementTitle": "UC-04 Возврат книги",
+    "requirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+    "codeRef": "backend/app/lending/returns.py: return_book",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/returns.py: return_book",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.95,
+    "aiReason": "return_book фиксирует возврат и увеличивает доступные экземпляры",
+    "tr": {
+     "key": "Возврат книги",
+     "truth": "OK",
+     "ref": "backend/app/lending/returns.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 40,
+    "elementTitle": "UC-05 Продление срока выдачи",
+    "requirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+    "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.95,
+    "aiReason": "extend_due_date переносит срок возврата и продлевает выдачу",
+    "tr": {
+     "key": "Продление срока выдачи",
+     "truth": "DEFECT",
+     "ref": "backend/app/lending/renewals.py",
+     "defect": "нет лимита двух продлений"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 41,
+    "elementTitle": "UC-06 Поиск книг в каталоге",
+    "requirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+    "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.65,
+    "aiReason": "CatalogPage реализует окно каталога с поиском книг",
+    "tr": {
+     "key": "Поиск книг в каталоге",
+     "truth": "MISSING",
+     "ref": null,
+     "defect": "поиск не реализован ни в API, ни в интерфейсе"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 48,
+    "elementTitle": "Каталог книг",
+    "requirement": "Окно «Каталог книг» интерфейса системы",
+    "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "CatalogPage — компонент окна «Каталог книг»",
+    "tr": {
+     "key": "Каталог книг",
+     "truth": "OK",
+     "ref": "frontend/src/pages/CatalogPage.tsx"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 49,
+    "elementTitle": "Добавление книги",
+    "requirement": "Окно «Добавление книги» интерфейса системы",
+    "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.7,
+    "aiReason": "Маршрут /books/new ведёт к окну добавления книги",
+    "tr": {
+     "key": "Добавление книги",
+     "truth": "OK",
+     "ref": "frontend/src/pages/AddBookPage.tsx"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 50,
+    "elementTitle": "Регистрация читателя",
+    "requirement": "Окно «Регистрация читателя» интерфейса системы",
+    "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "RegisterReaderPage — компонент окна регистрации читателя",
+    "tr": {
+     "key": "Регистрация читателя",
+     "truth": "OK",
+     "ref": "frontend/src/pages/RegisterReaderPage.tsx"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 51,
+    "elementTitle": "Выдача книги",
+    "requirement": "Окно «Выдача книги» интерфейса системы",
+    "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.7,
+    "aiReason": "Маршрут /loans/new ведёт к окну выдачи книги",
+    "tr": {
+     "key": "Выдача книги",
+     "truth": "OK",
+     "ref": "frontend/src/pages/IssueBookPage.tsx"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 52,
+    "elementTitle": "Выдачи читателя",
+    "requirement": "Окно «Выдачи читателя» интерфейса системы",
+    "codeRef": null,
+    "score": 2,
+    "status": "NOT_FOUND",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.8,
+    "aiReason": "В каталоге нет компонента окна выдач читателя",
+    "tr": {
+     "key": "Выдачи читателя",
+     "truth": "MISSING",
+     "ref": null,
+     "defect": "страницы и маршрута нет"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 51,
+    "elementTitle": "Каталог книг → Добавление книги",
+    "requirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+    "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /books/new реализует переход к добавлению книги",
+    "tr": {
+     "key": "Каталог книг → Добавление книги",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 52,
+    "elementTitle": "Добавление книги → Каталог книг",
+    "requirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+    "codeRef": "backend/app/catalog/books.py: NewBook",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/catalog/books.py: NewBook",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.6,
+    "aiReason": "add_book сохраняет книгу и завершает переход к каталогу",
+    "tr": {
+     "key": "Добавление книги → Каталог книг",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 53,
+    "elementTitle": "Каталог книг → Регистрация читателя",
+    "requirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+    "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /readers/new реализует переход к регистрации читателя",
+    "tr": {
+     "key": "Каталог книг → Регистрация читателя",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 54,
+    "elementTitle": "Каталог книг → Выдача книги",
+    "requirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+    "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /loans/new реализует переход к выдаче книги",
+    "tr": {
+     "key": "Каталог книг → Выдача книги",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 55,
+    "elementTitle": "Выдача книги → Выдачи читателя",
+    "requirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+    "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.6,
+    "aiReason": "issue_book оформляет выдачу по кнопке «Оформить»",
+    "tr": {
+     "key": "Выдача книги → Выдачи читателя",
+     "truth": "MISSING",
+     "defect": "navigate('/loans'), маршрута нет"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 56,
+    "elementTitle": "Выдачи читателя → Каталог книг",
+    "requirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+    "codeRef": "frontend/src/App.tsx: маршрут /",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.7,
+    "aiReason": "Маршрут / соответствует переходу к каталогу книг",
+    "tr": {
+     "key": "Выдачи читателя → Каталог книг",
+     "truth": "MISSING",
+     "defect": "страницы-источника нет"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 32,
+    "elementTitle": "Book",
+    "requirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+    "codeRef": "backend/app/models.py: Book",
+    "score": 9,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 9
+     },
+     {
+      "codeRef": "backend/app/catalog/books.py: NewBook",
+      "score": 4.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 0.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 0.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "Класс Book описывает сущность книги",
+    "tr": {
+     "key": "Book",
+     "truth": "OK",
+     "ref": "backend/app/models.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 34,
+    "elementTitle": "Loan",
+    "requirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+    "codeRef": "backend/app/models.py: Loan",
+    "score": 11,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 11
+     },
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 3
+     },
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 3
+     },
+     {
+      "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+      "score": 1.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.9,
+    "aiReason": "Класс Loan описывает сущность выдачи",
+    "tr": {
+     "key": "Loan",
+     "truth": "OK",
+     "ref": "backend/app/models.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 33,
+    "elementTitle": "Reader",
+    "requirement": "Сущность Reader: поля id, full_name, email, card_number",
+    "codeRef": "backend/app/models.py: Reader",
+    "score": 9,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 9
+     },
+     {
+      "codeRef": "backend/app/readers/service.py: NewReader",
+      "score": 2.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 1
+     },
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 0.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.9,
+    "aiReason": "Класс Reader описывает сущность читателя",
+    "tr": {
+     "key": "Reader",
+     "truth": "DEFECT",
+     "ref": "backend/app/models.py",
+     "defect": "нет поля card_number"
+    },
+    "ok": true
+   }
+  ],
+  "report": {
+   "job": {
+    "id": 36,
+    "projectId": 18,
+    "gitRepoUrl": "file:///F:/Projects/My/Archy/trial/library-app",
+    "gitBranch": "main",
+    "checks": {
+     "useCases": true,
+     "windowsRoutes": true,
+     "dtoValidation": true,
+     "hiddenEndpoints": true,
+     "edgeExceptions": true
+    },
+    "checkedFilesCount": 13,
+    "complianceIndex": 35,
+    "totals": {
+     "total": 20,
+     "matched": 7,
+     "discrepant": 9,
+     "missing": 4
+    },
+    "classesPuml": "@startuml\nskinparam classAttributeIconSize 0\nclass NewBook #fef3c7 {\n  isbn\n  title\n  author\n  isbn\n  copies_total\n  add_book()\n}\nclass IssueRequest #fee2e2 {\n  reader_id\n  book_id\n  book_id\n  reader_id\n  issued_at\n  issue_book()\n}\nclass extend_due_date #fef3c7 {\n}\nclass return_book #d1fae5 {\n}\nclass Book #d1fae5 {\n  id\n  isbn\n  id\n  email\n  id\n}\nclass NewReader #fef3c7 {\n  email\n  register_reader()\n}\nNewBook --> Book\n@enduml",
+    "status": "COMPLETED",
+    "reportFilePath": null,
+    "verifiedAt": "2026-12-22T13:17:12.000Z"
+   },
+   "items": [
+    {
+     "id": 264,
+     "elementKind": "USE_CASE",
+     "elementId": 36,
+     "elementTitle": "UC-01 Добавление книги в каталог",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 90,
+     "codeReference": "backend/app/catalog/books.py: NewBook",
+     "modelRequirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+     "discrepancyDetails": "Не найдена реализация: Добавление книги доступно только авторизованному библиотекарю.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 265,
+     "elementKind": "USE_CASE",
+     "elementId": 37,
+     "elementTitle": "UC-02 Регистрация читателя",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 88,
+     "codeReference": "backend/app/readers/service.py: NewReader",
+     "modelRequirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+     "discrepancyDetails": "Не найдена реализация: Регистрация доступна только авторизованному библиотекарю.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 266,
+     "elementKind": "USE_CASE",
+     "elementId": 38,
+     "elementTitle": "UC-03 Выдача книги читателю",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 83,
+     "codeReference": "backend/app/lending/issuing.py: IssueRequest",
+     "modelRequirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+     "discrepancyDetails": "Не найдена реализация: При наличии у читателя трёх книг выводить сообщение «Нельзя выдать больше трёх книг одновременно» и не оформлять выдачу.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 268,
+     "elementKind": "USE_CASE",
+     "elementId": 40,
+     "elementTitle": "UC-05 Продление срока выдачи",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 75,
+     "codeReference": "backend/app/lending/renewals.py: extend_due_date",
+     "modelRequirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+     "discrepancyDetails": "Не найдена реализация: Если выдача уже продлевалась два раза, продление запрещается с сообщением «Лимит продлений исчерпан», срок возврата не меняется.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 269,
+     "elementKind": "USE_CASE",
+     "elementId": 41,
+     "elementTitle": "UC-06 Поиск книг в каталоге",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "modelRequirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+     "discrepancyDetails": "Не найдена реализация: Поиск книг по части названия или автора: система должна принимать введённый текст и искать совпадения в названии или авторе; Система показывает книги, в названии или авторе которых содержится введённый текст; Если ничего не найдено, система выводит сообщение «Книги не найдены».",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 276,
+     "elementKind": "TRANSITION",
+     "elementId": 52,
+     "elementTitle": "Добавление книги → Каталог книг",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "backend/app/catalog/books.py: NewBook",
+     "modelRequirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Добавление книги»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 277,
+     "elementKind": "TRANSITION",
+     "elementId": 53,
+     "elementTitle": "Каталог книг → Регистрация читателя",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "frontend/src/App.tsx: маршрут /readers/new",
+     "modelRequirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 280,
+     "elementKind": "TRANSITION",
+     "elementId": 56,
+     "elementTitle": "Выдачи читателя → Каталог книг",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "frontend/src/App.tsx: маршрут /",
+     "modelRequirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Выдачи читателя»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 283,
+     "elementKind": "ENTITY",
+     "elementId": 33,
+     "elementTitle": "Reader",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 75,
+     "codeReference": "backend/app/models.py: Reader",
+     "modelRequirement": "Сущность Reader: поля id, full_name, email, card_number",
+     "discrepancyDetails": "Не выполнены требования: card_number",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 274,
+     "elementKind": "WINDOW",
+     "elementId": 52,
+     "elementTitle": "Выдачи читателя",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": null,
+     "modelRequirement": "Окно «Выдачи читателя» интерфейса системы",
+     "discrepancyDetails": "В коде не найден элемент, реализующий требование: Выдачи читателя",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 275,
+     "elementKind": "TRANSITION",
+     "elementId": 51,
+     "elementTitle": "Каталог книг → Добавление книги",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/App.tsx: маршрут /books/new",
+     "modelRequirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+     "discrepancyDetails": "Не выполнены требования: окно «Добавление книги»; действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 278,
+     "elementKind": "TRANSITION",
+     "elementId": 54,
+     "elementTitle": "Каталог книг → Выдача книги",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/App.tsx: маршрут /loans/new",
+     "modelRequirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+     "discrepancyDetails": "Не выполнены требования: окно «Выдача книги»; действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 279,
+     "elementKind": "TRANSITION",
+     "elementId": 55,
+     "elementTitle": "Выдача книги → Выдачи читателя",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": "backend/app/lending/issuing.py: IssueRequest",
+     "modelRequirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+     "discrepancyDetails": "Не выполнены требования: окно «Выдачи читателя»; действие «Кнопка » в окне «Выдача книги»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 267,
+     "elementKind": "USE_CASE",
+     "elementId": 39,
+     "elementTitle": "UC-04 Возврат книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/lending/returns.py: return_book",
+     "modelRequirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 270,
+     "elementKind": "WINDOW",
+     "elementId": 48,
+     "elementTitle": "Каталог книг",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "modelRequirement": "Окно «Каталог книг» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 271,
+     "elementKind": "WINDOW",
+     "elementId": 49,
+     "elementTitle": "Добавление книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/App.tsx: маршрут /books/new",
+     "modelRequirement": "Окно «Добавление книги» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 272,
+     "elementKind": "WINDOW",
+     "elementId": 50,
+     "elementTitle": "Регистрация читателя",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+     "modelRequirement": "Окно «Регистрация читателя» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 273,
+     "elementKind": "WINDOW",
+     "elementId": 51,
+     "elementTitle": "Выдача книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/App.tsx: маршрут /loans/new",
+     "modelRequirement": "Окно «Выдача книги» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 281,
+     "elementKind": "ENTITY",
+     "elementId": 32,
+     "elementTitle": "Book",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/models.py: Book",
+     "modelRequirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 282,
+     "elementKind": "ENTITY",
+     "elementId": 34,
+     "elementTitle": "Loan",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/models.py: Loan",
+     "modelRequirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    }
+   ],
+   "semantic": {
+    "used": true,
+    "checkedElements": 6,
+    "requirements": 34,
+    "implemented": 27,
+    "missing": 7,
+    "unclear": 0,
+    "quotesRejected": 0,
+    "latencyMs": 128640,
+    "errors": []
+   }
+  },
+  "linkMs": 20698,
+  "reportMs": 129190
+ },
+ {
+  "job": {
+   "jobId": 37,
+   "job": {
+    "id": 37,
+    "projectId": 18,
+    "gitRepoUrl": "file:///F:/Projects/My/Archy/trial/library-app",
+    "gitBranch": "main",
+    "checks": {
+     "useCases": true,
+     "windowsRoutes": true,
+     "dtoValidation": true,
+     "hiddenEndpoints": true,
+     "edgeExceptions": true
+    },
+    "checkedFilesCount": 13,
+    "complianceIndex": null,
+    "totals": {
+     "total": 20,
+     "matched": 0,
+     "discrepant": 0,
+     "missing": 0
+    },
+    "classesPuml": null,
+    "status": "PENDING",
+    "reportFilePath": null,
+    "verifiedAt": "2026-12-22T13:17:12.000Z"
+   },
+   "detected": {
+    "files": 13,
+    "languages": [
+     "Python",
+     "TypeScript"
+    ],
+    "endpoints": 3,
+    "classes": 7,
+    "routes": 4,
+    "models": 6
+   },
+   "suggestions": [
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 36,
+     "elementTitle": "UC-01 Добавление книги в каталог",
+     "requirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+     "codeRef": "backend/app/catalog/books.py: NewBook",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/catalog/books.py: NewBook",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.9,
+     "aiReason": "NewBook.add_book создаёт книгу в каталоге"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 37,
+     "elementTitle": "UC-02 Регистрация читателя",
+     "requirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+     "codeRef": "backend/app/readers/service.py: NewReader",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/readers/service.py: NewReader",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.9,
+     "aiReason": "NewReader.register_reader регистрирует читателя и выдаёт билет"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 38,
+     "elementTitle": "UC-03 Выдача книги читателю",
+     "requirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+     "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.9,
+     "aiReason": "IssueRequest.issue_book оформляет выдачу книги читателю"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 39,
+     "elementTitle": "UC-04 Возврат книги",
+     "requirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+     "codeRef": "backend/app/lending/returns.py: return_book",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/returns.py: return_book",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.9,
+     "aiReason": "return_book фиксирует возврат и закрывает выдачу"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 40,
+     "elementTitle": "UC-05 Продление срока выдачи",
+     "requirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+     "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.9,
+     "aiReason": "extend_due_date продлевает срок возврата выдачи"
+    },
+    {
+     "elementKind": "USE_CASE",
+     "elementId": 41,
+     "elementTitle": "UC-06 Поиск книг в каталоге",
+     "requirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+     "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "score": 0,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 0
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.55,
+     "aiReason": "CatalogPage содержит окно каталога с поиском книг"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 48,
+     "elementTitle": "Каталог книг",
+     "requirement": "Окно «Каталог книг» интерфейса системы",
+     "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "CatalogPage — компонент окна «Каталог книг»"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 49,
+     "elementTitle": "Добавление книги",
+     "requirement": "Окно «Добавление книги» интерфейса системы",
+     "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.6,
+     "aiReason": "Маршрут /books/new ведёт к окну добавления книги"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 50,
+     "elementTitle": "Регистрация читателя",
+     "requirement": "Окно «Регистрация читателя» интерфейса системы",
+     "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "RegisterReaderPage — компонент окна регистрации читателя"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 51,
+     "elementTitle": "Выдача книги",
+     "requirement": "Окно «Выдача книги» интерфейса системы",
+     "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.6,
+     "aiReason": "Маршрут /loans/new ведёт к окну выдачи книги"
+    },
+    {
+     "elementKind": "WINDOW",
+     "elementId": 52,
+     "elementTitle": "Выдачи читателя",
+     "requirement": "Окно «Выдачи читателя» интерфейса системы",
+     "codeRef": null,
+     "score": 2,
+     "status": "NOT_FOUND",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0,
+     "aiReason": "Нет символа окна «Выдачи читателя»"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 51,
+     "elementTitle": "Каталог книг → Добавление книги",
+     "requirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+     "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /books/new соответствует переходу к добавлению книги"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 52,
+     "elementTitle": "Добавление книги → Каталог книг",
+     "requirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+     "codeRef": "frontend/src/App.tsx: маршрут /",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.55,
+     "aiReason": "Маршрут / ведёт обратно в каталог книг"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 53,
+     "elementTitle": "Каталог книг → Регистрация читателя",
+     "requirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+     "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /readers/new соответствует переходу к регистрации читателя"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 54,
+     "elementTitle": "Каталог книг → Выдача книги",
+     "requirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+     "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+     "score": 2,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+       "score": 2
+      },
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.85,
+     "aiReason": "Маршрут /loans/new соответствует переходу к выдаче книги"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 55,
+     "elementTitle": "Выдача книги → Выдачи читателя",
+     "requirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+     "codeRef": null,
+     "score": 2,
+     "status": "NOT_FOUND",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 2
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0,
+     "aiReason": "Нет символа перехода к окну выдач читателя"
+    },
+    {
+     "elementKind": "TRANSITION",
+     "elementId": 56,
+     "elementTitle": "Выдачи читателя → Каталог книг",
+     "requirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+     "codeRef": "frontend/src/App.tsx: маршрут /",
+     "score": 5,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "frontend/src/App.tsx: маршрут /",
+       "score": 5
+      },
+      {
+       "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+       "score": 5
+      }
+     ],
+     "source": "ai",
+     "aiConfidence": 0.75,
+     "aiReason": "Маршрут / возвращает в каталог книг"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 32,
+     "elementTitle": "Book",
+     "requirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+     "codeRef": "backend/app/models.py: Book",
+     "score": 9,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 9
+      },
+      {
+       "codeRef": "backend/app/catalog/books.py: NewBook",
+       "score": 4.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 0.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 0.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.95,
+     "aiReason": "Класс Book описывает сущность книги"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 34,
+     "elementTitle": "Loan",
+     "requirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+     "codeRef": "backend/app/models.py: Loan",
+     "score": 11,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 11
+      },
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 3
+      },
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 3
+      },
+      {
+       "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+       "score": 1.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.9,
+     "aiReason": "Класс Loan описывает сущность выдачи"
+    },
+    {
+     "elementKind": "ENTITY",
+     "elementId": 33,
+     "elementTitle": "Reader",
+     "requirement": "Сущность Reader: поля id, full_name, email, card_number",
+     "codeRef": "backend/app/models.py: Reader",
+     "score": 9,
+     "status": "SUGGESTED",
+     "candidates": [
+      {
+       "codeRef": "backend/app/models.py: Reader",
+       "score": 9
+      },
+      {
+       "codeRef": "backend/app/readers/service.py: NewReader",
+       "score": 2.5
+      },
+      {
+       "codeRef": "backend/app/models.py: Book",
+       "score": 1
+      },
+      {
+       "codeRef": "backend/app/models.py: Loan",
+       "score": 0.5
+      }
+     ],
+     "source": "both",
+     "aiConfidence": 0.9,
+     "aiReason": "Класс Reader описывает сущность читателя"
+    }
+   ],
+   "ai": {
+    "used": true,
+    "model": "PlusVibe / DeepSeek V4.1 Flash",
+    "elements": 20,
+    "symbols": 18,
+    "answered": 20,
+    "accepted": 18,
+    "agreedWithHeuristic": 5,
+    "overrodeHeuristic": 13,
+    "keptHeuristicAfterNull": 0,
+    "noLink": 2,
+    "rejectedUnknownSymbol": 0,
+    "rejectedKindMismatch": 0,
+    "rejectedBadAnswer": 0,
+    "unanswered": 0,
+    "latencyMs": 42167,
+    "error": null
+   }
+  },
+  "rows": [
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 36,
+    "elementTitle": "UC-01 Добавление книги в каталог",
+    "requirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+    "codeRef": "backend/app/catalog/books.py: NewBook",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/catalog/books.py: NewBook",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.9,
+    "aiReason": "NewBook.add_book создаёт книгу в каталоге",
+    "tr": {
+     "key": "Добавление книги в каталог",
+     "truth": "OK",
+     "ref": "backend/app/catalog/books.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 37,
+    "elementTitle": "UC-02 Регистрация читателя",
+    "requirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+    "codeRef": "backend/app/readers/service.py: NewReader",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/readers/service.py: NewReader",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.9,
+    "aiReason": "NewReader.register_reader регистрирует читателя и выдаёт билет",
+    "tr": {
+     "key": "Регистрация читателя",
+     "truth": "OK",
+     "ref": "backend/app/readers/service.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 38,
+    "elementTitle": "UC-03 Выдача книги читателю",
+    "requirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+    "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.9,
+    "aiReason": "IssueRequest.issue_book оформляет выдачу книги читателю",
+    "tr": {
+     "key": "Выдача книги читателю",
+     "truth": "DEFECT",
+     "ref": "backend/app/lending/issuing.py",
+     "defect": "нет правила «не более трёх книг на руках»"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 39,
+    "elementTitle": "UC-04 Возврат книги",
+    "requirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+    "codeRef": "backend/app/lending/returns.py: return_book",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/returns.py: return_book",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.9,
+    "aiReason": "return_book фиксирует возврат и закрывает выдачу",
+    "tr": {
+     "key": "Возврат книги",
+     "truth": "OK",
+     "ref": "backend/app/lending/returns.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 40,
+    "elementTitle": "UC-05 Продление срока выдачи",
+    "requirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+    "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/lending/renewals.py: extend_due_date",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.9,
+    "aiReason": "extend_due_date продлевает срок возврата выдачи",
+    "tr": {
+     "key": "Продление срока выдачи",
+     "truth": "DEFECT",
+     "ref": "backend/app/lending/renewals.py",
+     "defect": "нет лимита двух продлений"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "USE_CASE",
+    "elementId": 41,
+    "elementTitle": "UC-06 Поиск книг в каталоге",
+    "requirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+    "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+    "score": 0,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 0
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.55,
+    "aiReason": "CatalogPage содержит окно каталога с поиском книг",
+    "tr": {
+     "key": "Поиск книг в каталоге",
+     "truth": "MISSING",
+     "ref": null,
+     "defect": "поиск не реализован ни в API, ни в интерфейсе"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 48,
+    "elementTitle": "Каталог книг",
+    "requirement": "Окно «Каталог книг» интерфейса системы",
+    "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "CatalogPage — компонент окна «Каталог книг»",
+    "tr": {
+     "key": "Каталог книг",
+     "truth": "OK",
+     "ref": "frontend/src/pages/CatalogPage.tsx"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 49,
+    "elementTitle": "Добавление книги",
+    "requirement": "Окно «Добавление книги» интерфейса системы",
+    "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.6,
+    "aiReason": "Маршрут /books/new ведёт к окну добавления книги",
+    "tr": {
+     "key": "Добавление книги",
+     "truth": "OK",
+     "ref": "frontend/src/pages/AddBookPage.tsx"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 50,
+    "elementTitle": "Регистрация читателя",
+    "requirement": "Окно «Регистрация читателя» интерфейса системы",
+    "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "RegisterReaderPage — компонент окна регистрации читателя",
+    "tr": {
+     "key": "Регистрация читателя",
+     "truth": "OK",
+     "ref": "frontend/src/pages/RegisterReaderPage.tsx"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 51,
+    "elementTitle": "Выдача книги",
+    "requirement": "Окно «Выдача книги» интерфейса системы",
+    "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.6,
+    "aiReason": "Маршрут /loans/new ведёт к окну выдачи книги",
+    "tr": {
+     "key": "Выдача книги",
+     "truth": "OK",
+     "ref": "frontend/src/pages/IssueBookPage.tsx"
+    },
+    "ok": false
+   },
+   {
+    "elementKind": "WINDOW",
+    "elementId": 52,
+    "elementTitle": "Выдачи читателя",
+    "requirement": "Окно «Выдачи читателя» интерфейса системы",
+    "codeRef": null,
+    "score": 2,
+    "status": "NOT_FOUND",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0,
+    "aiReason": "Нет символа окна «Выдачи читателя»",
+    "tr": {
+     "key": "Выдачи читателя",
+     "truth": "MISSING",
+     "ref": null,
+     "defect": "страницы и маршрута нет"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 51,
+    "elementTitle": "Каталог книг → Добавление книги",
+    "requirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+    "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /books/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /books/new соответствует переходу к добавлению книги",
+    "tr": {
+     "key": "Каталог книг → Добавление книги",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 52,
+    "elementTitle": "Добавление книги → Каталог книг",
+    "requirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+    "codeRef": "frontend/src/App.tsx: маршрут /",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.55,
+    "aiReason": "Маршрут / ведёт обратно в каталог книг",
+    "tr": {
+     "key": "Добавление книги → Каталог книг",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 53,
+    "elementTitle": "Каталог книг → Регистрация читателя",
+    "requirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+    "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /readers/new",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /readers/new соответствует переходу к регистрации читателя",
+    "tr": {
+     "key": "Каталог книг → Регистрация читателя",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 54,
+    "elementTitle": "Каталог книг → Выдача книги",
+    "requirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+    "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+    "score": 2,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /loans/new",
+      "score": 2
+     },
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.85,
+    "aiReason": "Маршрут /loans/new соответствует переходу к выдаче книги",
+    "tr": {
+     "key": "Каталог книг → Выдача книги",
+     "truth": "OK"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 55,
+    "elementTitle": "Выдача книги → Выдачи читателя",
+    "requirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+    "codeRef": null,
+    "score": 2,
+    "status": "NOT_FOUND",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 2
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0,
+    "aiReason": "Нет символа перехода к окну выдач читателя",
+    "tr": {
+     "key": "Выдача книги → Выдачи читателя",
+     "truth": "MISSING",
+     "defect": "navigate('/loans'), маршрута нет"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "TRANSITION",
+    "elementId": 56,
+    "elementTitle": "Выдачи читателя → Каталог книг",
+    "requirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+    "codeRef": "frontend/src/App.tsx: маршрут /",
+    "score": 5,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "frontend/src/App.tsx: маршрут /",
+      "score": 5
+     },
+     {
+      "codeRef": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+      "score": 5
+     }
+    ],
+    "source": "ai",
+    "aiConfidence": 0.75,
+    "aiReason": "Маршрут / возвращает в каталог книг",
+    "tr": {
+     "key": "Выдачи читателя → Каталог книг",
+     "truth": "MISSING",
+     "defect": "страницы-источника нет"
+    },
+    "ok": null
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 32,
+    "elementTitle": "Book",
+    "requirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+    "codeRef": "backend/app/models.py: Book",
+    "score": 9,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 9
+     },
+     {
+      "codeRef": "backend/app/catalog/books.py: NewBook",
+      "score": 4.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 0.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 0.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.95,
+    "aiReason": "Класс Book описывает сущность книги",
+    "tr": {
+     "key": "Book",
+     "truth": "OK",
+     "ref": "backend/app/models.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 34,
+    "elementTitle": "Loan",
+    "requirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+    "codeRef": "backend/app/models.py: Loan",
+    "score": 11,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 11
+     },
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 3
+     },
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 3
+     },
+     {
+      "codeRef": "backend/app/lending/issuing.py: IssueRequest",
+      "score": 1.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.9,
+    "aiReason": "Класс Loan описывает сущность выдачи",
+    "tr": {
+     "key": "Loan",
+     "truth": "OK",
+     "ref": "backend/app/models.py"
+    },
+    "ok": true
+   },
+   {
+    "elementKind": "ENTITY",
+    "elementId": 33,
+    "elementTitle": "Reader",
+    "requirement": "Сущность Reader: поля id, full_name, email, card_number",
+    "codeRef": "backend/app/models.py: Reader",
+    "score": 9,
+    "status": "SUGGESTED",
+    "candidates": [
+     {
+      "codeRef": "backend/app/models.py: Reader",
+      "score": 9
+     },
+     {
+      "codeRef": "backend/app/readers/service.py: NewReader",
+      "score": 2.5
+     },
+     {
+      "codeRef": "backend/app/models.py: Book",
+      "score": 1
+     },
+     {
+      "codeRef": "backend/app/models.py: Loan",
+      "score": 0.5
+     }
+    ],
+    "source": "both",
+    "aiConfidence": 0.9,
+    "aiReason": "Класс Reader описывает сущность читателя",
+    "tr": {
+     "key": "Reader",
+     "truth": "DEFECT",
+     "ref": "backend/app/models.py",
+     "defect": "нет поля card_number"
+    },
+    "ok": true
+   }
+  ],
+  "report": {
+   "job": {
+    "id": 37,
+    "projectId": 18,
+    "gitRepoUrl": "file:///F:/Projects/My/Archy/trial/library-app",
+    "gitBranch": "main",
+    "checks": {
+     "useCases": true,
+     "windowsRoutes": true,
+     "dtoValidation": true,
+     "hiddenEndpoints": true,
+     "edgeExceptions": true
+    },
+    "checkedFilesCount": 13,
+    "complianceIndex": 40,
+    "totals": {
+     "total": 20,
+     "matched": 8,
+     "discrepant": 8,
+     "missing": 4
+    },
+    "classesPuml": "@startuml\nskinparam classAttributeIconSize 0\nclass NewBook #fef3c7 {\n  isbn\n  title\n  author\n  isbn\n  copies_total\n  add_book()\n}\nclass IssueRequest #fef3c7 {\n  reader_id\n  book_id\n  book_id\n  reader_id\n  issued_at\n  issue_book()\n}\nclass extend_due_date #fef3c7 {\n}\nclass return_book #d1fae5 {\n}\nclass Book #d1fae5 {\n  id\n  isbn\n  id\n  email\n  id\n}\nclass NewReader #d1fae5 {\n  email\n  register_reader()\n}\nNewBook --> Book\n@enduml",
+    "status": "COMPLETED",
+    "reportFilePath": null,
+    "verifiedAt": "2026-12-22T13:19:46.000Z"
+   },
+   "items": [
+    {
+     "id": 284,
+     "elementKind": "USE_CASE",
+     "elementId": 36,
+     "elementTitle": "UC-01 Добавление книги в каталог",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 90,
+     "codeReference": "backend/app/catalog/books.py: NewBook",
+     "modelRequirement": "Библиотекарь авторизован, открыто окно «Добавление книги».\n1. Библиотекарь вводит название, автора, ISBN и число экземпляров.\n2. Библиотекарь нажимает кнопку «Сохранить».\n3. Система создаёт книгу, число доступных экземпляров равно общему числу.\nКнига добавлена в каталог, открыто окно «Каталог книг».",
+     "discrepancyDetails": "Не найдена реализация: Добавлять книгу может только авторизованный библиотекарь.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 286,
+     "elementKind": "USE_CASE",
+     "elementId": 38,
+     "elementTitle": "UC-03 Выдача книги читателю",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 83,
+     "codeReference": "backend/app/lending/issuing.py: IssueRequest",
+     "modelRequirement": "Читатель зарегистрирован, книга есть в каталоге, открыто окно «Выдача книги».\n1. Библиотекарь выбирает читателя и книгу.\n2. Библиотекарь нажимает кнопку «Оформить».\n3. Система уменьшает число доступных экземпляров на единицу и создаёт выдачу со сроком возврата через 14 дней.\nВыдача создана, открыто окно «Выдачи читателя».",
+     "discrepancyDetails": "Не найдена реализация: Если у читателя уже три книги на руках, выводится сообщение «Нельзя выдать больше трёх книг одновременно» и выдача не оформляется.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 288,
+     "elementKind": "USE_CASE",
+     "elementId": 40,
+     "elementTitle": "UC-05 Продление срока выдачи",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 60,
+     "codeReference": "backend/app/lending/renewals.py: extend_due_date",
+     "modelRequirement": "У читателя есть невозвращённая выдача, открыто окно «Выдачи читателя».\n1. Читатель выбирает выдачу и нажимает кнопку «Продлить».\n2. Система переносит срок возврата на 7 дней и увеличивает счётчик продлений.\nСрок возврата перенесён.",
+     "discrepancyDetails": "Не найдена реализация: Если выдача уже продлевалась два раза, выводится сообщение «Лимит продлений исчерпан»; При исчерпанном лимите продлений срок возврата не меняется.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 289,
+     "elementKind": "USE_CASE",
+     "elementId": 41,
+     "elementTitle": "UC-06 Поиск книг в каталоге",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "modelRequirement": "Открыто окно «Каталог книг».\n1. Читатель вводит часть названия или автора в строку поиска.\n2. Система показывает книги, в названии или авторе которых есть введённый текст.\nПоказан список найденных книг.",
+     "discrepancyDetails": "Не найдена реализация: Поиск книг по части названия или автора; Система показывает книги, в названии или авторе которых есть введённый текст; Если ничего не найдено, выводится сообщение «Книги не найдены».",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 296,
+     "elementKind": "TRANSITION",
+     "elementId": 52,
+     "elementTitle": "Добавление книги → Каталог книг",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "frontend/src/App.tsx: маршрут /",
+     "modelRequirement": "Переход «Кнопка «Сохранить»» из окна «Добавление книги» в окно «Каталог книг»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Добавление книги»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 297,
+     "elementKind": "TRANSITION",
+     "elementId": 53,
+     "elementTitle": "Каталог книг → Регистрация читателя",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "frontend/src/App.tsx: маршрут /readers/new",
+     "modelRequirement": "Переход «Кнопка «Новый читатель»» из окна «Каталог книг» в окно «Регистрация читателя»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 300,
+     "elementKind": "TRANSITION",
+     "elementId": 56,
+     "elementTitle": "Выдачи читателя → Каталог книг",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 50,
+     "codeReference": "frontend/src/App.tsx: маршрут /",
+     "modelRequirement": "Переход «Кнопка «К каталогу»» из окна «Выдачи читателя» в окно «Каталог книг»",
+     "discrepancyDetails": "Не выполнены требования: действие «Кнопка » в окне «Выдачи читателя»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 303,
+     "elementKind": "ENTITY",
+     "elementId": 33,
+     "elementTitle": "Reader",
+     "status": "DISCREPANCY",
+     "compliancePercentage": 75,
+     "codeReference": "backend/app/models.py: Reader",
+     "modelRequirement": "Сущность Reader: поля id, full_name, email, card_number",
+     "discrepancyDetails": "Не выполнены требования: card_number",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 294,
+     "elementKind": "WINDOW",
+     "elementId": 52,
+     "elementTitle": "Выдачи читателя",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": null,
+     "modelRequirement": "Окно «Выдачи читателя» интерфейса системы",
+     "discrepancyDetails": "В коде не найден элемент, реализующий требование: Выдачи читателя",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 295,
+     "elementKind": "TRANSITION",
+     "elementId": 51,
+     "elementTitle": "Каталог книг → Добавление книги",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/App.tsx: маршрут /books/new",
+     "modelRequirement": "Переход «Кнопка «+ Книга»» из окна «Каталог книг» в окно «Добавление книги»",
+     "discrepancyDetails": "Не выполнены требования: окно «Добавление книги»; действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 298,
+     "elementKind": "TRANSITION",
+     "elementId": 54,
+     "elementTitle": "Каталог книг → Выдача книги",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": "frontend/src/App.tsx: маршрут /loans/new",
+     "modelRequirement": "Переход «Кнопка «Выдать»» из окна «Каталог книг» в окно «Выдача книги»",
+     "discrepancyDetails": "Не выполнены требования: окно «Выдача книги»; действие «Кнопка » в окне «Каталог книг»",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 299,
+     "elementKind": "TRANSITION",
+     "elementId": 55,
+     "elementTitle": "Выдача книги → Выдачи читателя",
+     "status": "NOT_IMPLEMENTED",
+     "compliancePercentage": 0,
+     "codeReference": null,
+     "modelRequirement": "Переход «Кнопка «Оформить»» из окна «Выдача книги» в окно «Выдачи читателя»",
+     "discrepancyDetails": "В коде не найден элемент, реализующий требование: Выдача книги → Выдачи читателя",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 285,
+     "elementKind": "USE_CASE",
+     "elementId": 37,
+     "elementTitle": "UC-02 Регистрация читателя",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/readers/service.py: NewReader",
+     "modelRequirement": "Библиотекарь авторизован, открыто окно «Регистрация читателя».\n1. Библиотекарь вводит ФИО и email читателя.\n2. Библиотекарь нажимает кнопку «Зарегистрировать».\n3. Система создаёт читателя и присваивает номер читательского билета.\nЧитатель зарегистрирован, показан номер билета.",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 287,
+     "elementKind": "USE_CASE",
+     "elementId": 39,
+     "elementTitle": "UC-04 Возврат книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/lending/returns.py: return_book",
+     "modelRequirement": "Выдача существует, открыто окно «Выдачи читателя».\n1. Библиотекарь выбирает выдачу и нажимает кнопку «Вернуть».\n2. Система фиксирует дату возврата и увеличивает число доступных экземпляров на единицу.\nКнига возвращена, выдача закрыта.",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 290,
+     "elementKind": "WINDOW",
+     "elementId": 48,
+     "elementTitle": "Каталог книг",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/pages/CatalogPage.tsx: компонент окна",
+     "modelRequirement": "Окно «Каталог книг» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 291,
+     "elementKind": "WINDOW",
+     "elementId": 49,
+     "elementTitle": "Добавление книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/App.tsx: маршрут /books/new",
+     "modelRequirement": "Окно «Добавление книги» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 292,
+     "elementKind": "WINDOW",
+     "elementId": 50,
+     "elementTitle": "Регистрация читателя",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/pages/RegisterReaderPage.tsx: компонент окна",
+     "modelRequirement": "Окно «Регистрация читателя» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 293,
+     "elementKind": "WINDOW",
+     "elementId": 51,
+     "elementTitle": "Выдача книги",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "frontend/src/App.tsx: маршрут /loans/new",
+     "modelRequirement": "Окно «Выдача книги» интерфейса системы",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 301,
+     "elementKind": "ENTITY",
+     "elementId": 32,
+     "elementTitle": "Book",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/models.py: Book",
+     "modelRequirement": "Сущность Book: поля id, title, author, isbn, copies_total, copies_available",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    },
+    {
+     "id": 302,
+     "elementKind": "ENTITY",
+     "elementId": 34,
+     "elementTitle": "Loan",
+     "status": "MATCHED",
+     "compliancePercentage": 100,
+     "codeReference": "backend/app/models.py: Loan",
+     "modelRequirement": "Сущность Loan: поля id, book_id, reader_id, issued_at, due_at, returned_at, renewals",
+     "discrepancyDetails": "Код полностью соответствует модели ТЗ.",
+     "patchCode": null,
+     "patchStatus": "NONE"
+    }
+   ],
+   "semantic": {
+    "used": true,
+    "checkedElements": 6,
+    "requirements": 33,
+    "implemented": 26,
+    "missing": 7,
+    "unclear": 0,
+    "quotesRejected": 0,
+    "latencyMs": 110764,
+    "errors": []
+   }
+  },
+  "linkMs": 42672,
+  "reportMs": 111298
+ }
+]

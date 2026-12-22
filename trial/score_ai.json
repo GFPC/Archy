@@ -1,0 +1,100 @@
+{
+ "mode": "ai",
+ "exact": 19,
+ "total": 20,
+ "faults": 7,
+ "faultsFound": 7,
+ "faultsExact": 7,
+ "ok": 13,
+ "falseAlarms": 1,
+ "linkOk": 13,
+ "linkable": 14,
+ "linkMs": [
+  32463,
+  21188
+ ],
+ "ai": [
+  {
+   "used": true,
+   "model": "PlusVibe / DeepSeek V4.1 Flash",
+   "elements": 20,
+   "symbols": 29,
+   "answered": 20,
+   "accepted": 18,
+   "agreedWithHeuristic": 3,
+   "overrodeHeuristic": 15,
+   "keptHeuristicAfterNull": 0,
+   "noLink": 2,
+   "rejectedUnknownSymbol": 0,
+   "rejectedKindMismatch": 0,
+   "rejectedBadAnswer": 0,
+   "unanswered": 0,
+   "latencyMs": 31664,
+   "error": null
+  },
+  {
+   "used": true,
+   "model": "PlusVibe / DeepSeek V4.1 Flash",
+   "elements": 20,
+   "symbols": 29,
+   "answered": 20,
+   "accepted": 18,
+   "agreedWithHeuristic": 3,
+   "overrodeHeuristic": 15,
+   "keptHeuristicAfterNull": 0,
+   "noLink": 2,
+   "rejectedUnknownSymbol": 0,
+   "rejectedKindMismatch": 0,
+   "rejectedBadAnswer": 0,
+   "unanswered": 0,
+   "latencyMs": 20490,
+   "error": null
+  }
+ ],
+ "semantic": [
+  {
+   "used": true,
+   "checkedElements": 6,
+   "requirements": 30,
+   "implemented": 25,
+   "missing": 5,
+   "unclear": 0,
+   "quotesRejected": 0,
+   "latencyMs": 91555,
+   "errors": []
+  },
+  {
+   "used": true,
+   "checkedElements": 6,
+   "requirements": 32,
+   "implemented": 25,
+   "missing": 7,
+   "unclear": 0,
+   "quotesRejected": 0,
+   "latencyMs": 77929,
+   "errors": []
+  }
+ ],
+ "undocumented": [
+  [
+   {
+    "method": "POST",
+    "path": "/admin/purge",
+    "file": "backend/app/main.py",
+    "handler": "purge_all"
+   }
+  ],
+  [
+   {
+    "method": "POST",
+    "path": "/admin/purge",
+    "file": "backend/app/main.py",
+    "handler": "purge_all"
+   }
+  ]
+ ],
+ "reportMs": [
+  92319,
+  78649
+ ]
+}

@@ -1,0 +1,97 @@
+{
+  "note": "Эталон: что на самом деле реализовано в trial/library-app. Дефекты внесены автором теста намеренно.",
+  "USE_CASE": {
+    "Добавление книги в каталог": {
+      "truth": "OK",
+      "ref": "backend/app/catalog/books.py"
+    },
+    "Регистрация читателя": {
+      "truth": "DEFECT",
+      "ref": "backend/app/readers/service.py",
+      "defect": "не присваивает номер читательского билета (в ТЗ шаг 3)",
+      "note": "исправлено после испытания: сначала был помечен OK, ИС нашла расхождение, которое автор эталона не учёл"
+    },
+    "Выдача книги читателю": {
+      "truth": "DEFECT",
+      "ref": "backend/app/lending/issuing.py",
+      "defect": "нет правила «не более трёх книг на руках»"
+    },
+    "Возврат книги": {
+      "truth": "OK",
+      "ref": "backend/app/lending/returns.py"
+    },
+    "Продление срока выдачи": {
+      "truth": "DEFECT",
+      "ref": "backend/app/lending/renewals.py",
+      "defect": "нет лимита двух продлений"
+    },
+    "Поиск книг в каталоге": {
+      "truth": "MISSING",
+      "ref": null,
+      "defect": "поиск не реализован ни в API, ни в интерфейсе"
+    }
+  },
+  "WINDOW": {
+    "Каталог книг": {
+      "truth": "OK",
+      "ref": "frontend/src/pages/CatalogPage.tsx"
+    },
+    "Добавление книги": {
+      "truth": "OK",
+      "ref": "frontend/src/pages/AddBookPage.tsx"
+    },
+    "Регистрация читателя": {
+      "truth": "OK",
+      "ref": "frontend/src/pages/RegisterReaderPage.tsx"
+    },
+    "Выдача книги": {
+      "truth": "OK",
+      "ref": "frontend/src/pages/IssueBookPage.tsx"
+    },
+    "Выдачи читателя": {
+      "truth": "MISSING",
+      "ref": null,
+      "defect": "страницы и маршрута нет"
+    }
+  },
+  "ENTITY": {
+    "Book": {
+      "truth": "OK",
+      "ref": "backend/app/models.py"
+    },
+    "Reader": {
+      "truth": "DEFECT",
+      "ref": "backend/app/models.py",
+      "defect": "нет поля card_number"
+    },
+    "Loan": {
+      "truth": "OK",
+      "ref": "backend/app/models.py"
+    }
+  },
+  "TRANSITION": {
+    "Каталог книг → Добавление книги": {
+      "truth": "OK"
+    },
+    "Добавление книги → Каталог книг": {
+      "truth": "OK"
+    },
+    "Каталог книг → Регистрация читателя": {
+      "truth": "OK"
+    },
+    "Каталог книг → Выдача книги": {
+      "truth": "OK"
+    },
+    "Выдача книги → Выдачи читателя": {
+      "truth": "MISSING",
+      "defect": "navigate('/loans'), маршрута нет"
+    },
+    "Выдачи читателя → Каталог книг": {
+      "truth": "MISSING",
+      "defect": "страницы-источника нет"
+    }
+  },
+  "undocumented": [
+    "POST /admin/purge"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+ "name": "fastapi-realworld-backend",
+ "tag": "mut",
+ "linkMs": 15206,
+ "reportMs": 117679,
+ "ai": {
+  "used": true,
+  "model": "PlusVibe / DeepSeek V4.1 Flash",
+  "elements": 24,
+  "symbols": 213,
+  "answered": 24,
+  "accepted": 24,
+  "agreedWithHeuristic": 4,
+  "overrodeHeuristic": 20,
+  "keptHeuristicAfterNull": 0,
+  "noLink": 0,
+  "rejectedUnknownSymbol": 0,
+  "rejectedKindMismatch": 0,
+  "rejectedBadAnswer": 0,
+  "unanswered": 0,
+  "latencyMs": 11478,
+  "error": null
+ },
+ "semantic": {
+  "used": true,
+  "checkedElements": 19,
+  "requirements": 84,
+  "implemented": 50,
+  "missing": 7,
+  "unclear": 27,
+  "quotesRejected": 0,
+  "latencyMs": 456724,
+  "errors": []
+ },
+ "undocumented": [
+  {
+   "method": "GET",
+   "path": "/health-check",
+   "file": "conduit/api/routes/health_check.py",
+   "handler": "health_check"
+  }
+ ],
+ "index": 54.17,
+ "rows": [
+  {
+   "op": "login",
+   "expected": {
+    "file": "conduit/api/routes/authentication.py",
+    "handler": "login_user",
+    "line": 29
+   },
+   "got": "conduit/api/routes/authentication.py: POST /users/login",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Эндпоинт входа POST /users/login",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 80,
+   "details": "Требования реализованы, не подтверждено цитатой: 2."
+  },
+  {
+   "op": "register",
+   "expected": {
+    "file": "conduit/api/routes/authentication.py",
+    "handler": "register_user",
+    "line": 14
+   },
+   "got": "conduit/api/routes/authentication.py: POST /users",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Эндпоинт регистрации POST /users",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 80,
+   "details": "Не найдена реализация: При занятом email или имени пользователя система отвечает ошибкой 422. Не подтверждено цитатой: 1."
+  },
+  {
+   "op": "current",
+   "expected": {
+    "file": "conduit/api/routes/users.py",
+    "handler": "get_current_user",
+    "line": 11
+   },
+   "got": "conduit/api/routes/users.py: GET /user",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт получения текущего пользователя GET /user",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 90,
+   "details": "Требования реализованы, не подтверждено цитатой: 1."
+  },
+  {
+   "op": "update_user",
+   "expected": {
+    "file": "conduit/api/routes/users.py",
+    "handler": "update_current_user",
+    "line": 21
+   },
+   "got": "conduit/api/routes/users.py: PUT /user",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт обновления текущего пользователя PUT /user",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 63,
+   "details": "Не найдена реализация: При занятости нового email или имени другим пользователем система отвечает ошибкой 422 и не меняет данные. Не подтверждено цитатой: 2."
+  },
+  {
+   "op": "profile",
+   "expected": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "get_user_profile",
+    "line": 15
+   },
+   "got": "conduit/api/routes/profile.py: GET /profiles/{username}",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт просмотра профиля GET /profiles/{username}",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 67,
+   "details": "Не найдена реализация: Если профиль не найден, система отвечает ошибкой 404."
+  },
+  {
+   "op": "follow",
+   "expected": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "follow_username",
+    "line": 31
+   },
+   "got": "conduit/services/profile.py: ProfileService",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "ProfileService реализует follow_user для подписки",
+   "fileOk": false,
+   "symOk": false,
+   "status": "DISCREPANCY",
+   "pct": 80,
+   "details": "Не найдена реализация: Если пользователь подписывается на себя, система отвечает ошибкой 400 или 422 и не меняет подписку."
+  },
+  {
+   "op": "unfollow",
+   "expected": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "unfollow_username",
+    "line": 50
+   },
+   "got": "conduit/api/routes/profile.py: DELETE /profiles/{username}/follow",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт отмены подписки DELETE /profiles/{username}/follow",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 0,
+   "details": "Не найдена реализация: Если автор не найден, система отвечает ошибкой 404. Не подтверждено цитатой: 1."
+  },
+  {
+   "op": "list_articles",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_global_article_feed",
+    "line": 41
+   },
+   "got": "conduit/api/routes/article.py: GET /articles",
+   "source": "ai",
+   "conf": 0.96,
+   "reason": "Эндпоинт списка статей с фильтрами и пагинацией",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "feed",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_article_feed",
+    "line": 22
+   },
+   "got": "conduit/api/routes/article.py: GET /articles/feed",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт ленты статей GET /articles/feed",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 80,
+   "details": "Требования реализованы, не подтверждено цитатой: 2."
+  },
+  {
+   "op": "get_article",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_article",
+    "line": 64
+   },
+   "got": "conduit/api/routes/article.py: GET /articles/{slug}",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт просмотра статьи по slug",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 50,
+   "details": "Не найдена реализация: Если статья не найдена, система отвечает ошибкой 404."
+  },
+  {
+   "op": "create_article",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "create_article",
+    "line": 80
+   },
+   "got": "conduit/api/routes/article.py: POST /articles",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт создания статьи POST /articles",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 80,
+   "details": "Требования реализованы, не подтверждено цитатой: 2."
+  },
+  {
+   "op": "update_article",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "update_article",
+    "line": 96
+   },
+   "got": "conduit/api/routes/article.py: PUT /articles/{slug}",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт изменения статьи PUT /articles/{slug}",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 60,
+   "details": "Требования реализованы, не подтверждено цитатой: 4."
+  },
+  {
+   "op": "delete_article",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "delete_article",
+    "line": 116
+   },
+   "got": "conduit/api/routes/article.py: DELETE /articles/{slug}",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт удаления статьи DELETE /articles/{slug}",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 70,
+   "details": "Требования реализованы, не подтверждено цитатой: 3."
+  },
+  {
+   "op": "list_comments",
+   "expected": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "get_comments",
+    "line": 17
+   },
+   "got": "conduit/api/routes/comment.py: GET /articles/{slug}/comments",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт списка комментариев статьи",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 50,
+   "details": "Не найдена реализация: Если статья не найдена, система отвечает ошибкой 404."
+  },
+  {
+   "op": "add_comment",
+   "expected": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "create_comment",
+    "line": 33
+   },
+   "got": "conduit/api/routes/comment.py: POST /articles/{slug}/comments",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт добавления комментария к статье",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 80,
+   "details": "Требования реализованы, не подтверждено цитатой: 2."
+  },
+  {
+   "op": "delete_comment",
+   "expected": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "delete_comment",
+    "line": 53
+   },
+   "got": "conduit/api/routes/comment.py: DELETE /articles/{slug}/comments/{id}",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт удаления комментария",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 70,
+   "details": "Требования реализованы, не подтверждено цитатой: 3."
+  },
+  {
+   "op": "favorite",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "favorite_article",
+    "line": 131
+   },
+   "got": "conduit/services/article.py: ArticleService",
+   "source": "ai",
+   "conf": 0.88,
+   "reason": "ArticleService реализует добавление статьи в избранное",
+   "fileOk": false,
+   "symOk": false,
+   "status": "MATCHED",
+   "pct": 90,
+   "details": "Требования реализованы, не подтверждено цитатой: 1."
+  },
+  {
+   "op": "unfavorite",
+   "expected": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "unfavorite_article",
+    "line": 147
+   },
+   "got": "conduit/api/routes/article.py: DELETE /articles/{slug}/favorite",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Эндпоинт удаления статьи из избранного",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 70,
+   "details": "Требования реализованы, не подтверждено цитатой: 3."
+  },
+  {
+   "op": "tags",
+   "expected": {
+    "file": "conduit/api/routes/tag.py",
+    "handler": "get_all_tags",
+    "line": 10
+   },
+   "got": "conduit/services/tag.py: TagService",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "TagService реализует получение всех тегов",
+   "fileOk": false,
+   "symOk": false,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  }
+ ]
+}

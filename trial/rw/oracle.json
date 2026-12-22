@@ -1,0 +1,491 @@
+{
+ "fastapi-realworld-backend": {
+  "files": 104,
+  "endpoints": 20,
+  "ops": {
+   "login": {
+    "file": "conduit/api/routes/authentication.py",
+    "handler": "login_user",
+    "line": 29
+   },
+   "register": {
+    "file": "conduit/api/routes/authentication.py",
+    "handler": "register_user",
+    "line": 14
+   },
+   "current": {
+    "file": "conduit/api/routes/users.py",
+    "handler": "get_current_user",
+    "line": 11
+   },
+   "update_user": {
+    "file": "conduit/api/routes/users.py",
+    "handler": "update_current_user",
+    "line": 21
+   },
+   "profile": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "get_user_profile",
+    "line": 15
+   },
+   "follow": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "follow_username",
+    "line": 31
+   },
+   "unfollow": {
+    "file": "conduit/api/routes/profile.py",
+    "handler": "unfollow_username",
+    "line": 50
+   },
+   "list_articles": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_global_article_feed",
+    "line": 41
+   },
+   "feed": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_article_feed",
+    "line": 22
+   },
+   "get_article": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "get_article",
+    "line": 64
+   },
+   "create_article": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "create_article",
+    "line": 80
+   },
+   "update_article": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "update_article",
+    "line": 96
+   },
+   "delete_article": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "delete_article",
+    "line": 116
+   },
+   "list_comments": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "get_comments",
+    "line": 17
+   },
+   "add_comment": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "create_comment",
+    "line": 33
+   },
+   "delete_comment": {
+    "file": "conduit/api/routes/comment.py",
+    "handler": "delete_comment",
+    "line": 53
+   },
+   "favorite": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "favorite_article",
+    "line": 131
+   },
+   "unfavorite": {
+    "file": "conduit/api/routes/article.py",
+    "handler": "unfavorite_article",
+    "line": 147
+   },
+   "tags": {
+    "file": "conduit/api/routes/tag.py",
+    "handler": "get_all_tags",
+    "line": 10
+   }
+  }
+ },
+ "nsidnev__fastapi-realworld-example-app": {
+  "files": 78,
+  "endpoints": 19,
+  "ops": {
+   "login": {
+    "file": "app/api/routes/authentication.py",
+    "handler": "login",
+    "line": 23
+   },
+   "register": {
+    "file": "app/api/routes/authentication.py",
+    "handler": "register",
+    "line": 62
+   },
+   "current": {
+    "file": "app/api/routes/users.py",
+    "handler": "retrieve_current_user",
+    "line": 19
+   },
+   "update_user": {
+    "file": "app/api/routes/users.py",
+    "handler": "update_current_user",
+    "line": 39
+   },
+   "profile": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "retrieve_profile_by_username",
+    "line": 21
+   },
+   "follow": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "follow_for_user",
+    "line": 32
+   },
+   "unfollow": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "unsubscribe_from_user",
+    "line": 62
+   },
+   "list_articles": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "list_articles",
+    "line": 31
+   },
+   "feed": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "get_articles_for_user_feed",
+    "line": 27
+   },
+   "get_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "retrieve_article_by_slug",
+    "line": 83
+   },
+   "create_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "create_new_article",
+    "line": 59
+   },
+   "update_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "update_article_by_slug",
+    "line": 95
+   },
+   "delete_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "delete_article_by_slug",
+    "line": 116
+   },
+   "list_comments": {
+    "file": "app/api/routes/comments.py",
+    "handler": "list_comments_for_article",
+    "line": 31
+   },
+   "add_comment": {
+    "file": "app/api/routes/comments.py",
+    "handler": "create_comment_for_article",
+    "line": 46
+   },
+   "delete_comment": {
+    "file": "app/api/routes/comments.py",
+    "handler": "delete_comment_from_article",
+    "line": 67
+   },
+   "favorite": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "mark_article_as_favorite",
+    "line": 52
+   },
+   "unfavorite": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "remove_article_from_favorites",
+    "line": 82
+   },
+   "tags": {
+    "file": "app/api/routes/tags.py",
+    "handler": "get_all_tags",
+    "line": 11
+   }
+  }
+ },
+ "realworld-fastapi": {
+  "files": 40,
+  "endpoints": 16,
+  "ops": {
+   "login": null,
+   "register": null,
+   "current": null,
+   "update_user": null,
+   "profile": {
+    "file": "src/profiles/router.py",
+    "handler": "get_profile",
+    "line": 24
+   },
+   "follow": {
+    "file": "src/profiles/router.py",
+    "handler": "follow_profile",
+    "line": 45
+   },
+   "unfollow": {
+    "file": "src/profiles/router.py",
+    "handler": "unfollow_profile",
+    "line": 59
+   },
+   "list_articles": {
+    "file": "src/articles/router.py",
+    "handler": "get_articles",
+    "line": 109
+   },
+   "feed": {
+    "file": "src/articles/router.py",
+    "handler": "get_articles_feed",
+    "line": 83
+   },
+   "get_article": {
+    "file": "src/articles/router.py",
+    "handler": "get_article",
+    "line": 175
+   },
+   "create_article": {
+    "file": "src/articles/router.py",
+    "handler": "create_article",
+    "line": 149
+   },
+   "update_article": {
+    "file": "src/articles/router.py",
+    "handler": "update_article",
+    "line": 200
+   },
+   "delete_article": {
+    "file": "src/articles/router.py",
+    "handler": "delete_article",
+    "line": 227
+   },
+   "list_comments": {
+    "file": "src/comments/router.py",
+    "handler": "get_article_comments",
+    "line": 48
+   },
+   "add_comment": {
+    "file": "src/comments/router.py",
+    "handler": "create_article_comment",
+    "line": 70
+   },
+   "delete_comment": {
+    "file": "src/comments/router.py",
+    "handler": "delete_article_comment",
+    "line": 93
+   },
+   "favorite": {
+    "file": "src/articles/router.py",
+    "handler": "favorite_article",
+    "line": 245
+   },
+   "unfavorite": {
+    "file": "src/articles/router.py",
+    "handler": "unfavorite_article",
+    "line": 265
+   },
+   "tags": {
+    "file": "src/tags/router.py",
+    "handler": "get_tags",
+    "line": 12
+   }
+  }
+ },
+ "realworld-django-ninja": {
+  "files": 36,
+  "endpoints": 19,
+  "ops": {
+   "login": {
+    "file": "apps/accounts/api.py",
+    "handler": "account_login",
+    "line": 47
+   },
+   "register": {
+    "file": "apps/accounts/api.py",
+    "handler": "account_registration",
+    "line": 28
+   },
+   "current": {
+    "file": "apps/accounts/api.py",
+    "handler": "get_user",
+    "line": 64
+   },
+   "update_user": {
+    "file": "apps/accounts/api.py",
+    "handler": "put_user",
+    "line": 70
+   },
+   "profile": {
+    "file": "apps/accounts/api.py",
+    "handler": "get_profile",
+    "line": 86
+   },
+   "follow": {
+    "file": "apps/accounts/api.py",
+    "handler": "follow_profile",
+    "line": 95
+   },
+   "unfollow": {
+    "file": "apps/accounts/api.py",
+    "handler": "unfollow_profile",
+    "line": 108
+   },
+   "list_articles": {
+    "file": "apps/articles/api.py",
+    "handler": "list_articles",
+    "line": 51
+   },
+   "feed": {
+    "file": "apps/articles/api.py",
+    "handler": "feed",
+    "line": 40
+   },
+   "get_article": {
+    "file": "apps/articles/api.py",
+    "handler": "retrieve",
+    "line": 94
+   },
+   "create_article": {
+    "file": "apps/articles/api.py",
+    "handler": "create_article",
+    "line": 72
+   },
+   "update_article": {
+    "file": "apps/articles/api.py",
+    "handler": "update",
+    "line": 110
+   },
+   "delete_article": {
+    "file": "apps/articles/api.py",
+    "handler": "destroy",
+    "line": 100
+   },
+   "list_comments": {
+    "file": "apps/comments/api.py",
+    "handler": "list_comments",
+    "line": 29
+   },
+   "add_comment": {
+    "file": "apps/comments/api.py",
+    "handler": "create_comment",
+    "line": 44
+   },
+   "delete_comment": {
+    "file": "apps/comments/api.py",
+    "handler": "delete_comment",
+    "line": 60
+   },
+   "favorite": {
+    "file": "apps/articles/api.py",
+    "handler": "favorite",
+    "line": 19
+   },
+   "unfavorite": {
+    "file": "apps/articles/api.py",
+    "handler": "unfavorite",
+    "line": 30
+   },
+   "tags": {
+    "file": "apps/articles/api.py",
+    "handler": "list_tags",
+    "line": 131
+   }
+  }
+ },
+ "a-coello__fastapi-realworld-example-app": {
+  "files": 78,
+  "endpoints": 19,
+  "ops": {
+   "login": {
+    "file": "app/api/routes/authentication.py",
+    "handler": "login",
+    "line": 23
+   },
+   "register": {
+    "file": "app/api/routes/authentication.py",
+    "handler": "register",
+    "line": 62
+   },
+   "current": {
+    "file": "app/api/routes/users.py",
+    "handler": "retrieve_current_user",
+    "line": 19
+   },
+   "update_user": {
+    "file": "app/api/routes/users.py",
+    "handler": "update_current_user",
+    "line": 39
+   },
+   "profile": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "retrieve_profile_by_username",
+    "line": 21
+   },
+   "follow": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "follow_for_user",
+    "line": 32
+   },
+   "unfollow": {
+    "file": "app/api/routes/profiles.py",
+    "handler": "unsubscribe_from_user",
+    "line": 62
+   },
+   "list_articles": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "list_articles",
+    "line": 31
+   },
+   "feed": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "get_articles_for_user_feed",
+    "line": 27
+   },
+   "get_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "retrieve_article_by_slug",
+    "line": 83
+   },
+   "create_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "create_new_article",
+    "line": 59
+   },
+   "update_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "update_article_by_slug",
+    "line": 95
+   },
+   "delete_article": {
+    "file": "app/api/routes/articles/articles_resource.py",
+    "handler": "delete_article_by_slug",
+    "line": 116
+   },
+   "list_comments": {
+    "file": "app/api/routes/comments.py",
+    "handler": "list_comments_for_article",
+    "line": 31
+   },
+   "add_comment": {
+    "file": "app/api/routes/comments.py",
+    "handler": "create_comment_for_article",
+    "line": 46
+   },
+   "delete_comment": {
+    "file": "app/api/routes/comments.py",
+    "handler": "delete_comment_from_article",
+    "line": 67
+   },
+   "favorite": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "mark_article_as_favorite",
+    "line": 52
+   },
+   "unfavorite": {
+    "file": "app/api/routes/articles/articles_common.py",
+    "handler": "remove_article_from_favorites",
+    "line": 82
+   },
+   "tags": {
+    "file": "app/api/routes/tags.py",
+    "handler": "get_all_tags",
+    "line": 11
+   }
+  }
+ }
+}

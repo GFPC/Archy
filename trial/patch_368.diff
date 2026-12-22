@@ -1,0 +1,21 @@
+diff --git a/backend/app/lending/renewals.py b/backend/app/lending/renewals.py
+index 6348119..6593e42 100644
+--- a/backend/app/lending/renewals.py
++++ b/backend/app/lending/renewals.py
+@@ -8,6 +8,7 @@ from ..models import Loan
+ router = APIRouter(prefix="/loans", tags=["lending"])
+ 
+ RENEW_DAYS = 7
++MAX_RENEWALS = 2
+ 
+ 
+ @router.post("/{loan_id}/renew", response_model=Loan)
+@@ -17,6 +18,8 @@ def extend_due_date(loan_id: str) -> Loan:
+         raise HTTPException(status_code=404, detail="Выдача не найдена")
+     if loan["due_at"] < date.today():
+         raise HTTPException(status_code=409, detail="Выдача просрочена, продление невозможно")
++    if loan["renewals"] >= MAX_RENEWALS:
++        raise HTTPException(status_code=409, detail="Лимит продлений исчерпан")
+     loan["due_at"] = loan["due_at"] + timedelta(days=RENEW_DAYS)
+     loan["renewals"] += 1
+     return Loan(**loan)

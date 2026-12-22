@@ -1,0 +1,29 @@
+diff --git a/backend/app/readers/service.py b/backend/app/readers/service.py
+index 0fde169..1f4d8c6 100644
+--- a/backend/app/readers/service.py
++++ b/backend/app/readers/service.py
+@@ -14,10 +14,20 @@ class NewReader(BaseModel):
+     email: str
+ 
+ 
+-@router.post("", response_model=Reader, status_code=201)
+-def register_reader(payload: NewReader) -> Reader:
++class ReaderResponse(BaseModel):
++    id: str
++    full_name: str
++    email: str
++    card_number: str
++
++
++@router.post("", response_model=ReaderResponse, status_code=201)
++def register_reader(payload: NewReader) -> ReaderResponse:
+     if any(r["email"] == payload.email for r in READERS.values()):
+         raise HTTPException(status_code=409, detail="Читатель с таким email уже зарегистрирован")
++    card_number = f"R-{uuid.uuid4().hex[:8].upper()}"
+     reader = Reader(id=str(uuid.uuid4()), full_name=payload.full_name, email=payload.email)
+-    READERS[reader.id] = reader.model_dump()
+-    return reader
++    data = reader.model_dump()
++    data["card_number"] = card_number
++    READERS[reader.id] = data
++    return ReaderResponse(**data)

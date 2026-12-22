@@ -1,0 +1,9 @@
+--- a/backend/app/lending/renewals.py
++++ b/backend/app/lending/renewals.py
+@@ -1,4 +1,6 @@
+ def extend_due_date(loan):
++    if loan.renewal_count >= 2:
++        raise ValueError("Лимит продлений исчерпан")
+     loan.due_date += timedelta(days=7)
+     loan.renewal_count += 1
+     return loan

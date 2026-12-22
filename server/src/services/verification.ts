@@ -3,6 +3,7 @@ import type { ElementKind, ElementStatus, LinkStatus } from '../types.js';
 import type { CodeAnalysis } from './codeAnalysis.js';
 import type { ModelSnapshot } from './modelCheck.js';
 import { translit } from './scaffold.js';
+import { routeMatches } from './astAnalysis.js';
 import { baseIdent, bestFileMatch, identKey as identKeyOf, nameKeys } from './ruEn.js';
 
 export interface ModelElement {
@@ -17,6 +18,11 @@ export interface ModelElement {
   routes: string[];
   /** ожидаемые поля (для сущностей) */
   fields: string[];
+  /** альтернативные сценарии прецедента (для смысловой проверки ИИ) */
+  alternatives?: string;
+  /** окна перехода (для детерминированной проверки по маршрутам и навигации) */
+  fromWindowId?: number;
+  toWindowId?: number;
 }
 
 export interface Suggestion {
@@ -81,6 +87,9 @@ export function collectModelElements(model: ModelSnapshot): ModelElement[] {
       keywords: [...tokens(uc.title), ...tokens(uc.actor), ...steps.flatMap((s) => tokens(s)).slice(0, 12)],
       routes: [],
       fields: [...json<string[]>(uc.input_fields, []), ...json<string[]>(uc.output_fields, [])],
+      alternatives: json<{ condition: string; text: string }[]>(uc.alt_scenarios, [])
+        .map((a) => `Если ${a.condition}: ${a.text}`)
+        .join('\n'),
     });
   }
 
@@ -106,6 +115,8 @@ export function collectModelElements(model: ModelSnapshot): ModelElement[] {
       keywords: tokens(t.action),
       routes: [`/${t.to_name}`],
       fields: [],
+      fromWindowId: Number(t.from_window_id),
+      toWindowId: Number(t.to_window_id),
     });
   }
 
@@ -265,6 +276,12 @@ export function evaluatePairs(
   return elements.map((el) => {
     const link = byKey.get(`${el.kind}:${el.id}`);
     const codeRef = link?.code_ref ?? null;
+
+    // переходы проверяются по дереву разбора: маршрут целевого окна + вызов навигации в исходном окне
+    if (el.kind === 'TRANSITION' && code.ast?.typescript && el.fromWindowId && el.toWindowId) {
+      const res = evaluateTransitionByAst(el, byKey, code);
+      if (res) return res;
+    }
     if (!link || link.status === 'NOT_FOUND' || !codeRef) {
       return {
         elementKind: el.kind,
@@ -284,7 +301,19 @@ export function evaluatePairs(
     let checked = 0;
     let matched = 0;
 
-    if (el.kind === 'ENTITY') {
+    const astModel =
+      el.kind === 'ENTITY' && code.ast?.python
+        ? code.models.find((m) => m.repoFile === filePart && m.name === symbolPart && m.repoFile.endsWith('.py'))
+        : undefined;
+    if (el.kind === 'ENTITY' && astModel) {
+      // поля сущности ищутся среди полей класса модели, а не по тексту всего файла
+      const have = new Set(astModel.fields.map((f) => f.name.toLowerCase()));
+      for (const field of el.fields) {
+        checked += 1;
+        if (have.has(field.toLowerCase())) matched += 1;
+        else missing.push(field);
+      }
+    } else if (el.kind === 'ENTITY') {
       for (const field of el.fields) {
         checked += 1;
         const camelField = field.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
@@ -364,6 +393,73 @@ export function evaluatePairs(
           : `Не выполнены требования: ${missing.slice(0, 6).join('; ')}`,
     };
   });
+}
+
+type LinkRow = { element_kind: ElementKind; element_id: number; code_ref: string | null; status: LinkStatus };
+
+/** Файл компонента окна по связи: прямой файл либо компонент маршрута из <Route element=...>. */
+function windowComponentFile(code: CodeAnalysis, link: LinkRow | undefined): string | null {
+  if (!link?.code_ref || link.status === 'NOT_FOUND') return null;
+  const colon = link.code_ref.indexOf(':');
+  const file = (colon < 0 ? link.code_ref : link.code_ref.slice(0, colon)).trim();
+  const sym = colon < 0 ? '' : link.code_ref.slice(colon + 1).trim();
+  const route = sym.match(/^маршрут\s+(\S+)/)?.[1];
+  if (route) return code.ast?.routeComponents.find((r) => r.route === route)?.componentFile ?? null;
+  return file || null;
+}
+
+function evaluateTransitionByAst(el: ModelElement, byKey: Map<string, LinkRow>, code: CodeAnalysis): EvaluatedElement | null {
+  const ast = code.ast;
+  if (!ast) return null;
+  const [fromName, toName] = el.title.split('→').map((s) => s.trim());
+  const fromFile = windowComponentFile(code, byKey.get(`WINDOW:${el.fromWindowId}`));
+  const toFile = windowComponentFile(code, byKey.get(`WINDOW:${el.toWindowId}`));
+  const base = { elementKind: el.kind, elementId: el.id, elementTitle: el.title, requirement: el.requirement };
+  const missingWindows = [!fromFile ? `«${fromName}»` : null, !toFile ? `«${toName}»` : null].filter(Boolean);
+  if (!fromFile || !toFile) {
+    return {
+      ...base,
+      status: 'NOT_IMPLEMENTED',
+      compliancePercentage: 0,
+      codeRef: null,
+      discrepancyDetails: `Переход невозможен: в коде не найдено окно ${missingWindows.join(' и ')}.`,
+    };
+  }
+  const routes = ast.routeComponents.filter((r) => r.componentFile === toFile).map((r) => r.route);
+  if (routes.length === 0) {
+    return {
+      ...base,
+      status: 'DISCREPANCY',
+      compliancePercentage: 50,
+      codeRef: `${fromFile}: переход`,
+      discrepancyDetails: `У окна «${toName}» (${toFile}) нет маршрута, перейти на него нельзя.`,
+    };
+  }
+  const hit = ast.navigations.find((n) => n.file === fromFile && routes.some((r) => routeMatches(r, n.target)));
+  if (!hit) {
+    return {
+      ...base,
+      status: 'DISCREPANCY',
+      compliancePercentage: 50,
+      codeRef: `${fromFile}: переход`,
+      discrepancyDetails: `В окне «${fromName}» (${fromFile}) нет перехода на маршрут ${routes.join(', ')} окна «${toName}».`,
+    };
+  }
+  return {
+    ...base,
+    status: 'MATCHED',
+    compliancePercentage: 100,
+    codeRef: `${fromFile}: переход на ${hit.target} (строка ${hit.line})`,
+    discrepancyDetails: 'Код полностью соответствует модели ТЗ.',
+  };
+}
+
+/** Эндпоинты, которых нет в ТЗ: файл не связан ни с одним подтверждённым прецедентом. */
+export function findUndocumentedEndpoints(code: CodeAnalysis, links: LinkRow[]): { method: string; path: string; file: string; handler?: string }[] {
+  const documented = new Set(
+    links.filter((l) => l.element_kind === 'USE_CASE' && l.status === 'CONFIRMED' && l.code_ref).map((l) => l.code_ref!.split(':')[0]!.trim()),
+  );
+  return code.endpoints.filter((e) => !documented.has(e.repoFile)).map((e) => ({ method: e.method, path: e.path, file: e.repoFile, handler: e.handler }));
 }
 
 function escapeRx(s: string) {

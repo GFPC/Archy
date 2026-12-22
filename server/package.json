@@ -10,7 +10,7 @@
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "test:core": "tsx --test test/codeAnalysis.test.ts test/verification.test.ts test/modelCheck.test.ts test/plantuml.test.ts test/scaffold.test.ts test/export.test.ts test/repo.test.ts test/llm.test.ts test/llmHttp.test.ts test/security.test.ts test/bigProject.test.ts test/gostDocx.test.ts test/uiText.test.ts",
+    "test:core": "tsx --test test/codeAnalysis.test.ts test/verification.test.ts test/modelCheck.test.ts test/plantuml.test.ts test/scaffold.test.ts test/export.test.ts test/repo.test.ts test/llm.test.ts test/llmHttp.test.ts test/security.test.ts test/bigProject.test.ts test/gostDocx.test.ts test/uiText.test.ts test/staleness.test.ts test/astAnalysis.test.ts test/astNested.test.ts",
     "test:load": "tsx --test test/load.test.ts"
   },
   "dependencies": {
@@ -23,7 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
     "mysql2": "^3.11.5",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "typescript": "^5.7.2"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -33,7 +34,6 @@
     "@types/jsonwebtoken": "^9.0.7",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.10.2",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "tsx": "^4.19.2"
   }
 }

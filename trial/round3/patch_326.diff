@@ -1,0 +1,23 @@
+--- a/backend/app/lending/issuing.py
++++ b/backend/app/lending/issuing.py
+@@ -1,5 +1,7 @@
+ from dataclasses import dataclass
+ from datetime import date, timedelta
+ 
++MAX_BOOKS_PER_READER = 3
++
+ 
+ @dataclass
+ class IssueRequest:
+@@ -12,6 +14,11 @@ class IssueRequest:
+     reader_id: int
+     book_id: int
+ 
++    def validate_reader_limit(self, active_loans_count: int) -> None:
++        if active_loans_count >= MAX_BOOKS_PER_READER:
++            raise ValueError("Нельзя выдать больше трёх книг одновременно")
++
+ 
+ def issue_book(request: IssueRequest):
++    active_loans_count = count_active_loans(request.reader_id)
++    request.validate_reader_limit(active_loans_count)

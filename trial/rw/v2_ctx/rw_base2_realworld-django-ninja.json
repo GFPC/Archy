@@ -1,0 +1,362 @@
+{
+ "name": "realworld-django-ninja",
+ "tag": "base2",
+ "linkMs": 13683,
+ "reportMs": 94571,
+ "ai": {
+  "used": true,
+  "model": "PlusVibe / DeepSeek V4.1 Flash",
+  "elements": 24,
+  "symbols": 103,
+  "answered": 24,
+  "accepted": 24,
+  "agreedWithHeuristic": 1,
+  "overrodeHeuristic": 23,
+  "keptHeuristicAfterNull": 0,
+  "noLink": 0,
+  "rejectedUnknownSymbol": 0,
+  "rejectedKindMismatch": 0,
+  "rejectedBadAnswer": 0,
+  "unanswered": 0,
+  "latencyMs": 10369,
+  "error": null
+ },
+ "semantic": {
+  "used": true,
+  "checkedElements": 19,
+  "requirements": 71,
+  "implemented": 64,
+  "missing": 6,
+  "unclear": 1,
+  "quotesRejected": 0,
+  "latencyMs": 356484,
+  "errors": []
+ },
+ "undocumented": [],
+ "index": 70.83,
+ "rows": [
+  {
+   "op": "login",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "account_login",
+    "line": 47
+   },
+   "got": "apps/accounts/api.py: account_login",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Функция входа проверяет данные и выдаёт токен",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "register",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "account_registration",
+    "line": 28
+   },
+   "got": "apps/accounts/api.py: account_registration",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Функция регистрации создаёт пользователя и токен",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 83,
+   "details": "Не найдена реализация: При занятости email или имени пользователя система отвечает ошибкой 422."
+  },
+  {
+   "op": "current",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "get_user",
+    "line": 64
+   },
+   "got": "apps/accounts/api.py: get_user",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Обработчик GET /user возвращает текущего пользователя",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 90,
+   "details": "Требования реализованы, не подтверждено цитатой: 1."
+  },
+  {
+   "op": "update_user",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "put_user",
+    "line": 70
+   },
+   "got": "apps/accounts/api.py: put_user",
+   "source": "ai",
+   "conf": 0.97,
+   "reason": "Обработчик PUT /user обновляет данные пользователя",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 80,
+   "details": "Не найдена реализация: При занятости нового email или имени другим пользователем система отвечает ошибкой 422 и не меняет данные."
+  },
+  {
+   "op": "profile",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "get_profile",
+    "line": 86
+   },
+   "got": "apps/accounts/api.py: get_profile",
+   "source": "both",
+   "conf": 0.97,
+   "reason": "Функция get_profile возвращает профиль по username",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "follow",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "follow_profile",
+    "line": 95
+   },
+   "got": "apps/accounts/api.py: follow_profile",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Функция follow_profile оформляет подписку на автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 60,
+   "details": "Не найдена реализация: Если пользователь уже подписан на автора, система отвечает ошибкой 400 или 422 и не меняет подписку; Если пользователь пытается подписаться на себя, система отвечает ошибкой 400 или 422 и не меняет подписку."
+  },
+  {
+   "op": "unfollow",
+   "expected": {
+    "file": "apps/accounts/api.py",
+    "handler": "unfollow_profile",
+    "line": 108
+   },
+   "got": "apps/accounts/api.py: unfollow_profile",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "Функция unfollow_profile отменяет подписку на автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "list_articles",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "list_articles",
+    "line": 51
+   },
+   "got": "apps/articles/api.py: list_articles",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "list_articles возвращает статьи с фильтрами и пагинацией",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "feed",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "feed",
+    "line": 40
+   },
+   "got": "apps/articles/api.py: feed",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "feed возвращает ленту статей подписанных авторов",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "get_article",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "retrieve",
+    "line": 94
+   },
+   "got": "apps/articles/api.py: retrieve",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "retrieve возвращает статью по slug",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "create_article",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "create_article",
+    "line": 72
+   },
+   "got": "apps/articles/api.py: create_article",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "create_article создаёт статью и назначает автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 83,
+   "details": "Не найдена реализация: Если статья с таким названием уже есть, система отвечает ошибкой 422 или 409 и не создаёт статью."
+  },
+  {
+   "op": "update_article",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "update",
+    "line": 110
+   },
+   "got": "apps/articles/api.py: update",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "update сохраняет изменения статьи автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "delete_article",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "destroy",
+    "line": 100
+   },
+   "got": "apps/articles/api.py: destroy",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "destroy удаляет статью автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "list_comments",
+   "expected": {
+    "file": "apps/comments/api.py",
+    "handler": "list_comments",
+    "line": 29
+   },
+   "got": "apps/comments/api.py: list_comments",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "list_comments возвращает комментарии статьи",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "add_comment",
+   "expected": {
+    "file": "apps/comments/api.py",
+    "handler": "create_comment",
+    "line": 44
+   },
+   "got": "apps/comments/api.py: create_comment",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "create_comment добавляет комментарий к статье",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "delete_comment",
+   "expected": {
+    "file": "apps/comments/api.py",
+    "handler": "delete_comment",
+    "line": 60
+   },
+   "got": "apps/comments/api.py: delete_comment",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "delete_comment удаляет комментарий автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 67,
+   "details": "Не найдена реализация: Если пользователь не является автором комментария, система отвечает ошибкой 403 и не удаляет комментарий."
+  },
+  {
+   "op": "favorite",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "favorite",
+    "line": 19
+   },
+   "got": "apps/articles/api.py: favorite",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "favorite добавляет статью в избранное",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "unfavorite",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "unfavorite",
+    "line": 30
+   },
+   "got": "apps/articles/api.py: unfavorite",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "unfavorite убирает статью из избранного",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "tags",
+   "expected": {
+    "file": "apps/articles/api.py",
+    "handler": "list_tags",
+    "line": 131
+   },
+   "got": "apps/articles/api.py: list_tags",
+   "source": "ai",
+   "conf": 0.98,
+   "reason": "list_tags возвращает список всех тегов",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  }
+ ]
+}

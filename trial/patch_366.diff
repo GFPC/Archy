@@ -1,0 +1,21 @@
+diff --git a/backend/app/lending/issuing.py b/backend/app/lending/issuing.py
+index 1a01887..e0f0dbd 100644
+--- a/backend/app/lending/issuing.py
++++ b/backend/app/lending/issuing.py
+@@ -23,6 +23,16 @@ def issue_book(payload: IssueRequest) -> Loan:
+     book = BOOKS.get(payload.book_id)
+     if reader is None or book is None:
+         raise HTTPException(status_code=404, detail="Читатель или книга не найдены")
++    active_loans = sum(
++        1
++        for loan in LOANS.values()
++        if loan["reader_id"] == reader["id"] and loan.get("returned_at") is None
++    )
++    if active_loans >= 3:
++        raise HTTPException(
++            status_code=409,
++            detail="Нельзя выдать больше трёх книг одновременно",
++        )
+     if book["copies_available"] < 1:
+         raise HTTPException(status_code=409, detail="Свободных экземпляров нет")
+     book["copies_available"] -= 1

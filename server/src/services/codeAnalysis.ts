@@ -16,6 +16,8 @@ export interface CodeClass {
   kind: 'class' | 'interface' | 'struct' | 'component' | 'function';
   methods: { name: string; line: number; body: string }[];
   fields: string[];
+  /** краткая сводка парсера: эндпоинт, коды ошибок и т.п. */
+  note?: string;
 }
 
 export interface CodeRoute {
@@ -41,6 +43,8 @@ export interface CodeAnalysis {
   models: CodeModel[];
   /** текстовый индекс файлов: путь -> содержимое (для поиска фрагментов) */
   index: Map<string, string>;
+  /** данные детерминированных парсеров (Python ast, TypeScript compiler API) */
+  ast?: import('./astAnalysis.js').AstInfo;
 }
 
 const LANG_BY_EXT: Record<string, string> = {

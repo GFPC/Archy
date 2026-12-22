@@ -7,15 +7,21 @@ import { storagePaths } from '../config.js';
 import { insert, json, query, queryOne, run } from '../db.js';
 import { ApiError, asyncHandler, idParam, parseBody } from '../http.js';
 import { analyzeCode, buildClassDiagram } from '../services/codeAnalysis.js';
+import { analyzeRepo } from '../services/astAnalysis.js';
 import { cleanupRepo, cloneRepo, readRepoFiles } from '../services/repo.js';
 import { checkModel, loadModel } from '../services/modelCheck.js';
+import { clearStale } from '../services/staleness.js';
 import {
   collectModelElements,
   complianceIndex,
   evaluatePairs,
+  findUndocumentedEndpoints,
   suggestPairs,
 } from '../services/verification.js';
 import { callLlm, LlmUnavailableError } from '../services/llm.js';
+import { generateVerifiedPatch } from '../services/patchGuard.js';
+import { semanticCheck } from '../services/aiSemantic.js';
+import { refineWithAi, type AiLinkStats, type AiSuggestion } from '../services/aiLinking.js';
 import { getModelKey } from '../services/vault.js';
 import type { ElementKind, ElementStatus, LinkStatus } from '../types.js';
 
@@ -123,7 +129,7 @@ verificationRouter.post(
         throw new ApiError(422, 'В репозитории не найден исходный код поддерживаемых технологий', 'NO_CODE');
       }
 
-      const code = analyzeCode(files);
+      const code = analyzeRepo(files, analyzeCode);
       const elements = collectModelElements(model).filter((el) => {
         if (el.kind === 'USE_CASE') return body.checkUseCases;
         if (el.kind === 'WINDOW' || el.kind === 'TRANSITION') return body.checkWindowsRoutes;
@@ -131,7 +137,17 @@ verificationRouter.post(
         return true;
       });
 
-      const suggestions = suggestPairs(elements, code);
+      const heuristics = suggestPairs(elements, code);
+
+      // ИИ-линковка: выбирает из каталога символов кода; без настроенной модели остаются эвристики
+      const llmRow = await queryOne<{ llm_model_id: number | null }>('SELECT llm_model_id FROM projects WHERE id = ?', [projectId]);
+      let suggestions: AiSuggestion[] = heuristics.map((h) => ({ ...h, source: 'heuristic' as const, aiConfidence: null, aiReason: null }));
+      let ai: AiLinkStats | null = null;
+      if (llmRow?.llm_model_id && getModelKey(Number(llmRow.llm_model_id))) {
+        const refined = await refineWithAi(Number(llmRow.llm_model_id), elements, heuristics, code);
+        suggestions = refined.suggestions;
+        ai = refined.stats;
+      }
 
       // сохраняем/обновляем предложенные пары (подтверждённые ранее сохраняются)
       for (const s of suggestions) {
@@ -140,16 +156,20 @@ verificationRouter.post(
           [projectId, s.elementKind, s.elementId],
         );
         if (existing && existing.status === 'CONFIRMED') continue;
+        const src = s.source === 'both' ? 'BOTH' : s.source === 'ai' ? 'AI' : 'HEURISTIC';
         if (existing) {
-          await run('UPDATE code_links SET code_ref = ?, status = ? WHERE id = ?', [
+          await run('UPDATE code_links SET code_ref = ?, status = ?, source = ?, ai_confidence = ?, ai_reason = ? WHERE id = ?', [
             s.codeRef,
             s.codeRef ? 'SUGGESTED' : 'NOT_FOUND',
+            src,
+            s.aiConfidence,
+            s.aiReason,
             existing.id,
           ]);
         } else {
           await insert(
-            'INSERT INTO code_links (project_id, element_kind, element_id, code_ref, status) VALUES (?, ?, ?, ?, ?)',
-            [projectId, s.elementKind, s.elementId, s.codeRef, s.codeRef ? 'SUGGESTED' : 'NOT_FOUND'],
+            'INSERT INTO code_links (project_id, element_kind, element_id, code_ref, status, source, ai_confidence, ai_reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [projectId, s.elementKind, s.elementId, s.codeRef, s.codeRef ? 'SUGGESTED' : 'NOT_FOUND', src, s.aiConfidence, s.aiReason],
           );
         }
       }
@@ -171,6 +191,7 @@ verificationRouter.post(
           models: code.models.length,
         },
         suggestions,
+        ai,
       });
     } catch (e) {
       const message = e instanceof ApiError ? e.message : e instanceof Error ? e.message : 'Ошибка верификации';
@@ -214,8 +235,8 @@ verificationRouter.get(
     await assertProjectAccess(req, projectId);
     const model = await loadModel(projectId);
     const elements = collectModelElements(model);
-    const links = await query<{ element_kind: ElementKind; element_id: number; code_ref: string | null; status: LinkStatus }>(
-      'SELECT element_kind, element_id, code_ref, status FROM code_links WHERE project_id = ?',
+    const links = await query<{ element_kind: ElementKind; element_id: number; code_ref: string | null; status: LinkStatus; source: string; ai_confidence: string | null; ai_reason: string | null }>(
+      'SELECT element_kind, element_id, code_ref, status, source, ai_confidence, ai_reason FROM code_links WHERE project_id = ?',
       [projectId],
     );
     const byKey = new Map(links.map((l) => [`${l.element_kind}:${l.element_id}`, l]));
@@ -231,6 +252,9 @@ verificationRouter.get(
           codeRef: link?.code_ref ?? null,
           status: link?.status ?? 'NOT_FOUND',
           confirmed: link?.status === 'CONFIRMED',
+          source: link?.source ?? 'HEURISTIC',
+          aiConfidence: link?.ai_confidence == null ? null : Number(link.ai_confidence),
+          aiReason: link?.ai_reason ?? null,
         };
       }),
     });
@@ -312,10 +336,18 @@ verificationRouter.post(
     try {
       root = await cloneRepo(job.git_repo_url, job.git_branch, workKey);
       const files = readRepoFiles(root);
-      const code = analyzeCode(files);
+      const code = analyzeRepo(files, analyzeCode);
       const model = await loadModel(projectId);
       const elements = collectModelElements(model);
-      const evaluated = evaluatePairs(elements, confirmed, code);
+      let evaluated = evaluatePairs(elements, confirmed, code);
+      // смысловая проверка прецедентов ИИ (с контролем цитат); без модели остаются эвристики
+      const llmRow = await queryOne<{ llm_model_id: number | null }>('SELECT llm_model_id FROM projects WHERE id = ?', [projectId]);
+      let semantic = null as Awaited<ReturnType<typeof semanticCheck>>['stats'] | null;
+      if (llmRow?.llm_model_id && getModelKey(Number(llmRow.llm_model_id))) {
+        const sem = await semanticCheck(Number(llmRow.llm_model_id), elements, evaluated, code);
+        evaluated = sem.evaluated;
+        semantic = sem.stats;
+      }
       const rate = complianceIndex(evaluated);
 
       // диаграмма классов кода
@@ -359,6 +391,7 @@ verificationRouter.post(
         [rate, evaluated.length, matched, discrepant, missing, puml, job.id],
       );
       await run('UPDATE projects SET verification_rate = ? WHERE id = ?', [rate, projectId]);
+      await clearStale(projectId, 'VERIFICATION');
 
       const check = checkModel(model);
       void check;
@@ -366,6 +399,10 @@ verificationRouter.post(
       res.json({
         job: mapJob((await queryOne<JobRow>('SELECT * FROM verification_jobs WHERE id = ?', [job.id]))!),
         items: await loadDiscrepancies(job.id),
+        semantic,
+        parsers: { python: code.ast?.python ?? false, typescript: code.ast?.typescript ?? false, errors: code.ast?.errors ?? [] },
+        // эндпоинты, которых нет ни в одном подтверждённом прецеденте (проверка включается флагом задачи)
+        undocumentedEndpoints: job.check_hidden_endpoints ? findUndocumentedEndpoints(code, confirmed) : [],
       });
     } catch (e) {
       await run('UPDATE verification_jobs SET status = ? WHERE id = ?', ['FAILED', job.id]);
@@ -446,27 +483,26 @@ verificationRouter.post(
     let patch: string | null = null;
     // LLM используется, когда модель настроена и для неё сохранён ключ (п. 1.12)
     const llmConfigured = Boolean(projectRow?.llm_model_id) && Boolean(getModelKey(Number(projectRow?.llm_model_id)));
-    if (projectRow?.llm_model_id && llmConfigured) {
+    if (projectRow?.llm_model_id && llmConfigured && row.code_reference) {
       try {
-        const result = await callLlm(projectRow.llm_model_id, [
-          {
-            role: 'system',
-            content:
-              'Ты формируешь унифицированный diff-патч для устранения расхождения кода и ТЗ. Отвечай только текстом патча в формате unified diff (--- a/... +++ b/...), без пояснений.',
-          },
-          {
-            role: 'user',
-            content: [
-              `Элемент модели: ${row.element_title}`,
-              `Требование ТЗ: ${row.model_requirement ?? '—'}`,
-              `Расхождение: ${row.discrepancy_details ?? '—'}`,
-              `Файл в коде: ${row.code_reference ?? 'не найден'}`,
-            ].join('\n'),
-          },
-        ]);
-        patch = result.text.trim();
+        // патч строит git по новой версии файла; без проверки синтаксиса и применимости он не выдаётся
+        const result = await generateVerifiedPatch({
+          modelId: projectRow.llm_model_id,
+          repoUrl: job.git_repo_url,
+          branch: job.git_branch,
+          codeRef: row.code_reference,
+          title: row.element_title,
+          requirement: row.model_requirement ?? '',
+          details: row.discrepancy_details ?? '',
+        });
+        if (!result.patch) {
+          await run('UPDATE verification_discrepancies SET patch_status = ? WHERE id = ?', ['REJECTED', id]);
+          throw new ApiError(422, `Не удалось составить корректный патч: ${result.error ?? 'ошибка проверки'}`, 'PATCH_REJECTED');
+        }
+        patch = result.patch;
       } catch (e) {
         if (e instanceof LlmUnavailableError) throw new ApiError(503, e.message, 'LLM_UNAVAILABLE');
+        if (e instanceof ApiError) throw e;
       }
     }
 

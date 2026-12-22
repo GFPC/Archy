@@ -1,0 +1,96 @@
+{
+ "patches": [
+  {
+   "element": "UC-02 Регистрация читателя",
+   "status": 201,
+   "ms": 19606,
+   "lines": 30,
+   "applies": true,
+   "err": "",
+   "preview": "diff --git a/backend/app/readers/service.py b/backend/app/readers/service.py\nindex 0fde169..1f4d8c6 100644\n--- a/backend/app/readers/service.py\n+++ b/backend/app/readers/service.py\n@@ -14,10 +14,20 @@ class NewReader(BaseModel):\n     email: str\n \n \n-@router.post(\"\", response_model=Reader, status_code=201)\n-def register_reader(payload: NewReader) -> Reader:\n+class ReaderResponse(BaseModel):\n+    id: str\n+    full_name: str\n+    email: str"
+  },
+  {
+   "element": "UC-03 Выдача книги читателю",
+   "status": 201,
+   "ms": 10038,
+   "lines": 22,
+   "applies": true,
+   "err": "",
+   "preview": "diff --git a/backend/app/lending/issuing.py b/backend/app/lending/issuing.py\nindex 1a01887..e0f0dbd 100644\n--- a/backend/app/lending/issuing.py\n+++ b/backend/app/lending/issuing.py\n@@ -23,6 +23,16 @@ def issue_book(payload: IssueRequest) -> Loan:\n     book = BOOKS.get(payload.book_id)\n     if reader is None or book is None:\n         raise HTTPException(status_code=404, detail=\"Читатель или книга не найдены\")\n+    active_loans = sum(\n+        1\n+        for loan in LOANS.values()\n+        if loan[\"reader_id\"] == reader[\"id\"] and loan.get(\"returned_at\") is None\n+    )\n+    if active_loans >= 3:"
+  },
+  {
+   "element": "UC-05 Продление срока выдачи",
+   "status": 201,
+   "ms": 4535,
+   "lines": 22,
+   "applies": true,
+   "err": "",
+   "preview": "diff --git a/backend/app/lending/renewals.py b/backend/app/lending/renewals.py\nindex 6348119..6593e42 100644\n--- a/backend/app/lending/renewals.py\n+++ b/backend/app/lending/renewals.py\n@@ -8,6 +8,7 @@ from ..models import Loan\n router = APIRouter(prefix=\"/loans\", tags=[\"lending\"])\n \n RENEW_DAYS = 7\n+MAX_RENEWALS = 2\n \n \n @router.post(\"/{loan_id}/renew\", response_model=Loan)\n@@ -17,6 +18,8 @@ def extend_due_date(loan_id: str) -> Loan:\n         raise HTTPException(status_code=404, detail=\"Выдача не найдена\")"
+  }
+ ],
+ "modelIssues": {
+  "check": {
+   "criticalCount": 0,
+   "warningCount": 1,
+   "passedCount": 7,
+   "items": [
+    {
+     "key": "use-cases-exist",
+     "title": "Наличие прецедентов",
+     "status": "PASS",
+     "message": "Прецедентов в модели: 6"
+    },
+    {
+     "key": "use-cases-filled",
+     "title": "Обязательные поля прецедентов",
+     "status": "PASS",
+     "message": "У всех прецедентов заполнены предусловия, основной сценарий и постусловие"
+    },
+    {
+     "key": "use-cases-have-window",
+     "title": "Прецеденты связаны с окнами",
+     "status": "PASS",
+     "message": "Каждый прецедент выполняется хотя бы в одном окне"
+    },
+    {
+     "key": "windows-reachable",
+     "title": "Достижимость окон",
+     "status": "PASS",
+     "message": "Все окна достижимы по карте переходов (5)"
+    },
+    {
+     "key": "transitions-linked",
+     "title": "Переходы связаны с прецедентами",
+     "status": "PASS",
+     "message": "Все переходы связаны с прецедентом и имеют действие (6)"
+    },
+    {
+     "key": "entities-exist",
+     "title": "Модель данных",
+     "status": "PASS",
+     "message": "Сущностей в модели данных: 3"
+    },
+    {
+     "key": "fields-in-model",
+     "title": "Данные прецедентов описаны в модели данных",
+     "status": "PASS",
+     "message": "Все входные и выходные поля прецедентов найдены в модели данных"
+    },
+    {
+     "key": "fields-constraints",
+     "title": "Ограничения полей",
+     "status": "WARN",
+     "message": "Поля без ограничений: 2",
+     "detail": "Loan.issued_at; Loan.returned_at"
+    }
+   ],
+   "checkedAt": "2026-12-22T06:44:25.189Z"
+  }
+ },
+ "export": {
+  "status": 201,
+  "body": "{\"id\":59,\"title\":\"Техническое задание «Библиотека: учёт выдачи книг 06:08:33»\",\"pageCount\":5,\"sections\":[{\"order\":\"introduction\",\"title\":\"Введение\",\"selected\":true},{\"order\":\"usecase-diagram\",\"title\":\"Диаграмма прецедентов\",\"selected\":true},{\"order\":\"use-cases\",\"title\":\"Описание прецедентов\",\"select",
+  "savedBytes": 31945
+ },
+ "hiddenEndpointReported": true
+}

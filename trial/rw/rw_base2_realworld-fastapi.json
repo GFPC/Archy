@@ -1,0 +1,353 @@
+{
+ "name": "realworld-fastapi",
+ "tag": "base2",
+ "linkMs": 21741,
+ "reportMs": 82918,
+ "ai": {
+  "used": true,
+  "model": "PlusVibe / DeepSeek V4.1 Flash",
+  "elements": 24,
+  "symbols": 86,
+  "answered": 24,
+  "accepted": 24,
+  "agreedWithHeuristic": 2,
+  "overrodeHeuristic": 22,
+  "keptHeuristicAfterNull": 0,
+  "noLink": 0,
+  "rejectedUnknownSymbol": 0,
+  "rejectedKindMismatch": 0,
+  "rejectedBadAnswer": 0,
+  "unanswered": 0,
+  "latencyMs": 18084,
+  "error": null
+ },
+ "semantic": {
+  "used": true,
+  "checkedElements": 19,
+  "requirements": 67,
+  "implemented": 41,
+  "missing": 15,
+  "unclear": 11,
+  "quotesRejected": 0,
+  "latencyMs": 302767,
+  "errors": []
+ },
+ "undocumented": [
+  {
+   "method": "GET",
+   "path": "/scalar",
+   "file": "src/main.py",
+   "handler": "scalar_html"
+  }
+ ],
+ "index": 62.5,
+ "rows": [
+  {
+   "op": "login",
+   "expected": null,
+   "got": "src/auth/backend.py: get_jwt_strategy",
+   "source": "ai",
+   "conf": 0.55,
+   "reason": "JWT-стратегия для выдачи токена при входе",
+   "fileOk": false,
+   "symOk": false,
+   "status": "NOT_IMPLEMENTED",
+   "pct": 0,
+   "details": "Не найдена реализация: Система принимает email и пароль гостя для входа; Система проверяет учётные данные пользователя; При верных учётных данных система выдаёт токен доступа; При неверном email или пароле система отвечает ошибкой 422 или 401 и не выдаёт токен."
+  },
+  {
+   "op": "register",
+   "expected": null,
+   "got": "src/auth/manager.py: UserManager",
+   "source": "ai",
+   "conf": 0.7,
+   "reason": "Менеджер пользователей обрабатывает регистрацию учётной записи",
+   "fileOk": false,
+   "symOk": false,
+   "status": "DISCREPANCY",
+   "pct": 40,
+   "details": "Не найдена реализация: Регистрация принимает от гостя имя пользователя, email и пароль; Система создаёт учётную запись пользователя; Система выдаёт токен после регистрации."
+  },
+  {
+   "op": "current",
+   "expected": null,
+   "got": "src/auth/schemas.py: UserRead",
+   "source": "ai",
+   "conf": 0.55,
+   "reason": "Схема данных текущего пользователя по токену",
+   "fileOk": false,
+   "symOk": false,
+   "status": "NOT_IMPLEMENTED",
+   "pct": 0,
+   "details": "Не найдена реализация: Система возвращает данные текущего пользователя по токену; Если токен не передан или недействителен, система отвечает ошибкой 401."
+  },
+  {
+   "op": "update_user",
+   "expected": null,
+   "got": "src/auth/schemas.py: UserUpdate",
+   "source": "ai",
+   "conf": 0.8,
+   "reason": "Схема обновления email, имени, биографии, фото и пароля",
+   "fileOk": false,
+   "symOk": false,
+   "status": "NOT_IMPLEMENTED",
+   "pct": 0,
+   "details": "Не найдена реализация: Система сохраняет изменения email, имени, биографии, фото или пароля пользователя; Если новый email или имя заняты другим пользователем, система отвечает ошибкой 422 и не меняет данные; Если токен недействителен, система отвечает ошибкой 401."
+  },
+  {
+   "op": "profile",
+   "expected": {
+    "file": "src/profiles/router.py",
+    "handler": "get_profile",
+    "line": 24
+   },
+   "got": "src/profiles/router.py: get_profile",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET профиля автора по username с признаком подписки",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "follow",
+   "expected": {
+    "file": "src/profiles/router.py",
+    "handler": "follow_profile",
+    "line": 45
+   },
+   "got": "src/profiles/router.py: follow_profile",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "POST подписки на профиль автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "unfollow",
+   "expected": {
+    "file": "src/profiles/router.py",
+    "handler": "unfollow_profile",
+    "line": 59
+   },
+   "got": "src/profiles/router.py: unfollow_profile",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "DELETE отмены подписки на профиль автора",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "list_articles",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "get_articles",
+    "line": 109
+   },
+   "got": "src/articles/router.py: get_articles",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET списка статей с фильтрами и пагинацией",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "feed",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "get_articles_feed",
+    "line": 83
+   },
+   "got": "src/articles/router.py: get_articles_feed",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET ленты статей подписанных авторов",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "get_article",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "get_article",
+    "line": 175
+   },
+   "got": "src/articles/router.py: get_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET статьи по slug",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "create_article",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "create_article",
+    "line": 149
+   },
+   "got": "src/articles/router.py: create_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "POST создания статьи с тегами и slug",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 83,
+   "details": "Не найдена реализация: При наличии статьи с таким названием возвращается ошибка 422 или 409, статья не создаётся."
+  },
+  {
+   "op": "update_article",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "update_article",
+    "line": 200
+   },
+   "got": "src/articles/router.py: update_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "PUT изменения статьи автором",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 70,
+   "details": "Требования реализованы, не подтверждено цитатой: 3."
+  },
+  {
+   "op": "delete_article",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "delete_article",
+    "line": 227
+   },
+   "got": "src/articles/router.py: delete_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "DELETE удаления статьи автором",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 70,
+   "details": "Требования реализованы, не подтверждено цитатой: 3."
+  },
+  {
+   "op": "list_comments",
+   "expected": {
+    "file": "src/comments/router.py",
+    "handler": "get_article_comments",
+    "line": 48
+   },
+   "got": "src/comments/router.py: get_article_comments",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET списка комментариев к статье",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "add_comment",
+   "expected": {
+    "file": "src/comments/router.py",
+    "handler": "create_article_comment",
+    "line": 70
+   },
+   "got": "src/comments/router.py: create_article_comment",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "POST добавления комментария к статье",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "delete_comment",
+   "expected": {
+    "file": "src/comments/router.py",
+    "handler": "delete_article_comment",
+    "line": 93
+   },
+   "got": "src/comments/router.py: delete_article_comment",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "DELETE удаления комментария автором",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  },
+  {
+   "op": "favorite",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "favorite_article",
+    "line": 245
+   },
+   "got": "src/articles/router.py: favorite_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "POST добавления статьи в избранное",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 60,
+   "details": "Требования реализованы, не подтверждено цитатой: 4."
+  },
+  {
+   "op": "unfavorite",
+   "expected": {
+    "file": "src/articles/router.py",
+    "handler": "unfavorite_article",
+    "line": 265
+   },
+   "got": "src/articles/router.py: unfavorite_article",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "DELETE удаления статьи из избранного",
+   "fileOk": true,
+   "symOk": true,
+   "status": "DISCREPANCY",
+   "pct": 0,
+   "details": "Не найдена реализация: Счётчик избранного статьи уменьшается после удаления статьи из избранного; Если статья не найдена, система отвечает ошибкой 404. Не подтверждено цитатой: 1."
+  },
+  {
+   "op": "tags",
+   "expected": {
+    "file": "src/tags/router.py",
+    "handler": "get_tags",
+    "line": 12
+   },
+   "got": "src/tags/router.py: get_tags",
+   "source": "ai",
+   "conf": 0.9,
+   "reason": "GET списка всех тегов",
+   "fileOk": true,
+   "symOk": true,
+   "status": "MATCHED",
+   "pct": 100,
+   "details": "Код полностью соответствует модели ТЗ."
+  }
+ ]
+}

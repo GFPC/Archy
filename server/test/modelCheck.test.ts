@@ -163,9 +163,20 @@ describe('findUnreachableWindows — достижимость окон', () => {
     assert.deepEqual(findUnreachableWindows([w(1), w(2), w(3, 'Сирота')], transitions), ['Сирота']);
   });
 
-  it('цикл без точки входа: все окна недостижимы', () => {
+  it('цикл без окна без входящих переходов: вход — первое окно, все достижимы', () => {
     const transitions = [transitionRow({ from_window_id: 1, to_window_id: 2 }), transitionRow({ from_window_id: 2, to_window_id: 1 })];
-    assert.deepEqual(findUnreachableWindows([w(1), w(2)], transitions).sort(), ['W1', 'W2']);
+    assert.deepEqual(findUnreachableWindows([w(1), w(2)], transitions), []);
+  });
+
+  it('навигация с возвратом в каталог: окна достижимы от первого окна', () => {
+    const transitions = [
+      transitionRow({ from_window_id: 1, to_window_id: 2 }),
+      transitionRow({ from_window_id: 2, to_window_id: 1 }),
+      transitionRow({ from_window_id: 1, to_window_id: 3 }),
+      transitionRow({ from_window_id: 3, to_window_id: 4 }),
+      transitionRow({ from_window_id: 4, to_window_id: 1 }),
+    ];
+    assert.deepEqual(findUnreachableWindows([w(1), w(2), w(3), w(4), w(5, 'Сирота')], transitions), ['Сирота']);
   });
 
   it('переход на несуществующее окно не ломает обход', () => {

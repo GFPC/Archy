@@ -1,0 +1,502 @@
+{
+ "fastapi-realworld-backend": {
+  "projectId": 20,
+  "ucIds": {
+   "login": {
+    "id": 46,
+    "code": "UC-01",
+    "title": "Вход пользователя"
+   },
+   "register": {
+    "id": 51,
+    "code": "UC-02",
+    "title": "Регистрация пользователя"
+   },
+   "current": {
+    "id": 56,
+    "code": "UC-03",
+    "title": "Просмотр текущего пользователя"
+   },
+   "update_user": {
+    "id": 61,
+    "code": "UC-04",
+    "title": "Изменение данных пользователя"
+   },
+   "profile": {
+    "id": 66,
+    "code": "UC-05",
+    "title": "Просмотр профиля автора"
+   },
+   "follow": {
+    "id": 71,
+    "code": "UC-06",
+    "title": "Подписка на автора"
+   },
+   "unfollow": {
+    "id": 75,
+    "code": "UC-07",
+    "title": "Отмена подписки на автора"
+   },
+   "list_articles": {
+    "id": 80,
+    "code": "UC-08",
+    "title": "Список статей"
+   },
+   "feed": {
+    "id": 85,
+    "code": "UC-09",
+    "title": "Лента статей"
+   },
+   "get_article": {
+    "id": 90,
+    "code": "UC-10",
+    "title": "Просмотр статьи"
+   },
+   "create_article": {
+    "id": 95,
+    "code": "UC-11",
+    "title": "Создание статьи"
+   },
+   "update_article": {
+    "id": 100,
+    "code": "UC-12",
+    "title": "Изменение статьи"
+   },
+   "delete_article": {
+    "id": 105,
+    "code": "UC-13",
+    "title": "Удаление статьи"
+   },
+   "list_comments": {
+    "id": 110,
+    "code": "UC-14",
+    "title": "Список комментариев к статье"
+   },
+   "add_comment": {
+    "id": 115,
+    "code": "UC-15",
+    "title": "Добавление комментария"
+   },
+   "delete_comment": {
+    "id": 119,
+    "code": "UC-16",
+    "title": "Удаление комментария"
+   },
+   "favorite": {
+    "id": 124,
+    "code": "UC-17",
+    "title": "Добавление статьи в избранное"
+   },
+   "unfavorite": {
+    "id": 129,
+    "code": "UC-18",
+    "title": "Удаление статьи из избранного"
+   },
+   "tags": {
+    "id": 133,
+    "code": "UC-19",
+    "title": "Список тегов"
+   }
+  }
+ },
+ "nsidnev__fastapi-realworld-example-app": {
+  "projectId": 21,
+  "ucIds": {
+   "login": {
+    "id": 45,
+    "code": "UC-01",
+    "title": "Вход пользователя"
+   },
+   "register": {
+    "id": 49,
+    "code": "UC-02",
+    "title": "Регистрация пользователя"
+   },
+   "current": {
+    "id": 53,
+    "code": "UC-03",
+    "title": "Просмотр текущего пользователя"
+   },
+   "update_user": {
+    "id": 58,
+    "code": "UC-04",
+    "title": "Изменение данных пользователя"
+   },
+   "profile": {
+    "id": 64,
+    "code": "UC-05",
+    "title": "Просмотр профиля автора"
+   },
+   "follow": {
+    "id": 69,
+    "code": "UC-06",
+    "title": "Подписка на автора"
+   },
+   "unfollow": {
+    "id": 74,
+    "code": "UC-07",
+    "title": "Отмена подписки на автора"
+   },
+   "list_articles": {
+    "id": 79,
+    "code": "UC-08",
+    "title": "Список статей"
+   },
+   "feed": {
+    "id": 84,
+    "code": "UC-09",
+    "title": "Лента статей"
+   },
+   "get_article": {
+    "id": 89,
+    "code": "UC-10",
+    "title": "Просмотр статьи"
+   },
+   "create_article": {
+    "id": 94,
+    "code": "UC-11",
+    "title": "Создание статьи"
+   },
+   "update_article": {
+    "id": 99,
+    "code": "UC-12",
+    "title": "Изменение статьи"
+   },
+   "delete_article": {
+    "id": 104,
+    "code": "UC-13",
+    "title": "Удаление статьи"
+   },
+   "list_comments": {
+    "id": 109,
+    "code": "UC-14",
+    "title": "Список комментариев к статье"
+   },
+   "add_comment": {
+    "id": 114,
+    "code": "UC-15",
+    "title": "Добавление комментария"
+   },
+   "delete_comment": {
+    "id": 120,
+    "code": "UC-16",
+    "title": "Удаление комментария"
+   },
+   "favorite": {
+    "id": 125,
+    "code": "UC-17",
+    "title": "Добавление статьи в избранное"
+   },
+   "unfavorite": {
+    "id": 130,
+    "code": "UC-18",
+    "title": "Удаление статьи из избранного"
+   },
+   "tags": {
+    "id": 135,
+    "code": "UC-19",
+    "title": "Список тегов"
+   }
+  }
+ },
+ "realworld-django-ninja": {
+  "projectId": 23,
+  "ucIds": {
+   "login": {
+    "id": 47,
+    "code": "UC-01",
+    "title": "Вход пользователя"
+   },
+   "register": {
+    "id": 52,
+    "code": "UC-02",
+    "title": "Регистрация пользователя"
+   },
+   "current": {
+    "id": 57,
+    "code": "UC-03",
+    "title": "Просмотр текущего пользователя"
+   },
+   "update_user": {
+    "id": 62,
+    "code": "UC-04",
+    "title": "Изменение данных пользователя"
+   },
+   "profile": {
+    "id": 67,
+    "code": "UC-05",
+    "title": "Просмотр профиля автора"
+   },
+   "follow": {
+    "id": 72,
+    "code": "UC-06",
+    "title": "Подписка на автора"
+   },
+   "unfollow": {
+    "id": 77,
+    "code": "UC-07",
+    "title": "Отмена подписки на автора"
+   },
+   "list_articles": {
+    "id": 82,
+    "code": "UC-08",
+    "title": "Список статей"
+   },
+   "feed": {
+    "id": 87,
+    "code": "UC-09",
+    "title": "Лента статей"
+   },
+   "get_article": {
+    "id": 93,
+    "code": "UC-10",
+    "title": "Просмотр статьи"
+   },
+   "create_article": {
+    "id": 98,
+    "code": "UC-11",
+    "title": "Создание статьи"
+   },
+   "update_article": {
+    "id": 103,
+    "code": "UC-12",
+    "title": "Изменение статьи"
+   },
+   "delete_article": {
+    "id": 108,
+    "code": "UC-13",
+    "title": "Удаление статьи"
+   },
+   "list_comments": {
+    "id": 112,
+    "code": "UC-14",
+    "title": "Список комментариев к статье"
+   },
+   "add_comment": {
+    "id": 117,
+    "code": "UC-15",
+    "title": "Добавление комментария"
+   },
+   "delete_comment": {
+    "id": 122,
+    "code": "UC-16",
+    "title": "Удаление комментария"
+   },
+   "favorite": {
+    "id": 127,
+    "code": "UC-17",
+    "title": "Добавление статьи в избранное"
+   },
+   "unfavorite": {
+    "id": 131,
+    "code": "UC-18",
+    "title": "Удаление статьи из избранного"
+   },
+   "tags": {
+    "id": 136,
+    "code": "UC-19",
+    "title": "Список тегов"
+   }
+  }
+ },
+ "realworld-fastapi": {
+  "projectId": 22,
+  "ucIds": {
+   "login": {
+    "id": 44,
+    "code": "UC-01",
+    "title": "Вход пользователя"
+   },
+   "register": {
+    "id": 50,
+    "code": "UC-02",
+    "title": "Регистрация пользователя"
+   },
+   "current": {
+    "id": 55,
+    "code": "UC-03",
+    "title": "Просмотр текущего пользователя"
+   },
+   "update_user": {
+    "id": 60,
+    "code": "UC-04",
+    "title": "Изменение данных пользователя"
+   },
+   "profile": {
+    "id": 65,
+    "code": "UC-05",
+    "title": "Просмотр профиля автора"
+   },
+   "follow": {
+    "id": 70,
+    "code": "UC-06",
+    "title": "Подписка на автора"
+   },
+   "unfollow": {
+    "id": 76,
+    "code": "UC-07",
+    "title": "Отмена подписки на автора"
+   },
+   "list_articles": {
+    "id": 81,
+    "code": "UC-08",
+    "title": "Список статей"
+   },
+   "feed": {
+    "id": 86,
+    "code": "UC-09",
+    "title": "Лента статей"
+   },
+   "get_article": {
+    "id": 91,
+    "code": "UC-10",
+    "title": "Просмотр статьи"
+   },
+   "create_article": {
+    "id": 96,
+    "code": "UC-11",
+    "title": "Создание статьи"
+   },
+   "update_article": {
+    "id": 101,
+    "code": "UC-12",
+    "title": "Изменение статьи"
+   },
+   "delete_article": {
+    "id": 106,
+    "code": "UC-13",
+    "title": "Удаление статьи"
+   },
+   "list_comments": {
+    "id": 111,
+    "code": "UC-14",
+    "title": "Список комментариев к статье"
+   },
+   "add_comment": {
+    "id": 116,
+    "code": "UC-15",
+    "title": "Добавление комментария"
+   },
+   "delete_comment": {
+    "id": 121,
+    "code": "UC-16",
+    "title": "Удаление комментария"
+   },
+   "favorite": {
+    "id": 126,
+    "code": "UC-17",
+    "title": "Добавление статьи в избранное"
+   },
+   "unfavorite": {
+    "id": 132,
+    "code": "UC-18",
+    "title": "Удаление статьи из избранного"
+   },
+   "tags": {
+    "id": 137,
+    "code": "UC-19",
+    "title": "Список тегов"
+   }
+  }
+ },
+ "a-coello__fastapi-realworld-example-app": {
+  "projectId": 24,
+  "ucIds": {
+   "login": {
+    "id": 48,
+    "code": "UC-01",
+    "title": "Вход пользователя"
+   },
+   "register": {
+    "id": 54,
+    "code": "UC-02",
+    "title": "Регистрация пользователя"
+   },
+   "current": {
+    "id": 59,
+    "code": "UC-03",
+    "title": "Просмотр текущего пользователя"
+   },
+   "update_user": {
+    "id": 63,
+    "code": "UC-04",
+    "title": "Изменение данных пользователя"
+   },
+   "profile": {
+    "id": 68,
+    "code": "UC-05",
+    "title": "Просмотр профиля автора"
+   },
+   "follow": {
+    "id": 73,
+    "code": "UC-06",
+    "title": "Подписка на автора"
+   },
+   "unfollow": {
+    "id": 78,
+    "code": "UC-07",
+    "title": "Отмена подписки на автора"
+   },
+   "list_articles": {
+    "id": 83,
+    "code": "UC-08",
+    "title": "Список статей"
+   },
+   "feed": {
+    "id": 88,
+    "code": "UC-09",
+    "title": "Лента статей"
+   },
+   "get_article": {
+    "id": 92,
+    "code": "UC-10",
+    "title": "Просмотр статьи"
+   },
+   "create_article": {
+    "id": 97,
+    "code": "UC-11",
+    "title": "Создание статьи"
+   },
+   "update_article": {
+    "id": 102,
+    "code": "UC-12",
+    "title": "Изменение статьи"
+   },
+   "delete_article": {
+    "id": 107,
+    "code": "UC-13",
+    "title": "Удаление статьи"
+   },
+   "list_comments": {
+    "id": 113,
+    "code": "UC-14",
+    "title": "Список комментариев к статье"
+   },
+   "add_comment": {
+    "id": 118,
+    "code": "UC-15",
+    "title": "Добавление комментария"
+   },
+   "delete_comment": {
+    "id": 123,
+    "code": "UC-16",
+    "title": "Удаление комментария"
+   },
+   "favorite": {
+    "id": 128,
+    "code": "UC-17",
+    "title": "Добавление статьи в избранное"
+   },
+   "unfavorite": {
+    "id": 134,
+    "code": "UC-18",
+    "title": "Удаление статьи из избранного"
+   },
+   "tags": {
+    "id": 138,
+    "code": "UC-19",
+    "title": "Список тегов"
+   }
+  }
+ }
+}

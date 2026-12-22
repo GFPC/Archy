@@ -1,0 +1,46 @@
+[
+ {
+  "id": "favorite",
+  "kind": "delete",
+  "file": "apps/articles/api.py",
+  "handler": "favorite",
+  "applied": true,
+  "lines": 9,
+  "removed": "@router.post(\"/articles/{slug}/favorite\", auth=TokenAuth(), response={200: Any, "
+ },
+ {
+  "id": "tags",
+  "kind": "delete",
+  "file": "apps/articles/api.py",
+  "handler": "list_tags",
+  "applied": true,
+  "lines": 3,
+  "removed": "@router.get(\"/tags\", response={200: Any})"
+ },
+ {
+  "id": "update_article",
+  "kind": "rule",
+  "file": "apps/articles/api.py",
+  "handler": "update",
+  "applied": true,
+  "lines": 2,
+  "removed": "if request.user != article.author:"
+ },
+ {
+  "id": "delete_article",
+  "kind": "rule",
+  "file": "apps/articles/api.py",
+  "handler": "destroy",
+  "applied": true,
+  "lines": 2,
+  "removed": "if request.user != article.author:"
+ },
+ {
+  "id": "login",
+  "kind": "rule",
+  "file": "apps/accounts/api.py",
+  "handler": "account_login",
+  "applied": false,
+  "reason": "обработчик или правило не найдены"
+ }
+]

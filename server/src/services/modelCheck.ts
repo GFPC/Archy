@@ -309,7 +309,9 @@ export function findUnreachableWindows(windows: WindowRow[], transitions: Transi
   );
   const entries = windows.filter((w) => !incoming.has(Number(w.id)) && outgoing.has(Number(w.id)));
   // если переходов нет вовсе, единственное окно считается достижимым
-  const starts = entries.length ? entries : windows.length === 1 ? [windows[0]!] : [];
+  // у навигации с возвратом на главное окно (каталог <-> формы) окна без входящих переходов нет:
+  // тогда точкой входа считается первое созданное окно, а недостижимость ищется от него
+  const starts = entries.length ? entries : transitions.length > 0 || windows.length === 1 ? [windows[0]!] : [];
 
   const adjacency = new Map<number, number[]>();
   for (const t of transitions) {

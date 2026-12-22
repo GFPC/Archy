@@ -20,3 +20,7 @@ Thumbs.db
 tsconfig.tsbuildinfo
 *.tsbuildinfo
 coverage/
+
+# учебный репозиторий испытаний создаётся trial/make_app.py
+trial/library-app/
+trial/mockups/

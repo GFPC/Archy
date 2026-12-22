@@ -1,0 +1,45 @@
+[
+ {
+  "id": "follow",
+  "kind": "delete",
+  "file": "app/api/routes/profiles.py",
+  "handler": "follow_for_user",
+  "applied": true,
+  "lines": 28,
+  "removed": "@router.post("
+ },
+ {
+  "id": "delete_comment",
+  "kind": "delete",
+  "file": "app/api/routes/comments.py",
+  "handler": "delete_comment_from_article",
+  "applied": true,
+  "lines": 12,
+  "removed": "@router.delete("
+ },
+ {
+  "id": "favorite",
+  "kind": "delete",
+  "file": "app/api/routes/articles/articles_common.py",
+  "handler": "mark_article_as_favorite",
+  "applied": true,
+  "lines": 28,
+  "removed": "@router.post("
+ },
+ {
+  "id": "update_article",
+  "kind": "rule",
+  "file": "app/api/routes/articles/articles_resource.py",
+  "handler": "update_article_by_slug",
+  "applied": false,
+  "reason": "обработчик или правило не найдены"
+ },
+ {
+  "id": "delete_article",
+  "kind": "rule",
+  "file": "app/api/routes/articles/articles_resource.py",
+  "handler": "delete_article_by_slug",
+  "applied": false,
+  "reason": "обработчик или правило не найдены"
+ }
+]

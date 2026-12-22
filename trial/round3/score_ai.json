@@ -1,0 +1,82 @@
+{
+ "mode": "ai",
+ "exact": 15,
+ "total": 20,
+ "faults": 7,
+ "faultsFound": 7,
+ "faultsExact": 6,
+ "ok": 13,
+ "falseAlarms": 4,
+ "linkOk": 11,
+ "linkable": 14,
+ "linkMs": [
+  50414,
+  18340
+ ],
+ "ai": [
+  {
+   "used": true,
+   "model": "PlusVibe / DeepSeek V4.1 Flash",
+   "elements": 20,
+   "symbols": 18,
+   "answered": 20,
+   "accepted": 18,
+   "agreedWithHeuristic": 5,
+   "overrodeHeuristic": 13,
+   "keptHeuristicAfterNull": 0,
+   "noLink": 2,
+   "rejectedUnknownSymbol": 0,
+   "rejectedKindMismatch": 0,
+   "rejectedBadAnswer": 0,
+   "unanswered": 0,
+   "latencyMs": 49827,
+   "error": null
+  },
+  {
+   "used": true,
+   "model": "PlusVibe / DeepSeek V4.1 Flash",
+   "elements": 20,
+   "symbols": 18,
+   "answered": 20,
+   "accepted": 17,
+   "agreedWithHeuristic": 5,
+   "overrodeHeuristic": 12,
+   "keptHeuristicAfterNull": 0,
+   "noLink": 3,
+   "rejectedUnknownSymbol": 0,
+   "rejectedKindMismatch": 0,
+   "rejectedBadAnswer": 0,
+   "unanswered": 0,
+   "latencyMs": 17814,
+   "error": null
+  }
+ ],
+ "semantic": [
+  {
+   "used": true,
+   "checkedElements": 6,
+   "requirements": 27,
+   "implemented": 22,
+   "missing": 5,
+   "unclear": 0,
+   "quotesRejected": 0,
+   "latencyMs": 63526,
+   "errors": []
+  },
+  {
+   "used": true,
+   "checkedElements": 5,
+   "requirements": 28,
+   "implemented": 26,
+   "missing": 2,
+   "unclear": 0,
+   "quotesRejected": 0,
+   "latencyMs": 72960,
+   "errors": []
+  }
+ ],
+ "reportMs": [
+  64055,
+  73473
+ ]
+}
