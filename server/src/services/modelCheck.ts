@@ -308,10 +308,18 @@ export function findUnreachableWindows(windows: WindowRow[], transitions: Transi
     (w) => !incoming.has(Number(w.id)) && !outgoing.has(Number(w.id)) && windows.length > 1,
   );
   const entries = windows.filter((w) => !incoming.has(Number(w.id)) && outgoing.has(Number(w.id)));
-  // если переходов нет вовсе, единственное окно считается достижимым
-  // у навигации с возвратом на главное окно (каталог <-> формы) окна без входящих переходов нет:
-  // тогда точкой входа считается первое созданное окно, а недостижимость ищется от него
-  const starts = entries.length ? entries : transitions.length > 0 || windows.length === 1 ? [windows[0]!] : [];
+
+  // Точки входа — окна, в которые нет переходов. Если их нет, навигация замкнута
+  // в циклы (каталог <-> формы): тогда отправной точкой считаем самый крупный
+  // связный кусок графа. Выбор не зависит от порядка создания окон, в отличие
+  // от «первого окна»: иначе точка входа зависела бы от того, какое окно завели первым.
+  const starts = entries.length
+    ? entries
+    : transitions.length > 0
+      ? mainComponent(windows, transitions)
+      : windows.length === 1
+        ? [windows[0]!]
+        : [];
 
   const adjacency = new Map<number, number[]>();
   for (const t of transitions) {
@@ -334,4 +342,44 @@ export function findUnreachableWindows(windows: WindowRow[], transitions: Transi
   for (const w of windows) if (!visited.has(Number(w.id))) unreachable.add(Number(w.id));
 
   return windows.filter((w) => unreachable.has(Number(w.id))).map((w) => w.name);
+}
+
+/**
+ * Самый крупный связный кусок графа переходов (связность считается без учёта
+ * направления). При равном размере берётся кусок с наименьшим id окна — результат
+ * не зависит от порядка перечисления окон.
+ */
+function mainComponent(windows: WindowRow[], transitions: TransitionRow[]): WindowRow[] {
+  const byId = new Map(windows.map((w) => [Number(w.id), w]));
+  const neighbours = new Map<number, number[]>();
+  const link = (a: number, b: number) => {
+    neighbours.set(a, [...(neighbours.get(a) ?? []), b]);
+    neighbours.set(b, [...(neighbours.get(b) ?? []), a]);
+  };
+  for (const t of transitions) {
+    const from = Number(t.from_window_id);
+    const to = Number(t.to_window_id);
+    if (byId.has(from) && byId.has(to) && from !== to) link(from, to);
+  }
+
+  const seen = new Set<number>();
+  let best: number[] = [];
+  for (const w of windows) {
+    const start = Number(w.id);
+    if (seen.has(start)) continue;
+    const group: number[] = [];
+    const queue = [start];
+    while (queue.length) {
+      const id = queue.shift()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      group.push(id);
+      for (const next of neighbours.get(id) ?? []) if (!seen.has(next)) queue.push(next);
+    }
+    const bestMin = best.length ? Math.min(...best) : Number.POSITIVE_INFINITY;
+    if (group.length > best.length || (group.length === best.length && Math.min(...group) < bestMin)) {
+      best = group;
+    }
+  }
+  return best.map((id) => byId.get(id)!).filter(Boolean);
 }

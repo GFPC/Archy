@@ -45,6 +45,8 @@ interface JobRow {
   discrepant_elements_count: number;
   missing_elements_count: number;
   classes_puml: string | null;
+  undocumented_json?: string | null;
+  semantic_json?: string | null;
   status: string;
   report_file_path: string | null;
   verified_at: Date;
@@ -384,11 +386,25 @@ verificationRouter.post(
       const discrepant = evaluated.filter((e) => e.status === 'DISCREPANCY').length;
       const missing = evaluated.filter((e) => e.status === 'NOT_IMPLEMENTED').length;
 
+      // эндпоинты, которых нет ни в одном подтверждённом прецеденте (проверка включается флагом задачи)
+      const undocumented = job.check_hidden_endpoints ? findUndocumentedEndpoints(code, confirmed) : [];
+
       await run(
         `UPDATE verification_jobs SET compliance_index = ?, total_elements_count = ?, matched_elements_count = ?,
-                discrepant_elements_count = ?, missing_elements_count = ?, classes_puml = ?, status = 'COMPLETED',
+                discrepant_elements_count = ?, missing_elements_count = ?, classes_puml = ?,
+                undocumented_json = ?, semantic_json = ?, status = 'COMPLETED',
                 verified_at = NOW() WHERE id = ?`,
-        [rate, evaluated.length, matched, discrepant, missing, puml, job.id],
+        [
+          rate,
+          evaluated.length,
+          matched,
+          discrepant,
+          missing,
+          puml,
+          JSON.stringify(undocumented),
+          semantic ? JSON.stringify(semantic) : null,
+          job.id,
+        ],
       );
       await run('UPDATE projects SET verification_rate = ? WHERE id = ?', [rate, projectId]);
       await clearStale(projectId, 'VERIFICATION');
@@ -401,8 +417,7 @@ verificationRouter.post(
         items: await loadDiscrepancies(job.id),
         semantic,
         parsers: { python: code.ast?.python ?? false, typescript: code.ast?.typescript ?? false, errors: code.ast?.errors ?? [] },
-        // эндпоинты, которых нет ни в одном подтверждённом прецеденте (проверка включается флагом задачи)
-        undocumentedEndpoints: job.check_hidden_endpoints ? findUndocumentedEndpoints(code, confirmed) : [],
+        undocumentedEndpoints: undocumented,
       });
     } catch (e) {
       await run('UPDATE verification_jobs SET status = ? WHERE id = ?', ['FAILED', job.id]);
@@ -448,7 +463,13 @@ verificationRouter.get(
       res.json({ job: null, items: [] });
       return;
     }
-    res.json({ job: mapJob(job), items: await loadDiscrepancies(job.id) });
+    res.json({
+      job: mapJob(job),
+      items: await loadDiscrepancies(job.id),
+      // сохранённые результаты ИИ-проверок: без них блоки пропадают после перезагрузки страницы
+      semantic: json<unknown>(job.semantic_json ?? null, null),
+      undocumentedEndpoints: json<unknown[]>(job.undocumented_json ?? null, []),
+    });
   }),
 );
 

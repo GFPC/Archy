@@ -24,3 +24,12 @@ coverage/
 # учебный репозиторий испытаний создаётся trial/make_app.py
 trial/library-app/
 trial/mockups/
+
+# сырые результаты прогонов (сотни КБ JSON) — регенерируются скриптами:
+#   trial/run_cycle.mjs ai|heuristic → trial/result_*.json
+#   trial/rw/*.py                    → trial/rw/*.json
+# в репозитории остаются сводки: REPORT.md, STATS.md, score_*.json, rw/summary.txt
+trial/result_*.json
+trial/round*/result_*.json
+trial/rw/**/*.json
+trial/rw/*.json

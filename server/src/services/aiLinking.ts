@@ -149,13 +149,8 @@ export async function refineWithAi(
   stats.symbols = catalogue.length;
   if (catalogue.length === 0 || elements.length === 0) return { suggestions: base, stats, catalogue };
 
-  const elId = new Map<string, number>();
-  const lines = elements.map((el, i) => {
-    elId.set(`E${i + 1}`, i);
-    return describeElement(el, `E${i + 1}`);
-  });
+  const lines = elements.map((el, i) => describeElement(el, `E${i + 1}`));
   const symLines = catalogue.map((s) => `${s.id} [${s.kind}] ${s.ref}${s.info ? ` | ${s.info}` : ''}`);
-  const bySymId = new Map(catalogue.map((s) => [s.id, s]));
 
   let text: string;
   try {
@@ -184,8 +179,33 @@ export async function refineWithAi(
     return { suggestions: base, stats, catalogue };
   }
 
+  applyAiLinks(elements, base, catalogue, list, stats);
+  return { suggestions: base, stats, catalogue };
+}
+
+/**
+ * Применяет ответ ИИ к предложениям эвристик. Всё, что не из каталога
+ * или не того типа, отбрасывается — ИИ не может выдумать символ.
+ * Вынесено отдельно от запроса к модели, чтобы проверяться без сети и БД.
+ */
+export function applyAiLinks(
+  elements: ModelElement[],
+  base: AiSuggestion[],
+  catalogue: CatalogSymbol[],
+  list: unknown[],
+  stats: AiLinkStats,
+): AiSuggestion[] {
+  const elId = new Map<string, number>();
+  elements.forEach((_, i) => elId.set(`E${i + 1}`, i));
+  const bySymId = new Map(catalogue.map((s) => [s.id, s]));
+
   const answered = new Set<number>();
   for (const raw of list) {
+    // Ответ ИИ — недоверенные данные: null и примитивы должны отбрасываться, а не ронять разбор
+    if (!raw || typeof raw !== 'object') {
+      stats.rejectedBadAnswer += 1;
+      continue;
+    }
     const a = raw as { el?: unknown; sym?: unknown; confidence?: unknown; reason?: unknown };
     const idx = typeof a.el === 'string' ? elId.get(a.el.trim()) : undefined;
     if (idx === undefined || answered.has(idx)) {
@@ -245,5 +265,5 @@ export async function refineWithAi(
     }
   }
   stats.unanswered = elements.length - answered.size;
-  return { suggestions: base, stats, catalogue };
+  return base;
 }

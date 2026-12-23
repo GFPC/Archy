@@ -163,9 +163,32 @@ describe('findUnreachableWindows — достижимость окон', () => {
     assert.deepEqual(findUnreachableWindows([w(1), w(2), w(3, 'Сирота')], transitions), ['Сирота']);
   });
 
-  it('цикл без окна без входящих переходов: вход — первое окно, все достижимы', () => {
+  it('цикл без окна без входящих переходов: группа достижима', () => {
     const transitions = [transitionRow({ from_window_id: 1, to_window_id: 2 }), transitionRow({ from_window_id: 2, to_window_id: 1 })];
     assert.deepEqual(findUnreachableWindows([w(1), w(2)], transitions), []);
+  });
+
+  it('результат не зависит от порядка, в котором окна созданы', () => {
+    const transitions = [
+      transitionRow({ id: 1, from_window_id: 1, to_window_id: 2 }),
+      transitionRow({ id: 2, from_window_id: 2, to_window_id: 1 }),
+      transitionRow({ id: 3, from_window_id: 3, to_window_id: 4 }),
+      transitionRow({ id: 4, from_window_id: 4, to_window_id: 3 }),
+    ];
+    const straight = findUnreachableWindows([w(1), w(2), w(3), w(4)], transitions);
+    const shuffled = findUnreachableWindows([w(3), w(4), w(1), w(2)], transitions);
+    assert.deepEqual(straight, shuffled, 'порядок окон не должен влиять');
+    assert.equal(straight.length, 2, 'второй замкнутый контур недостижим из первого');
+  });
+
+  it('два независимых цикла: к части окон нет пути', () => {
+    const transitions = [
+      transitionRow({ id: 1, from_window_id: 1, to_window_id: 2 }),
+      transitionRow({ id: 2, from_window_id: 2, to_window_id: 1 }),
+      transitionRow({ id: 3, from_window_id: 3, to_window_id: 4 }),
+      transitionRow({ id: 4, from_window_id: 4, to_window_id: 3 }),
+    ];
+    assert.deepEqual(findUnreachableWindows([w(1), w(2), w(3), w(4)], transitions).sort(), ['W3', 'W4']);
   });
 
   it('навигация с возвратом в каталог: окна достижимы от первого окна', () => {

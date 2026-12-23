@@ -57,6 +57,27 @@ const SYSTEM = [
   'Ответ строго в формате JSON: {"file":"полный текст нового файла","summary":"что изменено, одной фразой"}',
 ].join('\n');
 
+/**
+ * Решение по кандидату на патч: синтаксис проверен, текст файла не пустой.
+ * Вынесено отдельно от работы с репозиторием и ИИ, чтобы проверяться без них.
+ */
+export function evaluatePatchCandidate(
+  original: string,
+  next: string,
+  syntaxErr: string | null,
+): { ok: boolean; reason: string } {
+  if (!next.trim()) return { ok: false, reason: 'ответ не содержит текст файла' };
+  if (syntaxErr) return { ok: false, reason: `синтаксическая ошибка: ${syntaxErr}` };
+  if (next === original) return { ok: false, reason: 'изменений нет' };
+  return { ok: true, reason: '' };
+}
+
+/** Патч не должен переписывать файл целиком: не больше 40 строк и 60% файла. */
+export function withinChangeBudget(original: string, changed: number): boolean {
+  const total = original.split('\n').length;
+  return changed <= Math.max(40, total * 0.6);
+}
+
 export async function generateVerifiedPatch(opts: {
   modelId: number;
   repoUrl: string;
@@ -100,9 +121,9 @@ export async function generateVerifiedPatch(opts: {
         continue;
       }
       const normalized = (original.endsWith('\n') && !next.endsWith('\n') ? next + '\n' : next).replace(/\r\n/g, '\n');
-      const syn = syntaxError(file, normalized);
-      if (syn) {
-        lastError = `синтаксическая ошибка: ${syn}`;
+      const decision = evaluatePatchCandidate(original, normalized, syntaxError(file, normalized));
+      if (!decision.ok) {
+        lastError = decision.reason;
         continue;
       }
       fs.writeFileSync(abs, normalized, 'utf8');
@@ -113,8 +134,7 @@ export async function generateVerifiedPatch(opts: {
         lastError = 'изменений нет';
         continue;
       }
-      const total = original.split('\n').length;
-      if (changed > Math.max(40, total * 0.6)) {
+      if (!withinChangeBudget(original, changed)) {
         lastError = `слишком много изменений (${changed} строк)`;
         continue;
       }

@@ -117,6 +117,64 @@ function sourceFor(codeRef: string, code: CodeAnalysis): { text: string; files: 
   return { text, files: used };
 }
 
+/**
+ * Применяет вердикты ИИ к элементу, но верит только подтверждённым цитатам:
+ * «implemented» без дословной цитаты из кода считается непроверенным требованием.
+ * Вынесено отдельно от запроса к модели, чтобы проверяться без сети и БД.
+ */
+export function applySemanticVerdicts(
+  ev: EvaluatedElement,
+  list: unknown[],
+  hay: string,
+  stats: SemanticStats,
+): EvaluatedElement {
+  // Сравниваем по нормализованному тексту: переносы и пробелы в цитате не должны ломать проверку
+  const hayNorm = squash(hay);
+  const missing: string[] = [];
+  let implemented = 0;
+  let unverified = 0;
+  for (const raw of list) {
+    if (!raw || typeof raw !== 'object') continue;
+    const r = raw as { text?: unknown; verdict?: unknown; evidence?: unknown };
+    const reqText = typeof r?.text === 'string' ? r.text.trim() : '';
+    if (!reqText) continue;
+    stats.requirements += 1;
+    const verdict = typeof r.verdict === 'string' ? r.verdict : '';
+    if (verdict === 'implemented') {
+      const quote = typeof r.evidence === 'string' ? squash(r.evidence) : '';
+      if (quote.length >= 6 && hayNorm.includes(quote)) {
+        implemented += 1;
+        stats.implemented += 1;
+      } else {
+        // выдуманная или неточная цитата: доказательства нет, требование непроверено
+        unverified += 1;
+        stats.quotesRejected += 1;
+      }
+    } else if (verdict === 'missing') {
+      missing.push(reqText);
+      stats.missing += 1;
+    } else {
+      unverified += 1;
+      stats.unclear += 1;
+    }
+  }
+  const total = implemented + missing.length + unverified;
+  if (total === 0) return ev;
+  const pct = Math.round((100 * implemented) / total);
+  return {
+    ...ev,
+    // ничего не реализовано вообще: это «не реализовано», а не частичное расхождение
+    status: missing.length === 0 ? 'MATCHED' : implemented === 0 && unverified === 0 ? 'NOT_IMPLEMENTED' : 'DISCREPANCY',
+    compliancePercentage: missing.length === 0 ? Math.max(pct, 100 - unverified * 10) : pct,
+    discrepancyDetails:
+      missing.length === 0
+        ? unverified
+          ? `Требования реализованы, не подтверждено цитатой: ${unverified}.`
+          : 'Код полностью соответствует модели ТЗ.'
+        : `Не найдена реализация: ${missing.join('; ')}.${unverified ? ` Не подтверждено цитатой: ${unverified}.` : ''}`,
+  };
+}
+
 export async function semanticCheck(
   modelId: number,
   elements: ModelElement[],
@@ -172,50 +230,9 @@ export async function semanticCheck(
     }
 
     const hay = squash(src.files.map((f) => code.index.get(f) ?? '').join('\n'));
-    const missing: string[] = [];
-    let implemented = 0;
-    let unverified = 0;
-    for (const r of list) {
-      const reqText = typeof r.text === 'string' ? r.text.trim() : '';
-      if (!reqText) continue;
-      stats.requirements += 1;
-      const verdict = typeof r.verdict === 'string' ? r.verdict : '';
-      if (verdict === 'implemented') {
-        const quote = typeof r.evidence === 'string' ? squash(r.evidence) : '';
-        if (quote.length >= 6 && hay.includes(quote)) {
-          implemented += 1;
-          stats.implemented += 1;
-        } else {
-          // выдуманная или неточная цитата: доказательства нет, требование непроверено
-          unverified += 1;
-          stats.quotesRejected += 1;
-        }
-      } else if (verdict === 'missing') {
-        missing.push(reqText);
-        stats.missing += 1;
-      } else {
-        unverified += 1;
-        stats.unclear += 1;
-      }
-    }
+    const verdict = applySemanticVerdicts(ev, list, hay, stats);
     stats.checkedElements += 1;
-    const total = implemented + missing.length + unverified;
-    if (total === 0) {
-      return ev;
-    }
-    const pct = Math.round((100 * implemented) / total);
-    return {
-      ...ev,
-      // ничего не реализовано вообще: это «не реализовано», а не частичное расхождение
-      status: missing.length === 0 ? 'MATCHED' : implemented === 0 && unverified === 0 ? 'NOT_IMPLEMENTED' : 'DISCREPANCY',
-      compliancePercentage: missing.length === 0 ? Math.max(pct, 100 - unverified * 10) : pct,
-      discrepancyDetails:
-        missing.length === 0
-          ? unverified
-            ? `Требования реализованы, не подтверждено цитатой: ${unverified}.`
-            : 'Код полностью соответствует модели ТЗ.'
-          : `Не найдена реализация: ${missing.join('; ')}.${unverified ? ` Не подтверждено цитатой: ${unverified}.` : ''}`,
-    };
+    return verdict;
   };
 
   // запросы к модели идут параллельно (по 4), порядок результата сохраняется

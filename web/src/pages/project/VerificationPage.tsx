@@ -1,8 +1,17 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { api, ApiError, download } from '../../api';
 import { Badge, Empty, Loading, StaleNotice, formatDate, useAsync } from '../../ui';
 import { useProject } from './projectContext';
-import { KIND_LABEL, STATUS_LABEL, type CodeLink, type ReportItem, type Suggestion, type VerificationJob } from '../../types';
+import {
+  KIND_LABEL,
+  STATUS_LABEL,
+  type CodeLink,
+  type ReportItem,
+  type SemanticStats,
+  type Suggestion,
+  type UndocumentedEndpoint,
+  type VerificationJob,
+} from '../../types';
 
 const CHECKS: { key: keyof VerificationJob['checks']; label: string }[] = [
   { key: 'useCases', label: 'Полнота реализации прецедентов' },
@@ -33,13 +42,39 @@ export default function VerificationPage() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [links, setLinks] = useState<CodeLink[]>([]);
   const [codeOptions, setCodeOptions] = useState<string[]>([]);
-  const [report, setReport] = useState<{ job: VerificationJob; items: ReportItem[] } | null>(null);
+  const [report, setReport] = useState<{
+    job: VerificationJob;
+    items: ReportItem[];
+    undocumentedEndpoints?: UndocumentedEndpoint[];
+    semantic?: SemanticStats | null;
+  } | null>(null);
   const [patch, setPatch] = useState<{ itemId: number; text: string } | null>(null);
 
   const { data: lastReport } = useAsync(
-    () => api.get<{ job: VerificationJob | null; items: ReportItem[] }>(`/projects/${project.id}/verification/report`),
+    () =>
+      api.get<{
+        job: VerificationJob | null;
+        items: ReportItem[];
+        undocumentedEndpoints?: UndocumentedEndpoint[];
+        semantic?: SemanticStats | null;
+      }>(`/projects/${project.id}/verification/report`),
     [project.id],
   );
+
+  // Связи, предложенные ранее, подгружаются сразу: иначе после перезагрузки
+  // страницы вкладка «Сопоставление» недоступна, хотя пары уже есть в базе.
+  useEffect(() => {
+    let alive = true;
+    api
+      .get<{ items: CodeLink[] }>(`/projects/${project.id}/code-links`)
+      .then((res) => {
+        if (alive) setLinks(res.items);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [project.id]);
 
   const startVerification = async () => {
     if (!repoUrl.trim()) {
@@ -124,7 +159,12 @@ export default function VerificationPage() {
     setBusy(true);
     setNotice(null);
     try {
-      const res = await api.post<{ job: VerificationJob; items: ReportItem[] }>(
+      const res = await api.post<{
+        job: VerificationJob;
+        items: ReportItem[];
+        undocumentedEndpoints?: UndocumentedEndpoint[];
+        semantic?: SemanticStats | null;
+      }>(
         `/projects/${project.id}/verification/report`,
         { jobId },
       );
@@ -154,6 +194,9 @@ export default function VerificationPage() {
 
   const activeJob = report?.job ?? lastReport?.job ?? null;
   const reportItems = report?.items ?? lastReport?.items ?? [];
+  // после перезагрузки страницы отчёт приходит из GET, поэтому источники объединены
+  const undocumented = report?.undocumentedEndpoints ?? lastReport?.undocumentedEndpoints ?? [];
+  const semantic = report?.semantic ?? lastReport?.semantic ?? null;
   const rate = activeJob?.complianceIndex ?? null;
 
   return (
@@ -299,6 +342,17 @@ export default function VerificationPage() {
                         ) : (
                           <Badge tone="crit">Не найдено</Badge>
                         )}
+                        {l.source !== 'HEURISTIC' && (
+                          <div className="muted small" style={{ marginTop: 4 }}>
+                            {l.source === 'BOTH' ? 'эвристика и ИИ' : 'предложил ИИ'}
+                            {l.aiConfidence != null && ` · ${Math.round(l.aiConfidence * 100)}%`}
+                          </div>
+                        )}
+                        {l.aiReason && (
+                          <div className="muted small" style={{ marginTop: 2 }}>
+                            {l.aiReason}
+                          </div>
+                        )}
                       </td>
                       <td>
                         {!l.confirmed && l.codeRef && (
@@ -433,6 +487,48 @@ export default function VerificationPage() {
                   </tbody>
                 </table>
               </div>
+
+              {undocumented.length > 0 && (
+                <div className="card" style={{ marginTop: 16 }}>
+                  <h3>Эндпоинты вне ТЗ</h3>
+                  <p className="muted small">
+                    Есть в коде, но не привязаны ни к одному подтверждённому прецеденту.
+                  </p>
+                  <div className="table-wrap">
+                    <table className="table">
+                      <thead>
+                        <tr>
+                          <th>Метод</th>
+                          <th>Путь</th>
+                          <th>Файл</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {undocumented.map((e) => (
+                          <tr key={`${e.method} ${e.path}`}>
+                            <td>
+                              <Badge tone="warn">{e.method}</Badge>
+                            </td>
+                            <td>
+                              {e.path}
+                              {e.handler && <div className="muted small">{e.handler}</div>}
+                            </td>
+                            <td className="small muted">{e.file}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {semantic?.used && (
+                <p className="muted small" style={{ marginTop: 12 }}>
+                  Смысловая проверка: требований {semantic.requirements}, подтверждено цитатой {semantic.implemented}, не
+                  найдено {semantic.missing}
+                  {semantic.quotesRejected > 0 && `, отклонено цитат ${semantic.quotesRejected}`}.
+                </p>
+              )}
 
               <div className="card" style={{ marginTop: 16 }}>
                 <h3>Диаграмма классов кода</h3>

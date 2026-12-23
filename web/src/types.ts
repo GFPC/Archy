@@ -234,6 +234,10 @@ export interface CodeLink {
   codeRef: string | null;
   status: LinkStatus;
   confirmed: boolean;
+  /** кто предложил связь: эвристика, ИИ или оба */
+  source: 'HEURISTIC' | 'AI' | 'BOTH';
+  aiConfidence: number | null;
+  aiReason: string | null;
 }
 
 export interface Suggestion {
@@ -245,6 +249,38 @@ export interface Suggestion {
   score: number;
   status: LinkStatus;
   candidates: { codeRef: string; score: number }[];
+  source?: 'ai' | 'heuristic' | 'both';
+  aiConfidence?: number | null;
+  aiReason?: string | null;
+}
+
+export interface AiLinkStats {
+  used: boolean;
+  model: string | null;
+  elements: number;
+  symbols: number;
+  answered: number;
+  accepted: number;
+  overrodeHeuristic: number;
+  rejectedUnknownSymbol: number;
+  rejectedKindMismatch: number;
+  error: string | null;
+}
+
+export interface SemanticStats {
+  used: boolean;
+  requirements: number;
+  implemented: number;
+  missing: number;
+  quotesRejected: number;
+  errors: string[];
+}
+
+export interface UndocumentedEndpoint {
+  method: string;
+  path: string;
+  file: string;
+  handler?: string;
 }
 
 export const STATUS_LABEL: Record<ElementStatus, string> = {
